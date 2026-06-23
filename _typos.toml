@@ -1,0 +1,85 @@
+[files]
+extend-exclude = [
+    "**/**/*.svg",  # images.
+    "**/**/*.csv",  # import data
+    "**/**/*.json",  # translation files, etc.
+    "frontend/pnpm-lock.yaml",  # pnpm lockfile
+    "*.db",  # skip db blobs
+]
+
+[default]
+extend-ignore-re = [
+    "(?Rm)^.*(#|//)\\s*spellchecker:disable-line$",  # spellchecker:disable-line
+    "(?s)(#|//)\\s*spellchecker:off.*?\\n\\s*(#|//)\\s*spellchecker:on",  # spellchecker:<on|off>
+    "(?m)^.*MockResponse\\(HTTPStatus\\.OK,\\s*\\\"\\\"\\\".*$",  # Mock responses
+    "(?m)^.*mIneR.*$",  # miner misspelling in test to check case-sensitivity
+    "bitcoincash:.*",  # ignore bitcoincash addresses
+]
+extend-ignore-identifiers-re = [
+    "^0x.+$",  # hexstrings
+    "^[xyztuvw]pub.{107}$",  # all xpubs (mainnet + testnet)
+    "^[123mn].{25,50}$",  # legacy/p2sh addresses (mainnet + testnet)
+    "^(bc|tb)1.{8,100}$",  # bech32/taproot addresses (mainnet + testnet)
+    "^CCM_.+$",  # CCM prefixed words
+    "^BLF_.+$",  # BLF prefixed words
+    "^BNC_.+$",  # BNC prefixed words
+    "^COT.+$",  # COT prefixed words
+    "^KU.+$",  # KU prefixed words
+    "^NEXO_.+$",  # NEXO prefixed words
+    "^A3Np3RQbaBA6oKJgiwDJeo5T3zrYfGHPWFYayMwtNDum$",  # uniswap subgraph id
+    "^10x6c27ea39e5046646aaf24e1bb451caf466058278685102d89979197fdb89d007",  # event identifier in test
+    "qrfec2pytp47p5drvfsdexqd0ue4r3hrhv9tq7vj5z",  # bitcoin cash address used in test
+    "^astroid$",  # astroid library
+    "^[1-9A-HJ-NP-Za-km-z]{32,44}$",  # solana addresses
+    "^[1-9A-HJ-NP-Za-km-z]{88}$",  # solana signatures
+    "^TRU$",  # TrueFi asset symbol
+]
+locale = "en"
+
+[default.extend-words]
+# Common Abbreviations
+Pn = "Pn"     # Profit and Loss
+BA = "BA"
+FND = "FND"
+
+# Asset Symbols
+ADN = "ADN"
+THR = "THR"
+DNE = "DNE"
+vai = "vai"
+VAI = "VAI"
+BLOK = "BLOK"
+DOWS = "DOWS"
+EDN = "EDN"
+MCH = "MCH"
+GIV = "GIV"
+Contentos = "Contentos"
+Snet = "Snet"  # IRISnet token
+AXE = "AXE"
+ONL = "ONL"
+Axe = "Axe"
+Plian = "Plian"
+MOR = "MOR"
+BOOE = "BOOE"
+ZARS = "ZARS"
+
+# DeFi Terms
+allo = "allo"
+ser = "ser"
+zlot = "zlot"
+
+# Test Variables
+ethe = "ethe"
+strat = "strat"  # as in strategy
+thie = "thie"  # frontend regex check for thief
+Realised = "Realised"  # bitmex import
+daa = "daa"  # iconomi test
+ede = "ede"  # coinbase test json payload
+eit = "eit"
+datas = "datas"  # used in packaging
+
+Writeable = "Writeable"  # TypeScript utility type in frontend
+requeried = "requeried"
+othere = "othere"  # other exception
+queriable = "queriable"  # https://en.wiktionary.org/wiki/queriable
+hel = "hel"  # sql alias

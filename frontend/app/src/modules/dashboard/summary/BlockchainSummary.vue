@@ -1,0 +1,54 @@
+<script lang="ts" setup>
+import { useBlockchainTotalSummary } from '@/modules/balances/blockchain/use-blockchain-total-summary';
+import BlockchainBalanceRefreshBehaviourMenu
+  from '@/modules/balances/BlockchainBalanceRefreshBehaviourMenu.vue';
+import BlockchainBalanceStalenessIndicator from '@/modules/balances/BlockchainBalanceStalenessIndicator.vue';
+import { useBalanceRefresh } from '@/modules/balances/use-balance-refresh';
+import { useBalanceStatus } from '@/modules/balances/use-balance-status';
+import { TaskType } from '@/modules/core/tasks/task-type';
+import { useTaskStore } from '@/modules/core/tasks/use-task-store';
+import SummaryCard from '@/modules/dashboard/summary/SummaryCard.vue';
+import { Routes } from '@/router/routes';
+import BlockchainBalanceCardList from './BlockchainBalanceCardList.vue';
+import BlockchainSummaryCardCreateButton from './BlockchainSummaryCardCreateButton.vue';
+
+const { blockchainTotals } = useBlockchainTotalSummary();
+const { useIsTaskRunning } = useTaskStore();
+const { refreshBalance } = useBalanceRefresh();
+const { isRefreshing } = useBalanceStatus();
+const { t } = useI18n({ useScope: 'global' });
+
+const isTokenDetecting = useIsTaskRunning(TaskType.FETCH_DETECTED_TOKENS);
+const isLoopringLoading = useIsTaskRunning(TaskType.L2_LOOPRING);
+const isLoading = logicOr(isRefreshing, isLoopringLoading, isTokenDetecting);
+</script>
+
+<template>
+  <div class="w-full">
+    <SummaryCard
+      :name="t('dashboard.blockchain_balances.title')"
+      :is-loading="isLoading"
+      can-refresh
+      :navigates-to="Routes.BALANCES"
+      @refresh="refreshBalance($event)"
+    >
+      <template #refreshMenu>
+        <BlockchainBalanceRefreshBehaviourMenu />
+      </template>
+      <BlockchainSummaryCardCreateButton v-if="blockchainTotals.length === 0" />
+      <div
+        v-else
+        data-cy="blockchain-balances"
+      >
+        <BlockchainBalanceCardList
+          v-for="total in blockchainTotals"
+          :key="total.chain"
+          :total="total"
+        />
+      </div>
+      <div class="px-6 pt-2 text-end">
+        <BlockchainBalanceStalenessIndicator />
+      </div>
+    </SummaryCard>
+  </div>
+</template>

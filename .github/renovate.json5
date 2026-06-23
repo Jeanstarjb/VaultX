@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":dependencyDashboardApproval",
+    ":pinAllExceptPeerDependencies"
+  ],
+  "dependencyDashboardAutoclose": false,
+  "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "allowedVersions": "/^(24)\\./",
+      "groupName": "Node.js",
+      "matchPackageNames": ["@types/node", "node"]
+    },
+    {
+      "allowedVersions": "<=3",
+      "matchPackageNames": ["tailwindcss"]
+    },
+    {
+      "allowedVersions": "/^3\\.11\\./",
+      "matchPackageNames": ["python"]
+    }
+  ]
+}

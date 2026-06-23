@@ -1,0 +1,254 @@
+<script setup lang="ts">
+import type { DataTableColumn, DataTableSortColumn } from '@rotki/ui-library';
+import type { Exchange, ExchangeFormData } from '@/modules/balances/types/exchanges';
+import { externalLinks } from '@shared/external-links';
+import { useExchanges } from '@/modules/balances/exchanges/use-exchanges';
+import { useConfirmStore } from '@/modules/core/common/use-confirm-store';
+import { useLocationStore } from '@/modules/core/common/use-location-store';
+import { useLocations } from '@/modules/core/common/use-locations';
+import { useNotificationDispatcher } from '@/modules/core/notifications/use-notification-dispatcher';
+import { TableId, useRememberTableSorting } from '@/modules/core/table/use-remember-table-sorting';
+import LocationDisplay from '@/modules/history/LocationDisplay.vue';
+import ExchangeKeysFormDialog from '@/modules/settings/api-keys/exchange/ExchangeKeysFormDialog.vue';
+import { useGeneralSettingsStore } from '@/modules/settings/use-general-settings-store';
+import { useSessionSettingsStore } from '@/modules/settings/use-session-settings-store';
+import { useSettingsOperations } from '@/modules/settings/use-settings-operations';
+import ExternalLink from '@/modules/shell/components/ExternalLink.vue';
+import HintMenuIcon from '@/modules/shell/components/HintMenuIcon.vue';
+import RowActions from '@/modules/shell/components/RowActions.vue';
+import TablePageLayout from '@/modules/shell/layout/TablePageLayout.vue';
+
+const nonSyncingExchanges = ref<Exchange[]>([]);
+const exchange = ref<ExchangeFormData>();
+const sort = ref<DataTableSortColumn<Exchange>>({
+  column: 'name',
+  direction: 'asc',
+});
+
+const { exchangesWithKey } = storeToRefs(useLocationStore());
+const { removeExchange } = useExchanges();
+const { connectedExchanges: rows } = storeToRefs(useSessionSettingsStore());
+const { nonSyncingExchanges: current } = storeToRefs(useGeneralSettingsStore());
+const { update } = useSettingsOperations();
+const { show } = useConfirmStore();
+
+const { t } = useI18n({ useScope: 'global' });
+const router = useRouter();
+const route = useRoute('/api-keys/exchanges/');
+const { getExchangeName } = useLocations();
+const { notify } = useNotificationDispatcher();
+
+const cols = computed<DataTableColumn<Exchange>[]>(() => [{
+  align: 'center',
+  cellClass: 'py-0 w-32',
+  key: 'location',
+  label: t('common.location'),
+  sortable: true,
+}, {
+  key: 'name',
+  label: t('common.name'),
+  sortable: true,
+}, {
+  cellClass: 'w-32',
+  key: 'syncEnabled',
+  label: t('exchange_settings.header.sync_enabled'),
+}, {
+  align: 'center',
+  cellClass: 'w-32',
+  key: 'actions',
+  label: t('common.actions_text'),
+}]);
+
+useRememberTableSorting<Exchange>(TableId.EXCHANGE, sort, cols);
+
+function createNewExchange(): ExchangeFormData {
+  return {
+    apiKey: '',
+    apiSecret: '',
+    binanceMarkets: undefined,
+    gateLocation: 'global',
+    krakenAccountType: 'starter',
+    krakenFuturesApiKey: '',
+    krakenFuturesApiSecret: '',
+    location: get(exchangesWithKey)[0],
+    mode: 'add',
+    name: '',
+    newName: '',
+    okxLocation: 'global',
+    passphrase: '',
+  };
+}
+
+function findNonSyncExchangeIndex(exchange: Exchange) {
+  return get(nonSyncingExchanges).findIndex(
+    (item: Exchange) => item.name === exchange.name && item.location === exchange.location,
+  );
+}
+
+function isNonSyncExchange(exchange: Exchange) {
+  return findNonSyncExchangeIndex(exchange) > -1;
+}
+
+function resetNonSyncingExchanges() {
+  set(nonSyncingExchanges, get(current));
+}
+
+async function toggleSync(exchange: Exchange) {
+  const index = findNonSyncExchangeIndex(exchange);
+
+  const data = [...get(nonSyncingExchanges)];
+
+  let enable = true;
+
+  if (index > -1) {
+    enable = false;
+    data.splice(index);
+  }
+  else {
+    data.push({ location: exchange.location, name: exchange.name });
+  }
+
+  const status = await update({
+    nonSyncingExchanges: data,
+  });
+
+  if (!status.success) {
+    notify({
+      display: true,
+      message: t('exchange_settings.sync.messages.description', {
+        action: enable ? t('exchange_settings.sync.messages.enable') : t('exchange_settings.sync.messages.disable'),
+        location: exchange.location,
+        message: status.message,
+        name: exchange.name,
+      }),
+      title: t('exchange_settings.sync.messages.title'),
+    });
+  }
+
+  resetNonSyncingExchanges();
+}
+
+function addExchange() {
+  set(exchange, createNewExchange());
+}
+
+function editExchange(exchangePayload: Exchange) {
+  set(exchange, {
+    ...createNewExchange(),
+    ...exchangePayload,
+    mode: 'edit',
+    newName: exchangePayload.name,
+  });
+}
+
+async function remove(item: Exchange) {
+  await removeExchange(item);
+}
+
+function showRemoveConfirmation(item: Exchange) {
+  show({
+    message: t('exchange_settings.confirmation.message', {
+      location: item ? getExchangeName(item.location) : '',
+      name: item?.name ?? '',
+    }),
+    title: t('exchange_settings.confirmation.title'),
+  }, () => remove(item));
+}
+
+onBeforeMount(() => {
+  resetNonSyncingExchanges();
+});
+
+watch(route, async (route) => {
+  const { query } = route;
+
+  if (query.add) {
+    addExchange();
+    await router.replace({ query: {} });
+  }
+  else if (query.location && query.name) {
+    // Find the exchange to edit based on location and name from query params
+    const exchangeToEdit = get(rows).find(
+      ex => ex.location === query.location && ex.name === query.name,
+    );
+    if (exchangeToEdit) {
+      editExchange(exchangeToEdit);
+      await router.replace({ query: {} });
+    }
+  }
+}, { immediate: true });
+</script>
+
+<template>
+  <TablePageLayout
+    class="exchange-settings"
+    data-cy="exchanges"
+    :title="[
+      t('navigation_menu.api_keys'),
+      t('navigation_menu.api_keys_sub.exchanges'),
+    ]"
+  >
+    <template #buttons>
+      <RuiButton
+        color="primary"
+        size="lg"
+        data-cy="add-exchange"
+        @click="addExchange()"
+      >
+        <template #prepend>
+          <RuiIcon name="lu-plus" />
+        </template>
+        {{ t('exchange_settings.dialog.add.title') }}
+      </RuiButton>
+    </template>
+
+    <RuiCard>
+      <div class="flex flex-row-reverse mb-2">
+        <HintMenuIcon>
+          <i18n-t
+            scope="global"
+            keypath="exchange_settings.subtitle"
+            tag="div"
+          >
+            <ExternalLink
+              :text="t('exchange_settings.usage_guide')"
+              :url="externalLinks.usageGuideSection.addingAnExchange"
+            />
+          </i18n-t>
+        </HintMenuIcon>
+      </div>
+
+      <RuiDataTable
+        v-model:sort="sort"
+        outlined
+        row-attr="name"
+        data-cy="exchange-table"
+        :rows="rows"
+        :cols="cols"
+      >
+        <template #item.location="{ row }">
+          <LocationDisplay :identifier="row.location" />
+        </template>
+        <template #item.syncEnabled="{ row }">
+          <RuiSwitch
+            color="primary"
+            :model-value="!isNonSyncExchange(row)"
+            hide-details
+            @update:model-value="toggleSync(row)"
+          />
+        </template>
+        <template #item.actions="{ row }">
+          <RowActions
+            align="center"
+            :delete-tooltip="t('exchange_settings.delete.tooltip')"
+            :edit-tooltip="t('exchange_settings.edit.tooltip')"
+            @delete-click="showRemoveConfirmation(row)"
+            @edit-click="editExchange(row)"
+          />
+        </template>
+      </RuiDataTable>
+    </RuiCard>
+
+    <ExchangeKeysFormDialog v-model="exchange" />
+  </TablePageLayout>
+</template>

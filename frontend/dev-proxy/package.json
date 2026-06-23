@@ -1,0 +1,25 @@
+{
+  "name": "@rotki/dev-proxy",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "keywords": [],
+  "license": "AGPL-3.0",
+  "author": "Rotki Solutions GmbH",
+  "scripts": {
+    "serve": "tsx --env-file=.env --watch ./src/index.ts"
+  },
+  "dependencies": {
+    "body-parser": "catalog:",
+    "express": "catalog:",
+    "http-proxy-middleware": "catalog:"
+  },
+  "devDependencies": {
+    "@types/body-parser": "catalog:",
+    "@types/express": "catalog:",
+    "@types/node": "catalog:",
+    "consola": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

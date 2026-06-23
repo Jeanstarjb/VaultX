@@ -1,0 +1,426 @@
+import logging
+from collections import defaultdict
+from collections.abc import Iterator
+from importlib import import_module
+from types import ModuleType
+from typing import TYPE_CHECKING, Any, Optional
+
+from rotkehlchen.api.websockets.typedefs import HistoryEventsStep
+from rotkehlchen.db.constants import (
+    BINANCE_MARKETS_KEY,
+    GATE_LOCATION_KEY,
+    KRAKEN_ACCOUNT_TYPE_KEY,
+    KRAKEN_FUTURES_API_KEY_KEY,
+    KRAKEN_FUTURES_API_SECRET_KEY,
+    OKX_LOCATION_KEY,
+)
+from rotkehlchen.db.history_events import DBHistoryEvents
+from rotkehlchen.db.settings import CachedSettings
+from rotkehlchen.errors.misc import InputError
+from rotkehlchen.exchanges.binance import BINANCE_BASE_URL, BINANCEUS_BASE_URL
+from rotkehlchen.exchanges.exchange import ExchangeInterface, ExchangeWithExtras
+from rotkehlchen.logging import RotkehlchenLogsAdapter
+from rotkehlchen.types import (
+    ApiKey,
+    ApiSecret,
+    ExchangeApiCredentials,
+    ExchangeAuthCredentials,
+    Location,
+    Timestamp,
+)
+from rotkehlchen.user_messages import MessagesAggregator
+
+from .constants import EXCHANGES_WITHOUT_API_SECRET, SUPPORTED_EXCHANGES
+
+if TYPE_CHECKING:
+    from rotkehlchen.db.dbhandler import DBHandler
+    from rotkehlchen.exchanges.gate import GateLocation
+    from rotkehlchen.exchanges.kraken import KrakenAccountType
+    from rotkehlchen.exchanges.okx import OkxLocation
+
+logger = logging.getLogger(__name__)
+log = RotkehlchenLogsAdapter(logger)
+
+
+class ExchangeManager:
+
+    def __init__(self, msg_aggregator: MessagesAggregator) -> None:
+        self.connected_exchanges: dict[Location, list[ExchangeInterface]] = defaultdict(list)
+        self.msg_aggregator = msg_aggregator
+
+    @staticmethod
+    def _get_exchange_module_name(location: Location) -> str:
+        if location == Location.BINANCEUS:
+            return str(Location.BINANCE)
+
+        return str(location)
+
+    def connected_and_syncing_exchanges_num(self) -> int:
+        return sum(1 for _ in self.iterate_exchanges())
+
+    def get_exchange(self, name: str, location: Location) -> ExchangeInterface | None:
+        """Get the exchange object for an exchange with a given name and location
+
+        Returns None if it can not be found
+        """
+        exchanges_list = self.connected_exchanges.get(location)
+        if exchanges_list is None:
+            return None
+
+        for exchange in exchanges_list:
+            if exchange.name == name:
+                return exchange
+
+        return None
+
+    def iterate_exchanges(self) -> Iterator[ExchangeInterface]:
+        """Iterate all connected and syncing exchanges"""
+        # non_syncing_exchanges is a cached setting kept in sync on every write, so read it
+        # from the in-memory cache instead of doing a full settings DB read on every call.
+        excluded = CachedSettings().get_settings().non_syncing_exchanges
+        for exchanges in self.connected_exchanges.values():
+            for exchange in exchanges:
+                # We are not yielding excluded exchanges
+                if exchange.location_id() not in excluded:
+                    yield exchange
+
+    def edit_exchange(
+            self,
+            name: str,
+            location: Location,
+            new_name: str | None,
+            api_key: ApiKey | None,
+            api_secret: ApiSecret | None,
+            passphrase: str | None,
+            kraken_account_type: Optional['KrakenAccountType'],
+            kraken_futures_api_key: ApiKey | None,
+            kraken_futures_api_secret: ApiSecret | None,
+            binance_selected_trade_pairs: list[str] | None,
+            okx_location: Optional['OkxLocation'],
+            gate_location: Optional['GateLocation'] = None,
+    ) -> tuple[bool, str]:
+        """Edits both the exchange object and the database entry
+
+        Returns True if an entry was found and edited and false otherwise
+        """
+        exchangeobj = self.get_exchange(name=name, location=location)
+        if not exchangeobj:
+            return False, f'Could not find {location!s} exchange {name} for editing'
+
+        # First validate exchange credentials
+        edited = exchangeobj.edit_exchange_credentials(ExchangeAuthCredentials(
+            api_key=api_key,
+            api_secret=api_secret,
+            passphrase=passphrase,
+        ))
+        if edited is True:
+            try:
+                credentials_are_valid, msg = exchangeobj.validate_api_key()
+            except Exception as e:  # pylint: disable=broad-except
+                msg = str(e)
+                credentials_are_valid = False
+
+            if credentials_are_valid is False:
+                exchangeobj.reset_to_db_credentials()
+                return False, f'New credentials are invalid. {msg}'
+
+        # Then edit extra properties if needed
+        if isinstance(exchangeobj, ExchangeWithExtras):
+            success, msg = exchangeobj.edit_exchange_extras({
+                KRAKEN_ACCOUNT_TYPE_KEY: kraken_account_type,
+                KRAKEN_FUTURES_API_KEY_KEY: kraken_futures_api_key,
+                KRAKEN_FUTURES_API_SECRET_KEY: kraken_futures_api_secret,
+                BINANCE_MARKETS_KEY: binance_selected_trade_pairs,
+                OKX_LOCATION_KEY: okx_location,
+                GATE_LOCATION_KEY: gate_location,
+            })
+            if success is False:
+                exchangeobj.reset_to_db_credentials()
+                return False, f'Failed to edit exchange extras. {msg}'
+
+        try:
+            with self.database.user_write() as cursor:
+                self.database.edit_exchange(
+                    cursor,
+                    name=name,
+                    location=location,
+                    new_name=new_name,
+                    api_key=api_key,
+                    api_secret=api_secret,
+                    passphrase=passphrase,
+                    kraken_account_type=kraken_account_type,
+                    kraken_futures_api_key=kraken_futures_api_key,
+                    kraken_futures_api_secret=kraken_futures_api_secret,
+                    binance_selected_trade_pairs=binance_selected_trade_pairs,
+                    okx_location=okx_location,
+                    gate_location=gate_location,
+                )
+        except InputError as e:
+            exchangeobj.reset_to_db_credentials()  # DB is already rolled back at this point
+            if isinstance(exchangeobj, ExchangeWithExtras):
+                exchangeobj.reset_to_db_extras()
+            return False, f"Couldn't update exchange properties in the DB. {e!s}"
+
+        # Finally edit the name of the exchange object
+        if new_name is not None:
+            exchangeobj.name = new_name
+
+        return True, ''
+
+    def delete_exchange(self, name: str, location: Location) -> tuple[bool, str]:
+        """
+        Deletes an exchange with the specified name + location from both connected_exchanges
+        and the DB.
+        """
+        if self.get_exchange(name=name, location=location) is None:
+            return False, f'{location!s} exchange {name} is not registered'
+
+        exchanges_list = self.connected_exchanges.get(location)
+        if exchanges_list is None:
+            return False, f'{location!s} exchange {name} is not registered'
+
+        if len(exchanges_list) == 1:  # if is last exchange of this location
+            self.connected_exchanges.pop(location)
+        else:
+            self.connected_exchanges[location] = [x for x in exchanges_list if x.name != name]
+        with self.database.user_write() as write_cursor:  # Also remove it from the db
+            self.database.remove_exchange(write_cursor=write_cursor, name=name, location=location)
+            self.database.delete_used_query_range_for_exchange(
+                write_cursor=write_cursor,
+                location=location,
+                exchange_name=name,
+            )
+        return True, ''
+
+    def delete_all_exchanges(self) -> None:
+        """Deletes all exchanges from the manager. Not from the DB"""
+        self.connected_exchanges.clear()
+
+    def get_connected_exchanges_info(self) -> list[dict[str, Any]]:
+        exchange_info = []
+        for location, exchanges in self.connected_exchanges.items():
+            for exchangeobj in exchanges:
+                data = {'location': str(location), 'name': exchangeobj.name}
+                if location == Location.KRAKEN:  # ignore type since we know this is kraken here
+                    data[KRAKEN_ACCOUNT_TYPE_KEY] = str(exchangeobj.account_type)  # type: ignore
+                elif location == Location.OKX:  # ignore type since we know this is okx here
+                    data[OKX_LOCATION_KEY] = exchangeobj.okx_location.serialize()  # type: ignore
+                elif location == Location.GATE:  # ignore type since we know this is gate here
+                    data[GATE_LOCATION_KEY] = exchangeobj.gate_location.serialize()  # type: ignore
+
+                exchange_info.append(data)
+
+        return exchange_info
+
+    def _get_exchange_module(self, location: Location) -> ModuleType:
+        module_name = self._get_exchange_module_name(location)
+        try:
+            module = import_module(f'rotkehlchen.exchanges.{module_name}')
+        except ModuleNotFoundError:
+            # This should never happen
+            raise AssertionError(
+                f'Tried to initialize unknown exchange {location!s}. Should not happen',
+            ) from None
+
+        return module
+
+    def setup_exchange(
+            self,
+            name: str,
+            location: Location,
+            api_key: ApiKey,
+            api_secret: ApiSecret | None,
+            database: 'DBHandler',
+            passphrase: str | None = None,
+            **kwargs: Any,
+    ) -> tuple[bool, str]:
+        """
+        Setup a new exchange with an api key, an api secret.
+
+        For some exchanges there is more attributes to add
+        """
+        if location not in SUPPORTED_EXCHANGES:  # also checked via marshmallow
+            return False, f'Attempted to register unsupported exchange {name}'
+
+        if self.get_exchange(name=name, location=location) is not None:
+            return False, f'{location!s} exchange {name} is already registered'
+
+        api_credentials = ExchangeApiCredentials(
+            name=name,
+            location=location,
+            api_key=api_key,
+            api_secret=api_secret,
+            passphrase=passphrase,
+        )
+        exchange: ExchangeInterface = self.initialize_exchange(
+            module=self._get_exchange_module(location),
+            credentials=api_credentials,
+            database=database,
+            **kwargs,
+        )
+        try:
+            result, message = exchange.validate_api_key()
+        except Exception as e:  # pylint: disable=broad-except
+            result = False
+            message = str(e)
+
+        if not result:
+            log.error(
+                f'Failed to validate API key for {location!s} exchange {name}'
+                f' due to {message}',
+            )
+            return False, message
+
+        self.connected_exchanges[location].append(exchange)
+        return True, ''
+
+    def initialize_exchange(
+            self,
+            module: ModuleType,
+            credentials: ExchangeApiCredentials,
+            database: 'DBHandler',
+            **kwargs: Any,
+    ) -> ExchangeInterface:
+        maybe_exchange = self.get_exchange(name=credentials.name, location=credentials.location)
+        if maybe_exchange:
+            return maybe_exchange  # already initialized
+
+        module_name = module.__name__.split('.')[-1]
+        exchange_ctor = getattr(module, module_name.capitalize())
+        if credentials.passphrase is not None:
+            kwargs['passphrase'] = credentials.passphrase
+        elif credentials.location == Location.BINANCE:
+            kwargs['uri'] = BINANCE_BASE_URL
+        elif credentials.location == Location.BINANCEUS:
+            kwargs['uri'] = BINANCEUS_BASE_URL
+
+        params = {
+            'name': credentials.name,
+            'api_key': credentials.api_key,
+            'database': database,
+            'msg_aggregator': self.msg_aggregator,
+            # remove all empty kwargs
+            **{k: v for k, v in kwargs.items() if v is not None},
+        }
+        if credentials.location not in EXCHANGES_WITHOUT_API_SECRET:
+            params['secret'] = credentials.api_secret
+
+        return exchange_ctor(**params)
+
+    def initialize_exchanges(
+            self,
+            exchange_credentials: dict[Location, list[ExchangeApiCredentials]],
+            database: 'DBHandler',
+    ) -> None:
+        log.debug('Initializing exchanges')
+        self.database = database
+        # initialize exchanges for which we have keys and are not already initialized
+        for location, credentials_list in exchange_credentials.items():
+            if location not in SUPPORTED_EXCHANGES:  # in case a no longer supported exchange key is in the DB  # noqa: E501
+                continue
+
+            module = self._get_exchange_module(location)
+            for credentials in credentials_list:
+                extras = database.get_exchange_credentials_extras(
+                    name=credentials.name,
+                    location=credentials.location,
+                )
+                exchange_obj = self.initialize_exchange(
+                    module=module,
+                    credentials=credentials,
+                    database=database,
+                    **extras,
+                )
+                self.connected_exchanges[location].append(exchange_obj)
+        log.debug('Initialized exchanges')
+
+    def get_user_binance_pairs(self, name: str, location: Location) -> list[str]:
+        is_connected = location in self.connected_exchanges
+        if is_connected:
+            return self.database.get_binance_pairs(name, location)
+        return []
+
+    def query_exchange_history_events(self, location: Location, name: str | None) -> None:
+        """Queries new history events for the specified exchange.
+
+        May raise:
+        - RemoteError if the exchange's remote query fails
+        """
+        with self.database.conn.read_ctx() as cursor:
+            excluded = self.database.get_settings(cursor).non_syncing_exchanges
+        exchanges_list = []
+        if name is not None:
+            if (exchange := self.get_exchange(name=name, location=location)) is None:
+                log.error(
+                    'Failed to query history events for unknown exchange. '
+                    f'Location: {location!s}, Name: {name}',
+                )
+                return
+            exchanges_list.append(exchange)
+        else:
+            if (exchanges := self.connected_exchanges.get(location)) is None:
+                log.error(
+                    'Unable to query history events with no connected exchanges '
+                    f'for location: {location!s}',
+                )
+                return
+            exchanges_list.extend(exchanges)
+
+        for exchange in exchanges_list:
+            if exchange.location_id() in excluded:
+                log.info(
+                    'Skipping history events query for disabled syncing exchange. '
+                    f'Location: {exchange.location!s}, Name: {exchange.name}',
+                )
+                continue
+            exchange.query_history_events()
+
+    def requery_exchange_history_events(
+            self,
+            location: Location,
+            name: str,
+            start_ts: Timestamp,
+            end_ts: Timestamp,
+    ) -> tuple[int, int, int, Timestamp]:
+        """Query an exchange instance for certain range of time measured in seconds
+
+        May raise:
+            - InputError: if the exchange instance can't be found.
+            - DeserializationError
+            - IntegrityError
+        """
+        if (exchange := self.get_exchange(name=name, location=location)) is None:
+            raise InputError(f'{location!s} exchange {name} is not registered')
+        with self.database.conn.read_ctx() as cursor:
+            excluded = self.database.get_settings(cursor).non_syncing_exchanges
+        if exchange.location_id() in excluded:
+            raise InputError(f'Syncing for {location!s} exchange {name} is disabled')
+
+        exchange.send_history_events_status_msg(
+            step=HistoryEventsStep.QUERYING_EVENTS_STARTED,
+        )
+        exchange.send_history_events_status_msg(
+            step=HistoryEventsStep.QUERYING_EVENTS_STATUS_UPDATE,
+            period=[start_ts, end_ts],
+        )
+        events_list, actual_end_ts = exchange.query_online_history_events(
+            start_ts=start_ts,
+            end_ts=end_ts,
+            force_refresh=True,
+        )
+        exchange.send_history_events_status_msg(step=HistoryEventsStep.QUERYING_EVENTS_FINISHED)
+        if (total_events := len(events_list)) == 0:
+            return 0, 0, 0, actual_end_ts
+
+        saved_events_amount = 0
+        with self.database.user_write() as write_cursor:
+            db_manager = DBHistoryEvents(self.database)
+            for event in events_list:
+                if db_manager.add_history_event(
+                    write_cursor=write_cursor,
+                    event=event,
+                ) is not None:
+                    saved_events_amount += 1
+
+        skipped_events = total_events - saved_events_amount
+        return total_events, saved_events_amount, skipped_events, actual_end_ts
