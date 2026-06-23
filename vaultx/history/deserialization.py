@@ -1,0 +1,12 @@
+from vaultx.errors.serialization import DeserializationError
+from vaultx.fval import AcceptableFValInitInput, FVal
+from vaultx.types import Price
+
+
+def deserialize_price(amount: AcceptableFValInitInput) -> Price:
+    try:
+        result = Price(FVal(amount))
+    except ValueError as e:
+        raise DeserializationError(f'Failed to deserialize a price/rate entry: {e!s}') from e
+
+    return result

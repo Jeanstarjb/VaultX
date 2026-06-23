@@ -1,0 +1,138 @@
+import logging
+from typing import TYPE_CHECKING, Final
+
+from eth_typing import ABI
+
+from vaultx.accounting.structures.balance import Balance
+from vaultx.assets.utils import normalized_fval_value_decimals
+from vaultx.chain.ethereum.interfaces.balances import BalancesSheetType, ProtocolWithGauges
+from vaultx.chain.ethereum.modules.curve.constants import VOTING_ESCROW
+from vaultx.chain.evm.constants import DEFAULT_TOKEN_DECIMALS
+from vaultx.chain.evm.contracts import EvmContract
+from vaultx.chain.evm.decoding.curve.constants import CPT_CURVE
+from vaultx.chain.evm.types import string_to_evm_address
+from vaultx.constants.assets import A_CRV
+from vaultx.db.filtering import EvmEventFilterQuery
+from vaultx.errors.misc import RemoteError
+from vaultx.errors.serialization import DeserializationError
+from vaultx.history.events.structures.types import HistoryEventSubType, HistoryEventType
+from vaultx.inquirer import Inquirer
+from vaultx.logging import VaultXLogsAdapter
+from vaultx.types import ChecksumEvmAddress, Location
+
+if TYPE_CHECKING:
+    from vaultx.chain.ethereum.decoding.decoder import EthereumTransactionDecoder
+    from vaultx.chain.ethereum.node_inquirer import EthereumInquirer
+    from vaultx.history.events.structures.evm_event import EvmEvent
+
+VOTE_ESCROW_ABI: Final[ABI] = [{'inputs': [{'name': 'arg0', 'type': 'address'}], 'name': 'locked', 'outputs': [{'name': 'amount', 'type': 'int128'}, {'name': 'end', 'type': 'uint256'}], 'stateMutability': 'view', 'type': 'function'}]  # noqa: E501
+logger = logging.getLogger(__name__)
+log = VaultXLogsAdapter(logger)
+
+
+class CurveBalances(ProtocolWithGauges):
+    """
+    Query balances in legacy Curve gauges.
+    LP tokens are already queried by the normal token detection.
+
+    Note: The new curve gauges don't require this class, because they mint a liquid token in return
+    """
+
+    def __init__(
+            self,
+            evm_inquirer: 'EthereumInquirer',
+            tx_decoder: 'EthereumTransactionDecoder',
+    ):
+        super().__init__(
+            evm_inquirer=evm_inquirer,
+            tx_decoder=tx_decoder,
+            counterparty=CPT_CURVE,
+            deposit_event_types={(HistoryEventType.DEPOSIT, HistoryEventSubType.DEPOSIT_TO_PROTOCOL)},  # noqa: E501
+            gauge_deposit_event_types={(HistoryEventType.DEPOSIT, HistoryEventSubType.DEPOSIT_TO_PROTOCOL)},  # noqa: E501
+            excluded_addresses=[VOTING_ESCROW],  # exclude the veCRV from the list of interacted contracts  # noqa: E501
+        )
+
+    def get_gauge_address(self, event: 'EvmEvent') -> ChecksumEvmAddress | None:
+        return event.address
+
+    def query_balances(self) -> 'BalancesSheetType':
+        """Query gauge balances and CRV deposited in the veCRV contract"""
+        balances = super().query_balances()  # gauge balances
+        db_filter = EvmEventFilterQuery.make(
+            assets=(A_CRV,),
+            counterparties=[self.counterparty],
+            type_and_subtype_combinations=self.deposit_event_types,
+            location=Location.from_chain_id(self.evm_inquirer.chain_id),
+            addresses=[VOTING_ESCROW],
+        )
+        with self.event_db.db.conn.read_ctx() as cursor:
+            events = self.event_db.get_history_events_internal(
+                cursor=cursor,
+                filter_query=db_filter,
+            )
+
+        if len(events) == 0:
+            return balances
+
+        unique_depositors: set[ChecksumEvmAddress] = set()
+        unique_depositors.update(
+            string_to_evm_address(event.location_label) for event in events
+            if event.location_label is not None
+        )
+        self._query_and_save_vecrv_balances(
+            addresses=list(unique_depositors),
+            balances=balances,
+        )
+        return balances
+
+    def _query_and_save_vecrv_balances(
+            self,
+            addresses: list[ChecksumEvmAddress],
+            balances: 'BalancesSheetType',
+    ) -> None:
+        """
+        This logic handles CRV deposits into the escrow contract among
+        the decoded events. It queries `locked` instead of `balanceOf` to get the
+        deposited CRV via multicall.
+        """
+        if len(addresses) == 0:
+            return
+
+        voting_escrow_contract = EvmContract(
+            address=VOTING_ESCROW,
+            abi=VOTE_ESCROW_ABI,
+            deployed_block=0,
+        )
+        try:
+            results = self.evm_inquirer.multicall(
+                calls=[(
+                    voting_escrow_contract.address,
+                    voting_escrow_contract.encode(method_name='locked', arguments=[address]),
+                ) for address in addresses],
+            )
+        except RemoteError as e:
+            log.error(f'Failed to query locked CRV balances via multicall due to {e!s}')
+            return
+
+        price = Inquirer.find_main_currency_price(A_CRV)
+        for idx, result in enumerate(results):
+            address = addresses[idx]
+            locked_raw = voting_escrow_contract.decode(
+                result=result,
+                method_name='locked',
+                arguments=[address],
+            )[0]
+            try:
+                if (locked_amount := normalized_fval_value_decimals(
+                    amount=locked_raw,
+                    decimals=DEFAULT_TOKEN_DECIMALS,
+                )) == 0:
+                    continue
+            except DeserializationError as e:
+                log.error(f'Failed to decode locked CRV balances via multicall due to {e!s}')
+                return
+
+            balances[address].assets[A_CRV][self.counterparty] += Balance(
+                amount=locked_amount,
+                value=price * locked_amount,
+            )

@@ -1,0 +1,72 @@
+import pytest
+
+from vaultx.chain.decoding.constants import CPT_GAS
+from vaultx.chain.ethereum.modules.polygon.constants import POLYGON_MIGRATION_ADDRESS
+from vaultx.chain.evm.decoding.polygon.constants import CPT_POLYGON
+from vaultx.constants import ZERO
+from vaultx.constants.assets import A_ETH, A_ETH_MATIC, A_ETH_POL
+from vaultx.fval import FVal
+from vaultx.history.events.structures.evm_event import EvmEvent
+from vaultx.history.events.structures.types import HistoryEventSubType, HistoryEventType
+from vaultx.tests.utils.ethereum import get_decoded_events_of_transaction
+from vaultx.types import Location, TimestampMS, deserialize_evm_tx_hash
+
+
+@pytest.mark.vcr
+@pytest.mark.parametrize('ethereum_accounts', [['0x692C673814eDB9Fe6DB2a6F4227F40524240Cbec']])
+def test_matic_to_pol_migration(ethereum_inquirer, ethereum_accounts):
+    tx_hash = deserialize_evm_tx_hash('0x6c30b202e7223ea93b9d1c898d7012b699d14bec5434e8839fc290858718f6a2')  # noqa: E501
+    events, _ = get_decoded_events_of_transaction(evm_inquirer=ethereum_inquirer, tx_hash=tx_hash)
+    amount = '10000.28'
+    expected_events = [EvmEvent(
+        tx_ref=tx_hash,
+        sequence_index=0,
+        timestamp=(timestamp := TimestampMS(1698285215000)),
+        location=Location.ETHEREUM,
+        event_type=HistoryEventType.SPEND,
+        event_subtype=HistoryEventSubType.FEE,
+        asset=A_ETH,
+        amount=FVal(gas_str := '0.001792178291324676'),
+        location_label=ethereum_accounts[0],
+        notes=f'Burn {gas_str} ETH for gas',
+        counterparty=CPT_GAS,
+    ), EvmEvent(
+        tx_ref=tx_hash,
+        sequence_index=372,
+        timestamp=timestamp,
+        location=Location.ETHEREUM,
+        event_type=HistoryEventType.INFORMATIONAL,
+        event_subtype=HistoryEventSubType.APPROVE,
+        asset=A_ETH_MATIC,
+        amount=ZERO,
+        location_label=ethereum_accounts[0],
+        notes=f'Revoke MATIC spending approval of {ethereum_accounts[0]} by {POLYGON_MIGRATION_ADDRESS}',  # noqa: E501
+        address=POLYGON_MIGRATION_ADDRESS,
+    ), EvmEvent(
+        tx_ref=tx_hash,
+        sequence_index=373,
+        timestamp=timestamp,
+        location=Location.ETHEREUM,
+        event_type=HistoryEventType.MIGRATE,
+        event_subtype=HistoryEventSubType.SPEND,
+        asset=A_ETH_MATIC,
+        amount=FVal(amount),
+        location_label=ethereum_accounts[0],
+        notes=f'Migrate {amount} MATIC to POL',
+        counterparty=CPT_POLYGON,
+        address=POLYGON_MIGRATION_ADDRESS,
+    ), EvmEvent(
+        tx_ref=tx_hash,
+        sequence_index=374,
+        timestamp=timestamp,
+        location=Location.ETHEREUM,
+        event_type=HistoryEventType.MIGRATE,
+        event_subtype=HistoryEventSubType.RECEIVE,
+        asset=A_ETH_POL,
+        amount=FVal(amount),
+        location_label=ethereum_accounts[0],
+        notes=f'Receive {amount} POL from MATIC->POL migration',
+        counterparty=CPT_POLYGON,
+        address=POLYGON_MIGRATION_ADDRESS,
+    )]
+    assert expected_events == events

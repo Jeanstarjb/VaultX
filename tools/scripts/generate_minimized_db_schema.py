@@ -1,7 +1,7 @@
 """
 This script generates a minimized db schema (either user or global databases) for schema
-sanity check and puts it either in rotkehlchen/db/minimized_schema.py or
-rotkehlchen/globaldb/minimized_schema.py depending on the mode.
+sanity check and puts it either in vaultx/db/minimized_schema.py or
+vaultx/globaldb/minimized_schema.py depending on the mode.
 The mode is selected by passing either --db-name user or --db-name global.
 """
 
@@ -11,16 +11,16 @@ import re
 from pathlib import Path
 from typing import Literal
 
-from rotkehlchen.db.checks import db_script_normalizer
-from rotkehlchen.db.schema import (
+from vaultx.db.checks import db_script_normalizer
+from vaultx.db.schema import (
     DB_CREATE_INDEXES as USER_DB_CREATE_INDEXES,
     DB_SCRIPT_CREATE_TABLES as USER_DB_CREATE_TABLES,
 )
-from rotkehlchen.globaldb.schema import (
+from vaultx.globaldb.schema import (
     DB_CREATE_INDEXES as GLOBAL_DB_CREATE_INDEXES,
     DB_SCRIPT_CREATE_TABLES as GLOBAL_DB_CREATE_TABLES,
 )
-from rotkehlchen.utils.misc import get_system_spec
+from vaultx.utils.misc import get_system_spec
 
 p = argparse.ArgumentParser()
 p.add_argument(
@@ -55,9 +55,9 @@ lines = [
 ]
 
 created_at = datetime.datetime.now(tz=datetime.UTC).strftime('%Y-%m-%d %H:%M:%S')
-rotki_version = get_system_spec()['rotkehlchen']
+vaultx_version = get_system_spec()['vaultx']
 lines.extend((
-    f'# Created at {created_at} UTC with rotki version {rotki_version} by {args.author}',
+    f'# Created at {created_at} UTC with vaultx version {vaultx_version} by {args.author}',
     f'MINIMIZED_{db_name.upper()}_DB_SCHEMA = {{',
 ))
 for name, properties in regexp_result:
@@ -90,4 +90,4 @@ lines.append('}')
 
 # Save to the file
 db_module = 'db' if db_name == 'user' else 'globaldb'
-Path(f'rotkehlchen/{db_module}/minimized_schema.py').write_text('\n'.join(lines) + '\n', encoding='utf8')  # noqa: E501
+Path(f'vaultx/{db_module}/minimized_schema.py').write_text('\n'.join(lines) + '\n', encoding='utf8')  # noqa: E501

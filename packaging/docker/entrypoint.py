@@ -93,7 +93,7 @@ def cleanup_tmp() -> None:
 
 
 def load_config_from_file() -> dict[str, Any] | None:
-    config_file = Path('/config/rotki_config.json')
+    config_file = Path('/config/vaultx_config.json')
     if not config_file.exists():
         logger.info('no config file provided')
         return None
@@ -160,7 +160,7 @@ def load_config() -> tuple[list[str], str | None]:
         '--data-dir',
         '/data',
         '--logfile',
-        '/logs/rotki.log',
+        '/logs/vaultx.log',
         '--loglevel',
         logging_level,
     ]
@@ -183,7 +183,7 @@ cleanup_tmp()
 
 config_args, log_level = load_config()
 base_args = [
-    '/usr/sbin/rotki',
+    '/usr/sbin/vaultx',
     '--rest-api-port',
     '4242',
     '--api-cors',
@@ -195,12 +195,12 @@ base_args = [
 # Arguments need to be sanitized for `subprocess.Popen`, as it does not accept `int`
 cmd = [str(arg) for arg in (base_args + config_args)]
 
-logger.info(f'starting rotki backend with arguments {cmd}')
+logger.info(f'starting vaultx backend with arguments {cmd}')
 
-rotki = subprocess.Popen(cmd)
+vaultx = subprocess.Popen(cmd)
 
-if rotki.returncode == 1:
-    logger.error('Failed to start rotki')
+if vaultx.returncode == 1:
+    logger.error('Failed to start vaultx')
     sys.exit(1)
 
 if check_core_api_availability() is False:
@@ -246,7 +246,7 @@ def terminate_process(process_name: str, process: subprocess.Popen) -> None:
 def graceful_exit(received_signal: int, _frame: FrameType | None) -> None:
     logger.info(f'Received signal {received_signal}. Exiting gracefully')
     terminate_process('colibri', colibri)
-    terminate_process('rotki', rotki)
+    terminate_process('vaultx', vaultx)
     terminate_process('nginx', nginx)
     sys.exit(0)
 
@@ -260,8 +260,8 @@ signal(SIGQUIT, graceful_exit)
 while True:
     time.sleep(60)
 
-    if rotki.poll() is not None:
-        logger.error('rotki has terminated exiting')
+    if vaultx.poll() is not None:
+        logger.error('vaultx has terminated exiting')
         sys.exit(1)
 
     if nginx.poll() is not None:

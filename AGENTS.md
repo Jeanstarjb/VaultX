@@ -4,7 +4,7 @@ This file provides guidance for AI coding assistants (e.g., OpenAI Codex CLI, Cl
 
 ## Project Overview
 
-Rotki is a privacy-focused crypto portfolio management and tax reporting application with:
+VaultX is a privacy-focused crypto portfolio management and tax reporting application with:
 - **Python backend** (Flask API, accounting engine, blockchain interactions)
 - **Vue.js/TypeScript frontend** (Electron desktop app + web interface)
 - **Rust service** (Colibri - performance-critical components)
@@ -35,16 +35,16 @@ pnpm dev:web
 ### Backend Development
 ```bash
 # Run backend server
-uv run python -m rotkehlchen --api-port 4242 --websockets-port 4333
+uv run python -m vaultx --api-port 4242 --websockets-port 4333
 
 # Run all backend tests
 uv run python pytestgeventwrapper.py
 
 # Run specific test file
-uv run python pytestgeventwrapper.py rotkehlchen/tests/api/test_assets.py
+uv run python pytestgeventwrapper.py vaultx/tests/api/test_assets.py
 
 # Run specific test
-uv run python pytestgeventwrapper.py rotkehlchen/tests/api/test_assets.py::test_add_user_asset
+uv run python pytestgeventwrapper.py vaultx/tests/api/test_assets.py::test_add_user_asset
 
 # Filter tests with -k
 uv run python pytestgeventwrapper.py -k add_user_asset
@@ -95,7 +95,7 @@ cargo run -- --database ../data/global.db --port 4343
 ## Code Architecture
 
 ### Backend Structure
-- `rotkehlchen/` - Main Python package
+- `vaultx/` - Main Python package
   - `api/` - REST API and WebSocket handlers
   - `chain/` - Blockchain integrations (Ethereum, Bitcoin, L2s)
   - `exchanges/` - Exchange integrations (Binance, Kraken, etc.)
@@ -432,7 +432,7 @@ pnpm run typecheck                                         # incremental
 
 ### Contribution guide
 
-The contribution guide can be seen here: https://docs.rotki.com/contribution-guides/contribute-as-developer.html
+The contribution guide can be seen here: https://docs.vaultx.com/contribution-guides/contribute-as-developer.html
 
 ### Exchange Addition
 
@@ -575,11 +575,11 @@ Add all labels, subtitles, and error messages to `frontend/app/src/locales/en.js
 
 ### Adding EVM protocol decoders
 
-As an example decoder, we can look at [MakerDAO](https://github.com/rotki/rotki/blob/1039e04304cc034a57060757a1a8ae88b3c51806/rotkehlchen/chain/ethereum/modules/makerdao/decoder.py).
+As an example decoder, we can look at [MakerDAO](https://github.com/vaultx/vaultx/blob/1039e04304cc034a57060757a1a8ae88b3c51806/vaultx/chain/ethereum/modules/makerdao/decoder.py).
 
 It needs to contain a class that inherits from the `DecoderInterface` and is named `ModulenameDecoder`.
 
-Note: If your new decoder decodes an airdrop's claiming event and this airdrop is present in the [data repo airdrop index](https://github.com/rotki/data/blob/develop/airdrops/index_v2.json) with `has_decoder` as `false`, please update that also.
+Note: If your new decoder decodes an airdrop's claiming event and this airdrop is present in the [data repo airdrop index](https://github.com/vaultx/data/blob/develop/airdrops/index_v2.json) with `has_decoder` as `false`, please update that also.
 
 ### Decoder scope policy (performance-critical)
 
@@ -609,7 +609,7 @@ If a chain cannot be queried via explorer/indexer APIs (`etherscanscan` / `route
 1. Add a public RPC node for the chain in the test via `*_manager_connect_at_start` + `WeightedNode(NodeName(...))`.
 2. Query tx/receipt/logs from RPC directly (not from explorer APIs).
 3. If internal txs are not needed for the specific decoder path, patch:
-   `rotkehlchen.chain.evm.transactions.EvmTransactions._query_and_save_internal_transactions_for_range_or_parent_hash`
+   `vaultx.chain.evm.transactions.EvmTransactions._query_and_save_internal_transactions_for_range_or_parent_hash`
    to return `[]`.
 4. Keep the test focused on decoded events from logs/transfers.
 5. Prefer deterministic assertions and exact tx-hash regression tests.
@@ -635,7 +635,7 @@ The `enricher_rules()` define any functions that would be used as long as this m
 
 In very simple terms, the way the decoding works is that we go through all the transactions of the user and we apply all decoders to each transaction event that touches a tracked address. The first decoder that matches creates a decoded event.
 
-The event creation consists of creating a `HistoryBaseEntry`. These are the most basic form of events in rotki and are used everywhere. The fields as far as decoded transactions are concerned are explained below:
+The event creation consists of creating a `HistoryBaseEntry`. These are the most basic form of events in vaultx and are used everywhere. The fields as far as decoded transactions are concerned are explained below:
 
 - `group_identifier` is always the transaction hash. This identifies history events in the same transaction.
 - `sequence_index` is the order of the event in the transaction. Many times this is the log index, but decoders tend to play with this to make events appear in a specific way.
@@ -651,9 +651,9 @@ The event creation consists of creating a `HistoryBaseEntry`. These are the most
 
 #### Event type/subtype and counterparty
 
-Each combination of event type and subtype and counterparty creates a new unique event type. This is important as they are all treated differently in many parts of rotki, including the accounting. But most importantly this is what determines how they appear in the UI!
+Each combination of event type and subtype and counterparty creates a new unique event type. This is important as they are all treated differently in many parts of vaultx, including the accounting. But most importantly this is what determines how they appear in the UI!
 
-The mapping of these HistoryEvents types, subtypes, and categories is done in [rotkehlchen/accounting/constants.py](https://github.com/rotki/rotki/blob/17b4368bc15043307fa6acf536b5237b3840c40e/rotkehlchen/accounting/constants.py).
+The mapping of these HistoryEvents types, subtypes, and categories is done in [vaultx/accounting/constants.py](https://github.com/vaultx/vaultx/blob/17b4368bc15043307fa6acf536b5237b3840c40e/vaultx/accounting/constants.py).
 
 ### Hex / bytes constants policy (strict)
 
@@ -669,10 +669,10 @@ The mapping of these HistoryEvents types, subtypes, and categories is done in [r
 
 ### Database schema changes (user DB and global DB)
 
-rotki has two SQLite databases that each carry a version and an ordered list of upgrade scripts: the **user DB** and the **global DB**. The same rule applies to both — when you need a schema change (add/alter a table, add a settings row, backfill data) **do not blindly create a new upgrade and bump the version**. First check whether the latest existing upgrade has already been released:
+vaultx has two SQLite databases that each carry a version and an ordered list of upgrade scripts: the **user DB** and the **global DB**. The same rule applies to both — when you need a schema change (add/alter a table, add a settings row, backfill data) **do not blindly create a new upgrade and bump the version**. First check whether the latest existing upgrade has already been released:
 
 1. Find the highest `vN_vN+1.py` upgrade (the one matching the current version constant — see the per-DB table below).
-2. Check whether that upgrade is **already released**. Read its docstring (it says e.g. "This happened in 1.44" / "This upgrade takes place in v1.44.0") and compare against the latest released rotki version (`docs/changelog.rst` / git tags).
+2. Check whether that upgrade is **already released**. Read its docstring (it says e.g. "This happened in 1.44" / "This upgrade takes place in v1.44.0") and compare against the latest released vaultx version (`docs/changelog.rst` / git tags).
 3. **If the latest upgrade is already released** → create a new `vN_vN+1.py`, bump the version constant, register it in the upgrades list, add a test, and (global DB only) extend the `Literal` in `tests/utils/globaldb.py::patch_for_globaldb_upgrade_to`.
 4. **If the latest upgrade is still unreleased** (same upcoming version as your change) → **add your step to that existing upgrade instead** of creating a new one. Do NOT bump the version and do NOT add a new upgrade file. Add an assertion for your change to that upgrade's existing test rather than a separate test.
 
@@ -680,16 +680,16 @@ Per-DB locations:
 
 | | User DB | Global DB |
 |---|---|---|
-| Version constant | `ROTKEHLCHEN_DB_VERSION` in `rotkehlchen/db/settings.py` | `GLOBAL_DB_VERSION` in `rotkehlchen/globaldb/utils.py` |
-| Upgrade scripts | `rotkehlchen/db/upgrades/vN_vN+1.py` | `rotkehlchen/globaldb/upgrades/vN_vN+1.py` |
-| Upgrades list | `UPGRADES_LIST` in `rotkehlchen/db/upgrade_manager.py` | `UPGRADES_LIST` in `rotkehlchen/globaldb/upgrades/manager.py` |
-| Fresh-create schema | `rotkehlchen/db/schema.py` | `rotkehlchen/globaldb/schema.py` |
+| Version constant | `ROTKEHLCHEN_DB_VERSION` in `vaultx/db/settings.py` | `GLOBAL_DB_VERSION` in `vaultx/globaldb/utils.py` |
+| Upgrade scripts | `vaultx/db/upgrades/vN_vN+1.py` | `vaultx/globaldb/upgrades/vN_vN+1.py` |
+| Upgrades list | `UPGRADES_LIST` in `vaultx/db/upgrade_manager.py` | `UPGRADES_LIST` in `vaultx/globaldb/upgrades/manager.py` |
+| Fresh-create schema | `vaultx/db/schema.py` | `vaultx/globaldb/schema.py` |
 
 Always keep the fresh-create schema (`schema.py`) in sync with the upgrade so newly created DBs match the upgraded state.
 
-**Global DB only — extra hazard:** the global DB also ships as a packaged file (`rotkehlchen/data/global.db`) in the `rotki/data` submodule, which is only regenerated/bumped per release. Bumping `GLOBAL_DB_VERSION` ahead of that packaged DB makes its version (e.g. 17) mismatch the code (e.g. 18), which breaks `soft_reset_assets_list`/`hard_reset_assets_list` (version-equality guard) and the packaged-DB consistency tests — exactly the kind of "tests fail on develop" caused by an unmerged data-repo change. This is the strongest reason to fold into the unreleased upgrade rather than create a premature new version.
+**Global DB only — extra hazard:** the global DB also ships as a packaged file (`vaultx/data/global.db`) in the `vaultx/data` submodule, which is only regenerated/bumped per release. Bumping `GLOBAL_DB_VERSION` ahead of that packaged DB makes its version (e.g. 17) mismatch the code (e.g. 18), which breaks `soft_reset_assets_list`/`hard_reset_assets_list` (version-equality guard) and the packaged-DB consistency tests — exactly the kind of "tests fail on develop" caused by an unmerged data-repo change. This is the strongest reason to fold into the unreleased upgrade rather than create a premature new version.
 
-## Rotki Backend Style Preferences (strict)
+## VaultX Backend Style Preferences (strict)
 
 When editing backend Python and tests, follow these preferences unless explicitly told otherwise:
 
@@ -708,24 +708,24 @@ When editing backend Python and tests, follow these preferences unless explicitl
 
  4. Keep existing codebase idioms first.
  - Match nearby file style even if generic Python style differs.
- - For rotki tests, prefer concise expected-event construction with inline assignments where practical.
+ - For vaultx tests, prefer concise expected-event construction with inline assignments where practical.
 
 ## Testing Strategy
 
 ### Historical balance / accounting refactor context
 
-When a user mentions the "accounting refactor", "accounting buckets", "balance buckets", or issue/PR `#12204`, assume they are referring to the historical balance engine in `rotkehlchen/tasks/historical_balances.py` and its `event_metrics` bucket tracking, not the legacy accounting pot/cost-basis code unless they explicitly say cost basis or PnL accounting.
+When a user mentions the "accounting refactor", "accounting buckets", "balance buckets", or issue/PR `#12204`, assume they are referring to the historical balance engine in `vaultx/tasks/historical_balances.py` and its `event_metrics` bucket tracking, not the legacy accounting pot/cost-basis code unless they explicitly say cost basis or PnL accounting.
 
 Key files:
-- `rotkehlchen/tasks/historical_balances.py` — bucket derivation and event metric generation.
-- `rotkehlchen/balances/historical.py` — historical balance query/read API.
-- `rotkehlchen/db/schema.py` — `event_metrics` schema.
-- `rotkehlchen/db/history_events.py` — stale marker invalidation when events change.
-- `rotkehlchen/tests/unit/test_historical_balances.py` and `rotkehlchen/tests/api/test_historical_balances.py` — primary tests.
+- `vaultx/tasks/historical_balances.py` — bucket derivation and event metric generation.
+- `vaultx/balances/historical.py` — historical balance query/read API.
+- `vaultx/db/schema.py` — `event_metrics` schema.
+- `vaultx/db/history_events.py` — stale marker invalidation when events change.
+- `vaultx/tests/unit/test_historical_balances.py` and `vaultx/tests/api/test_historical_balances.py` — primary tests.
 
 ### Backend Testing
 - Uses pytest with gevent for async testing
-- Extensive fixtures in `rotkehlchen/tests/fixtures/`
+- Extensive fixtures in `vaultx/tests/fixtures/`
 - Mock external APIs for deterministic tests
 - Database fixtures for integration testing
 - Make sure that all EVM addresses constant literals you add in the code are properly checksummed. The output of to_checksum_address() is what they should be. Do not use string_to_evm_address(). This does not checksum the address.
@@ -777,7 +777,7 @@ python package.py
 
 ## Code Review Guidelines
 
-When reviewing rotki code, follow these principles to avoid false positives:
+When reviewing vaultx code, follow these principles to avoid false positives:
 
 ### 1. No Assumptions Policy
 - Do NOT assume error handling is missing without tracing function implementations
@@ -789,7 +789,7 @@ When reviewing rotki code, follow these principles to avoid false positives:
 - `request_get()` - HTTP wrapper that handles all errors internally
 - `globaldb_get_*()` - Database functions with built-in error handling
 - `get_or_create_evm_asset()` - Asset creation with validation
-- Functions from `rotkehlchen.utils.network` generally handle errors
+- Functions from `vaultx.utils.network` generally handle errors
 
 ### 3. Pre-validated Types (no runtime validation needed)
 - `ChainID` - Enum type with compile-time validation

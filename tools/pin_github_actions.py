@@ -2,7 +2,7 @@
 
 Usage:
     python tools/pin_github_actions.py actions/checkout@v6 [owner/repo@ref ...]
-    python tools/pin_github_actions.py --file .github/workflows/rotki_ci.yml
+    python tools/pin_github_actions.py --file .github/workflows/vaultx_ci.yml
 
 Prints one line per input in the form:
     owner/repo@<full-sha>  # <resolved-tag>
@@ -30,7 +30,7 @@ def _request(url: str) -> dict | list:
     headers = {
         'Accept': 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'rotki-pin-github-actions',
+        'User-Agent': 'vaultx-pin-github-actions',
     }
     if (token := os.environ.get('GITHUB_TOKEN')):
         headers['Authorization'] = f'Bearer {token}'

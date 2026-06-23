@@ -1,4 +1,4 @@
-# rotki Release Sponsors
+# vaultx Release Sponsors
 
 ## 1.41.0
 

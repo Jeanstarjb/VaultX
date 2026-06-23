@@ -6,11 +6,11 @@ from pathlib import Path
 
 import requests
 
-from rotkehlchen.constants.misc import GLOBALDB_NAME, GLOBALDIR_NAME
-from rotkehlchen.db.settings import CachedSettings
-from rotkehlchen.globaldb.handler import GlobalDBHandler
-from rotkehlchen.logging import TRACE, add_logging_level
-from rotkehlchen.user_messages import MessagesAggregator
+from vaultx.constants.misc import GLOBALDB_NAME, GLOBALDIR_NAME
+from vaultx.db.settings import CachedSettings
+from vaultx.globaldb.handler import GlobalDBHandler
+from vaultx.logging import TRACE, add_logging_level
+from vaultx.user_messages import MessagesAggregator
 
 add_logging_level('TRACE', TRACE)
 
@@ -20,7 +20,7 @@ def parse_args() -> argparse.Namespace:
         prog='assets_database_tool',
         description=(
             'A tool to easily create an updated DB version, instead of running '
-            'rotki with an old clean DB and pulling upgrades manually'
+            'vaultx with an old clean DB and pulling upgrades manually'
         ),
     )
     start_db = p.add_mutually_exclusive_group(required=True)
@@ -89,9 +89,9 @@ def get_remote_global_db(
         return dbpath
 
     if version is not None:
-        url = f'https://github.com/rotki/assets/raw/{branch}/databases/v{version}_global.db'
+        url = f'https://github.com/vaultx/assets/raw/{branch}/databases/v{version}_global.db'
     else:
-        url = f'https://github.com/rotki/rotki/raw/{commit_hash}/rotkehlchen/data/global.db'
+        url = f'https://github.com/vaultx/vaultx/raw/{commit_hash}/vaultx/data/global.db'
 
     try:
         response = requests.get(url=url, timeout=CachedSettings().get_timeout_tuple())

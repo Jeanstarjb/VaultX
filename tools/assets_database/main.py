@@ -35,17 +35,17 @@ import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from rotkehlchen.assets.asset import Asset
-from rotkehlchen.db.constants import UpdateType
-from rotkehlchen.db.dbhandler import DBHandler
-from rotkehlchen.db.updates import RotkiDataUpdater
-from rotkehlchen.globaldb.asset_updates.manager import ASSETS_VERSION_KEY, AssetsUpdater
-from rotkehlchen.user_messages import MessagesAggregator
+from vaultx.assets.asset import Asset
+from vaultx.db.constants import UpdateType
+from vaultx.db.dbhandler import DBHandler
+from vaultx.db.updates import VaultXDataUpdater
+from vaultx.globaldb.asset_updates.manager import ASSETS_VERSION_KEY, AssetsUpdater
+from vaultx.user_messages import MessagesAggregator
 
 from .utils import clean_folder, parse_args, prepare_globaldb
 
 if TYPE_CHECKING:
-    from rotkehlchen.globaldb.handler import GlobalDBHandler
+    from vaultx.globaldb.handler import GlobalDBHandler
 
 
 def _print_collected_messages(msg_aggregator: MessagesAggregator, stage: str) -> None:
@@ -118,7 +118,7 @@ def populate_location_mappings():
     """Apply remote updates to query mappings for assets"""
     msg_aggregator = MessagesAggregator()
     with TemporaryDirectory() as tmp_dir:
-        rotki_updater = RotkiDataUpdater(
+        vaultx_updater = VaultXDataUpdater(
             msg_aggregator=msg_aggregator,
             user_db=DBHandler(
                 user_data_dir=Path(tmp_dir),
@@ -129,9 +129,9 @@ def populate_location_mappings():
                 resume_from_backup=False,
             ),
         )
-        rotki_updater.branch = 'develop'
-        print(f'Applying remote updates from data branch: {rotki_updater.branch}')
-        rotki_updater.check_for_updates(updates=[
+        vaultx_updater.branch = 'develop'
+        print(f'Applying remote updates from data branch: {vaultx_updater.branch}')
+        vaultx_updater.check_for_updates(updates=[
             UpdateType.LOCATION_ASSET_MAPPINGS,
             UpdateType.COUNTERPARTY_ASSET_MAPPINGS,
             UpdateType.RPC_NODES,

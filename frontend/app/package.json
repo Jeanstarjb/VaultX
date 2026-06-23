@@ -1,12 +1,12 @@
 {
-  "name": "rotki",
+  "name": "vaultx",
   "version": "1.43.2",
   "description": "A portfolio tracking, asset analytics and tax reporting application specializing in Cryptoassets that protects your privacy",
   "type": "module",
   "license": "AGPL-3.0",
-  "homepage": "https://rotki.com",
-  "repository": "https://github.com/rotki/rotki",
-  "author": "Rotki Solutions GmbH <info@rotki.com>",
+  "homepage": "https://vaultx.com",
+  "repository": "https://github.com/vaultx/vaultx",
+  "author": "VaultX Solutions GmbH <info@vaultx.com>",
   "main": "dist/main.js",
   "scripts": {
     "build": "run-p typecheck \"build:app {@}\" --",
@@ -40,8 +40,8 @@
   "dependencies": {
     "@reown/appkit": "catalog:",
     "@reown/appkit-adapter-ethers": "catalog:",
-    "@rotki/common": "workspace:*",
-    "@rotki/ui-library": "catalog:",
+    "@vaultx/common": "workspace:*",
+    "@vaultx/ui-library": "catalog:",
     "@types/ws": "catalog:",
     "@vuelidate/core": "catalog:",
     "@vuelidate/validators": "catalog:",

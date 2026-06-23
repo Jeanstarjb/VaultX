@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from rotkehlchen.db.settings import ROTKEHLCHEN_DB_VERSION
+from vaultx.db.settings import ROTKEHLCHEN_DB_VERSION
 
 
 def _git(repo_root: Path, *args: str) -> str:

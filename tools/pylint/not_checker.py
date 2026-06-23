@@ -4,7 +4,7 @@
 import astroid
 from pylint.checkers import BaseChecker, utils
 
-NONBOOLEANNOT_SYMBOL = 'rotki-nonbooleannot'
+NONBOOLEANNOT_SYMBOL = 'vaultx-nonbooleannot'
 NONBOOLEANNOT_MSG = 'Do not use the not operator with non boolean values'
 
 

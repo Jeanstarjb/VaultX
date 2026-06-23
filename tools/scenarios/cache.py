@@ -14,13 +14,13 @@ import shutil
 from pathlib import Path
 from typing import Final
 
-from rotkehlchen.db.settings import ROTKEHLCHEN_DB_VERSION
+from vaultx.db.settings import ROTKEHLCHEN_DB_VERSION
 
-CACHE_ROOT: Final = Path('~/.cache/rotki-scenarios').expanduser()
+CACHE_ROOT: Final = Path('~/.cache/vaultx-scenarios').expanduser()
 BUILD_MARKER: Final = 'BUILD_OK'
 
 _PACKAGE_DIR: Final = Path(__file__).resolve().parent
-_PACKAGED_GLOBALDB: Final = _PACKAGE_DIR.parents[1] / 'rotkehlchen' / 'data' / 'global.db'
+_PACKAGED_GLOBALDB: Final = _PACKAGE_DIR.parents[1] / 'vaultx' / 'data' / 'global.db'
 
 
 def compute_cache_key(profile: str) -> str:

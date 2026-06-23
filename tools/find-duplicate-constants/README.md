@@ -1,10 +1,10 @@
 # Find Duplicate Constants Tool
 
-A fast Rust-based tool to find duplicate byte constants in the rotki Python codebase.
+A fast Rust-based tool to find duplicate byte constants in the vaultx Python codebase.
 
 ## Purpose
 
-This tool scans all Python files in the rotki project to find byte constants (like `b'...'`) that have the same value but are defined multiple times with different names. This helps identify opportunities to consolidate duplicate constants.
+This tool scans all Python files in the vaultx project to find byte constants (like `b'...'`) that have the same value but are defined multiple times with different names. This helps identify opportunities to consolidate duplicate constants.
 
 ## Installation
 
@@ -51,8 +51,8 @@ DUPLICATE FOUND: 2 occurrences
 Byte value: [249, 67, 207, 16, ...]
 Hex representation: f943cf10ef4d1e32...
 --------------------------------------------------------------------------------
-  rotkehlchen/chain/optimism/modules/walletconnect/decoder.py:39 - STAKING_DEPOSIT
-  rotkehlchen/chain/evm/decoding/curve/lend/constants.py:13 - LEVERAGE_ZAP_DEPOSIT_TOPIC
+  vaultx/chain/optimism/modules/walletconnect/decoder.py:39 - STAKING_DEPOSIT
+  vaultx/chain/evm/decoding/curve/lend/constants.py:13 - LEVERAGE_ZAP_DEPOSIT_TOPIC
 ```
 
 ## Integration with CI

@@ -10,9 +10,9 @@ from typing import Final, TypeVar
 
 from eth_utils import to_checksum_address
 
-from rotkehlchen.fval import FVal
-from rotkehlchen.serialization.deserialize import deserialize_evm_tx_hash
-from rotkehlchen.types import ChecksumEvmAddress, EVMTxHash, Timestamp, TimestampMS
+from vaultx.fval import FVal
+from vaultx.serialization.deserialize import deserialize_evm_tx_hash
+from vaultx.types import ChecksumEvmAddress, EVMTxHash, Timestamp, TimestampMS
 
 T = TypeVar('T')
 

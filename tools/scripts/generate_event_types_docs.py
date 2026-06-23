@@ -1,7 +1,7 @@
 """Generate and verify the event-types.md documentation page.
 
 This script reads the canonical EVENT_CATEGORY_MAPPINGS and EVENT_CATEGORY_DETAILS
-from the rotki codebase and either generates a fresh event-types.md page or checks
+from the vaultx codebase and either generates a fresh event-types.md page or checks
 an existing one for drift.
 
 Usage:
@@ -25,12 +25,12 @@ import re
 from pathlib import Path
 from typing import Final
 
-from rotkehlchen.accounting.constants import (
+from vaultx.accounting.constants import (
     DEFAULT,
     EVENT_CATEGORY_DETAILS,
     EVENT_CATEGORY_MAPPINGS,
 )
-from rotkehlchen.history.events.structures.types import (
+from vaultx.history.events.structures.types import (
     EventCategory,
     EventDirection,
     HistoryEventSubType,

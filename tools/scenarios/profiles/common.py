@@ -8,19 +8,19 @@ from typing import TYPE_CHECKING, Any, Final
 
 from eth_utils import to_checksum_address
 
-from rotkehlchen.chain.evm.decoding.constants import ERC20_OR_ERC721_TRANSFER
-from rotkehlchen.history.events.structures.asset_movement import AssetMovement
-from rotkehlchen.history.events.structures.base import HistoryEvent
-from rotkehlchen.history.events.structures.evm_event import EvmEvent
-from rotkehlchen.history.events.structures.swap import SwapEvent
-from rotkehlchen.history.events.structures.types import HistoryEventSubType, HistoryEventType
+from vaultx.chain.evm.decoding.constants import ERC20_OR_ERC721_TRANSFER
+from vaultx.history.events.structures.asset_movement import AssetMovement
+from vaultx.history.events.structures.base import HistoryEvent
+from vaultx.history.events.structures.evm_event import EvmEvent
+from vaultx.history.events.structures.swap import SwapEvent
+from vaultx.history.events.structures.types import HistoryEventSubType, HistoryEventType
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from rotkehlchen.assets.asset import Asset
-    from rotkehlchen.history.events.structures.base import HistoryBaseEntry
-    from rotkehlchen.types import (
+    from vaultx.assets.asset import Asset
+    from vaultx.history.events.structures.base import HistoryBaseEntry
+    from vaultx.types import (
         ChainID,
         ChecksumEvmAddress,
         EvmTransaction,
@@ -66,7 +66,7 @@ def make_chain_state(
     Uses its own seeded factory (not the profile's) so adding chain state
     never shifts the rng stream behind already-modeled profile data.
     """
-    from rotkehlchen.errors.asset import WrongAssetType  # avoid import cycle at module load
+    from vaultx.errors.asset import WrongAssetType  # avoid import cycle at module load
     from tools.scenarios.deterministic import DeterministicFactory
 
     factory = DeterministicFactory(seed + CHAIN_STATE_SEED_OFFSET)
@@ -110,7 +110,7 @@ def make_snapshots(
     portfolios accumulate. Location rows include the 'total' entry that the
     netvalue statistics endpoint reads.
     """
-    from rotkehlchen.fval import FVal  # avoid import cycle at module load
+    from vaultx.fval import FVal  # avoid import cycle at module load
     from tools.scenarios.deterministic import SCENARIO_NOW
 
     base_amounts = {symbol: factory.amount(0.5, 200, 4) for _, symbol in assets}
@@ -306,7 +306,7 @@ def make_decodable_evm_transactions(
     just gas. Returns ``(transactions, raw-receipt dicts)`` ready for
     ``ProfileBuilder.add_evm_transactions_with_receipts``.
     """
-    from rotkehlchen.types import EvmTransaction, Timestamp  # local import to avoid load cycle
+    from vaultx.types import EvmTransaction, Timestamp  # local import to avoid load cycle
     from tools.scenarios.deterministic import SCENARIO_NOW
 
     from_topic, to_topic = _address_topic(from_address), _address_topic(to_address)

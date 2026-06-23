@@ -1,11 +1,11 @@
 {
-  "name": "@rotki/dev-proxy",
+  "name": "@vaultx/dev-proxy",
   "version": "1.0.0",
   "description": "",
   "type": "module",
   "keywords": [],
   "license": "AGPL-3.0",
-  "author": "Rotki Solutions GmbH",
+  "author": "VaultX Solutions GmbH",
   "scripts": {
     "serve": "tsx --env-file=.env --watch ./src/index.ts"
   },

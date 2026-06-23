@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from rotkehlchen.db.settings import ROTKEHLCHEN_DB_VERSION
+from vaultx.db.settings import ROTKEHLCHEN_DB_VERSION
 from tools.bench.harness import ensure_profile_cached, load_expected, run_block
 from tools.bench.micro_compare import run_micro_compare
 from tools.bench.runner import BenchError
@@ -34,14 +34,14 @@ def _git(repo_root: Path, *args: str) -> str:
 
 
 def _worktree_db_version(worktree: Path) -> int:
-    content = (worktree / 'rotkehlchen' / 'db' / 'settings.py').read_text(encoding='utf-8')
+    content = (worktree / 'vaultx' / 'db' / 'settings.py').read_text(encoding='utf-8')
     if (match := re.search(r'^ROTKEHLCHEN_DB_VERSION\s*(?::\s*\w+\s*)?=\s*(\d+)', content, re.MULTILINE)) is None:  # noqa: E501
         raise BenchError('could not parse ROTKEHLCHEN_DB_VERSION from the base worktree')
     return int(match.group(1))
 
 
 def _setup_worktree(repo_root: Path, base_commit: str) -> Path:
-    worktree = Path(tempfile.mkdtemp(prefix='rotki-bench-base-'))
+    worktree = Path(tempfile.mkdtemp(prefix='vaultx-bench-base-'))
     worktree.rmdir()  # git worktree add wants to create it
     _git(repo_root, 'worktree', 'add', '--detach', str(worktree), base_commit)
 

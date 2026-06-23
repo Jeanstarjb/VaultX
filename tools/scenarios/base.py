@@ -1,4 +1,4 @@
-"""ProfileBuilder: creates a bootable rotki data directory for one profile.
+"""ProfileBuilder: creates a bootable vaultx data directory for one profile.
 
 All raw-SQL writes of the generator funnel through this module (design §3.2)
 so that schema changes have a single maintenance touchpoint. Event rows are
@@ -11,18 +11,18 @@ from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final
 
-from rotkehlchen.constants.misc import DEFAULT_SQL_VM_INSTRUCTIONS_CB
-from rotkehlchen.db.dbhandler import DBHandler
-from rotkehlchen.globaldb.handler import GlobalDBHandler
-from rotkehlchen.user_messages import MessagesAggregator
+from vaultx.constants.misc import DEFAULT_SQL_VM_INSTRUCTIONS_CB
+from vaultx.db.dbhandler import DBHandler
+from vaultx.globaldb.handler import GlobalDBHandler
+from vaultx.user_messages import MessagesAggregator
 
 if TYPE_CHECKING:
-    from rotkehlchen.assets.asset import Asset
-    from rotkehlchen.balances.manual import ManuallyTrackedBalance
-    from rotkehlchen.chain.accounts import BlockchainAccountData
-    from rotkehlchen.db.settings import ModifiableDBSettings
-    from rotkehlchen.history.events.structures.base import HistoryBaseEntry
-    from rotkehlchen.types import ChainID, ChecksumEvmAddress, EvmTransaction
+    from vaultx.assets.asset import Asset
+    from vaultx.balances.manual import ManuallyTrackedBalance
+    from vaultx.chain.accounts import BlockchainAccountData
+    from vaultx.db.settings import ModifiableDBSettings
+    from vaultx.history.events.structures.base import HistoryBaseEntry
+    from vaultx.types import ChainID, ChecksumEvmAddress, EvmTransaction
 
 # Matches testEnv.PASSWORD in frontend/app/tests/e2e/fixtures/index.ts
 USER_PASSWORD: Final = '1234'
@@ -32,7 +32,7 @@ EVENTS_CHUNK_SIZE: Final = 50_000
 class ProfileBuilder:
     """Builds one profile user inside a fresh data directory.
 
-    The output directory becomes a complete rotki data dir: the global DB is
+    The output directory becomes a complete vaultx data dir: the global DB is
     initialized from the packaged one (no network: no asset updates are
     performed) and the user DB is created at the current schema version
     through the regular DBHandler.
@@ -101,9 +101,9 @@ class ProfileBuilder:
     def add_manual_latest_prices(self, prices: Sequence[tuple['Asset', str]]) -> None:
         """Seed manual latest prices (vs USD) into the global DB so balance
         valuations resolve locally instead of querying remote oracles."""
-        from rotkehlchen.constants.assets import A_USD  # heavy import kept local
-        from rotkehlchen.fval import FVal
-        from rotkehlchen.types import Price
+        from vaultx.constants.assets import A_USD  # heavy import kept local
+        from vaultx.fval import FVal
+        from vaultx.types import Price
 
         for asset, usd_price in prices:
             GlobalDBHandler.add_manual_latest_price(
@@ -169,7 +169,7 @@ class ProfileBuilder:
         redecode only touches them and leaves the distribution events (which have no
         transaction rows) intact.
         """
-        from rotkehlchen.db.evmtx import DBEvmTx  # local import to keep base.py light
+        from vaultx.db.evmtx import DBEvmTx  # local import to keep base.py light
         dbevmtx = DBEvmTx(self.db)
         with self.db.user_write() as write_cursor:
             dbevmtx.add_transactions(

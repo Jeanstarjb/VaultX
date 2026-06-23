@@ -31,23 +31,23 @@ echo $VERSION
 ### 1. Download the unsigned installer
 
 ```powershell
-gh release download $VERSION -D "$HOME\Downloads\" -p "rotki-win32*.exe"
+gh release download $VERSION -D "$HOME\Downloads\" -p "vaultx-win32*.exe"
 ```
 
 ### 2. Sign the binary
 
 ```powershell
-.\packaging\simple-sign.ps1 -FilePath "$HOME\Downloads\rotki-win32_x64-$VERSION.exe"
+.\packaging\simple-sign.ps1 -FilePath "$HOME\Downloads\vaultx-win32_x64-$VERSION.exe"
 ```
 
-This will create a `rotki-<version>-signed\` directory under `Downloads` containing the signed executable, its SHA512 hash, and `latest.yml` for the auto-updater.
+This will create a `vaultx-<version>-signed\` directory under `Downloads` containing the signed executable, its SHA512 hash, and `latest.yml` for the auto-updater.
 
 ### 3. Upload the signed artifacts
 
 ```powershell
-$SIGNED = "$HOME\Downloads\rotki-$($VERSION.TrimStart('v'))-signed"
-gh release upload $VERSION "$SIGNED\rotki-win32_x64-$VERSION.exe" --clobber
-gh release upload $VERSION "$SIGNED\rotki-win32_x64-$VERSION.exe.sha512" --clobber
+$SIGNED = "$HOME\Downloads\vaultx-$($VERSION.TrimStart('v'))-signed"
+gh release upload $VERSION "$SIGNED\vaultx-win32_x64-$VERSION.exe" --clobber
+gh release upload $VERSION "$SIGNED\vaultx-win32_x64-$VERSION.exe.sha512" --clobber
 gh release upload $VERSION "$SIGNED\latest.yml" --clobber
 ```
 
@@ -56,7 +56,7 @@ gh release upload $VERSION "$SIGNED\latest.yml" --clobber
 Remove the downloaded installer, its backup, and the signed output directory:
 
 ```powershell
-Remove-Item "$HOME\Downloads\rotki-win32_x64-$VERSION.exe" -Force
-Remove-Item "$HOME\Downloads\rotki-win32_x64-$VERSION.exe.backup" -Force
+Remove-Item "$HOME\Downloads\vaultx-win32_x64-$VERSION.exe" -Force
+Remove-Item "$HOME\Downloads\vaultx-win32_x64-$VERSION.exe.backup" -Force
 Remove-Item $SIGNED -Recurse -Force
 ```

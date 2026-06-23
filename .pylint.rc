@@ -98,8 +98,8 @@ enable=
     positional-only-arguments-expected,
     invalid-slice-step,
     consider-refactoring-into-while-condition,
-    rotki-lognokwargs,
-    rotki-nonbooleannot
+    vaultx-lognokwargs,
+    vaultx-nonbooleannot
 
 [REPORTS]
 

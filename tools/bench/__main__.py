@@ -30,7 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def run_command(args: argparse.Namespace) -> None:
-    work_dir = Path(tempfile.mkdtemp(prefix='rotki-bench-'))
+    work_dir = Path(tempfile.mkdtemp(prefix='vaultx-bench-'))
     try:
         results = {}
         for profile in args.profile:
@@ -61,7 +61,7 @@ def run_command(args: argparse.Namespace) -> None:
 
 
 def compare_command(args: argparse.Namespace) -> None:
-    work_dir = Path(tempfile.mkdtemp(prefix='rotki-bench-'))
+    work_dir = Path(tempfile.mkdtemp(prefix='vaultx-bench-'))
     try:
         result = run_compare(
             repo_root=REPO_ROOT,

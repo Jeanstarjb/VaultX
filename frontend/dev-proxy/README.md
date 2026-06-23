@@ -1,4 +1,4 @@
-# rotki development proxy
+# vaultx development proxy
 
 The dev-proxy provides two features beyond a plain pass-through to the Python
 backend:
@@ -26,7 +26,7 @@ yourself.
    your shell):
 
    ```env
-   PREMIUM_COMPONENT_DIR=/home/you/development/repos/rotki-premium-statistics
+   PREMIUM_COMPONENT_DIR=/home/you/development/repos/vaultx-premium-statistics
    ```
 
 2. Build the premium bundle inside that directory:
@@ -89,7 +89,7 @@ example, pointing it at an already-running backend in a different terminal.
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm run --filter @rotki/dev-proxy serve
+pnpm run --filter @vaultx/dev-proxy serve
 ```
 
 In that mode `PORT`, `BACKEND`, and `PREMIUM_COMPONENT_DIR` all come from

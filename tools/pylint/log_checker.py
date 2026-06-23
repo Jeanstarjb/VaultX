@@ -3,10 +3,10 @@ from contextlib import suppress
 from astroid.exceptions import InferenceError
 from pylint.checkers import BaseChecker
 
-LOGNOKWARGS_SYMBOL = 'rotki-lognokwargs'
+LOGNOKWARGS_SYMBOL = 'vaultx-lognokwargs'
 LOGNOKWARGS_MSG = (
     'Normal loggers can not receive kwargs. To pass kwargs to a logger please '
-    'use RotkehlchenLogsAdapter.'
+    'use VaultXLogsAdapter.'
 )
 
 
@@ -50,7 +50,7 @@ class LogNokwargsChecker(BaseChecker):
 
             but allows usage of
             >>> logger = logging.getLogger(__name__)
-            >>> log = RotkehlchenLogsAdapter(logger)
+            >>> log = VaultXLogsAdapter(logger)
             >>> log.debug('foo', a=1)
         """
         for inferred_func in node.func.infer():

@@ -1,9 +1,9 @@
 """
-Find spam assets in rotki's global database.
+Find spam assets in vaultx's global database.
 
 This script searches for EVM tokens marked with protocol='spam' in the global.db
 and outputs them in JSON format compatible with the spam asset updates in the
-rotki/data repository: https://github.com/rotki/data/tree/main/updates/spam_assets.
+vaultx/data repository: https://github.com/vaultx/data/tree/main/updates/spam_assets.
 It skips tokens already present in the remote spam assets updates to avoid duplicates.
 
 Usage:
@@ -25,12 +25,12 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from rotkehlchen.config import default_data_directory
-from rotkehlchen.constants.misc import GLOBALDB_NAME, GLOBALDIR_NAME
-from rotkehlchen.errors.misc import RemoteError
-from rotkehlchen.errors.serialization import DeserializationError
-from rotkehlchen.types import SPAM_PROTOCOL, ChainID
-from rotkehlchen.utils.network import query_file
+from vaultx.config import default_data_directory
+from vaultx.constants.misc import GLOBALDB_NAME, GLOBALDIR_NAME
+from vaultx.errors.misc import RemoteError
+from vaultx.errors.serialization import DeserializationError
+from vaultx.types import SPAM_PROTOCOL, ChainID
+from vaultx.utils.network import query_file
 
 logging.basicConfig(
     level=logging.INFO,
@@ -73,7 +73,7 @@ def spam_asset_key(address: str, chain: str | None = None) -> tuple[str, str]:
 
 def get_remote_spam_assets(branch: str) -> set[tuple[str, str]]:
     keys: set[tuple[str, str]] = set()
-    info_url = f'https://raw.githubusercontent.com/rotki/data/{branch}/updates/info.json'
+    info_url = f'https://raw.githubusercontent.com/vaultx/data/{branch}/updates/info.json'
     info = query_file(info_url, True)
     latest = info.get('spam_assets', {}).get('latest')
     if not isinstance(latest, int):
@@ -82,7 +82,7 @@ def get_remote_spam_assets(branch: str) -> set[tuple[str, str]]:
 
     for version in range(1, latest + 1):
         file_url = (
-            f'https://raw.githubusercontent.com/rotki/data/{branch}/updates/spam_assets/'
+            f'https://raw.githubusercontent.com/vaultx/data/{branch}/updates/spam_assets/'
             f'v{version}.json'
         )
         update = query_file(file_url, True)
@@ -173,7 +173,7 @@ def format_spam_assets_json(spam_assets: list[dict[str, str | int]]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description='Find spam assets in rotki global database(s).',
+        description='Find spam assets in vaultx global database(s).',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )

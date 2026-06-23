@@ -1,6 +1,6 @@
 """Backend launcher for benchmark runs: no shipped code is modified.
 
-Mirrors ``python -m rotkehlchen`` (gevent monkey-patching first) but applies
+Mirrors ``python -m vaultx`` (gevent monkey-patching first) but applies
 one surgical patch before starting: every HTTP request leaving this process
 for a non-localhost destination is transparently redirected to the local mock
 server (ROTKI_BENCH_MOCK_URL), with the original host preserved in a header
@@ -47,7 +47,7 @@ requests.adapters.HTTPAdapter.send = _redirecting_send
 # calls returning complex tuples, the generic zero-word answer even breaks abi decoding. Force
 # every protocol cache "fresh" so decode/balances run entirely on the seeded data. Patched
 # before importing the app so the 14 modules that `from ... import` it bind the no-op version.
-import rotkehlchen.chain.ethereum.utils as _eth_utils
+import vaultx.chain.ethereum.utils as _eth_utils
 
 
 def _never_update_protocol_cache(*_args: Any, **_kwargs: Any) -> bool:
@@ -56,6 +56,6 @@ def _never_update_protocol_cache(*_args: Any, **_kwargs: Any) -> bool:
 
 _eth_utils.should_update_protocol_cache = _never_update_protocol_cache
 
-from rotkehlchen.__main__ import main
+from vaultx.__main__ import main
 
 main()

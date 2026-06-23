@@ -17,7 +17,7 @@ what correctness suites expect share one source of truth.
 Endpoints:
 - ``/rpc/<chain_id>``: minimal JSON-RPC node. The bench harness registers it
   as the only active rpc node via the backend API. eth_call understands the
-  rotki balance-scanner contract and returns deterministic per-address
+  vaultx balance-scanner contract and returns deterministic per-address
   balances; everything else gets benign static answers.
 - redirected requests (identified by the X-Bench-Original-Host header) are
   answered per service: etherscan-style indexers get empty-but-valid
@@ -40,7 +40,7 @@ if TYPE_CHECKING:
 
 ORIGINAL_HOST_HEADER: Final = 'X-Bench-Original-Host'
 
-# rotki balance scanner contract (ROTKI_BALANCE_SCANNER in the global DB)
+# vaultx balance scanner contract (ROTKI_BALANCE_SCANNER in the global DB)
 SCANNER_ETHER_BALANCES: Final = function_signature_to_4byte_selector('ether_balances(address[])')
 SCANNER_TOKENS_BALANCE: Final = function_signature_to_4byte_selector('tokens_balance(address,address[])')  # noqa: E501
 SCANNER_TOKEN_BALANCES: Final = function_signature_to_4byte_selector('token_balances(address[],address)')  # noqa: E501
@@ -151,7 +151,7 @@ def _rpc_result(payload: dict[str, Any], chain_id: int, state: ChainState) -> An
     if method == 'net_version':
         return str(chain_id)
     if method == 'web3_clientVersion':
-        return 'rotki-bench-mock/1.0'
+        return 'vaultx-bench-mock/1.0'
     if method == 'eth_blockNumber':
         return hex(MOCK_BLOCK_NUMBER)
     if method == 'eth_syncing':
@@ -305,7 +305,7 @@ class MockExternalServices:
 
                 if 'beacon' in original_host:
                     if 'node/version' in split.path:  # beacon node API client
-                        self._respond(200, {'data': {'version': 'rotki-bench-mock/1.0'}})
+                        self._respond(200, {'data': {'version': 'vaultx-bench-mock/1.0'}})
                     elif 'beaconcha.in' in original_host:  # beaconcha.in explorer API
                         self._respond(200, {'status': 'OK', 'data': []})
                     else:  # other beacon node API paths (validators, spec, ...)
@@ -314,7 +314,7 @@ class MockExternalServices:
 
                 # anything else: fast, visible refusal
                 mock.unhandled[f'{original_host}{split.path}'] += 1
-                self._respond(404, {'message': 'rotki-bench-mock: service not mocked'})
+                self._respond(404, {'message': 'vaultx-bench-mock: service not mocked'})
 
             do_GET = _handle  # noqa: N815  # names dictated by BaseHTTPRequestHandler
             do_POST = _handle  # noqa: N815  # names dictated by BaseHTTPRequestHandler

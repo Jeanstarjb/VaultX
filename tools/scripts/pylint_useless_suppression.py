@@ -1,5 +1,5 @@
 """
-This script runs pylint on the rotki codebase with the useless-suppression check on.
+This script runs pylint on the vaultx codebase with the useless-suppression check on.
 Then reads all the output, finds the files and lines and removes the useless suppressions.
 
 There is a few problems with this and it's all due to pylint.
@@ -26,7 +26,7 @@ root_path = Path(__file__).resolve().parent.parent.parent
 
 
 pylint_call = subprocess.Popen(
-    ['pylint', '--rcfile', '.pylint.rc', 'rotkehlchen/', 'setup.py', 'package.py', 'tools/', '--enable', 'useless-suppression'],  # noqa: E501
+    ['pylint', '--rcfile', '.pylint.rc', 'vaultx/', 'setup.py', 'package.py', 'tools/', '--enable', 'useless-suppression'],  # noqa: E501
     stdin=subprocess.PIPE,
     stdout=subprocess.PIPE,
     stderr=subprocess.PIPE,

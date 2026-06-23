@@ -1,0 +1,103 @@
+from collections import defaultdict
+from collections.abc import Iterator
+from typing import TYPE_CHECKING, cast
+
+from vaultx.accounting.mixins.event import AccountingEventType
+from vaultx.chain.evm.accounting.interfaces import ModuleAccountantInterface
+from vaultx.chain.evm.accounting.structures import EventsAccountantCallback
+from vaultx.constants import ZERO
+from vaultx.constants.assets import A_DAI
+from vaultx.fval import FVal
+from vaultx.history.events.structures.base import get_event_type_identifier
+from vaultx.history.events.structures.types import HistoryEventSubType, HistoryEventType
+
+from .constants import CPT_DSR, CPT_VAULT
+
+if TYPE_CHECKING:
+    from vaultx.accounting.pot import AccountingPot
+    from vaultx.history.events.structures.evm_event import EvmEvent
+    from vaultx.types import ChecksumEvmAddress
+
+
+class MakerdaoAccountant(ModuleAccountantInterface):
+
+    def reset(self) -> None:
+        self.vault_balances: dict[str, FVal] = defaultdict(FVal)
+        self.dsr_balances: dict[ChecksumEvmAddress, FVal] = defaultdict(FVal)
+
+    def _process_vault_dai_generation(
+            self,
+            pot: 'AccountingPot',  # pylint: disable=unused-argument
+            event: 'EvmEvent',
+            other_events: Iterator['EvmEvent'],  # pylint: disable=unused-argument
+    ) -> int:
+        cdp_id = event.extra_data['cdp_id']  # type: ignore  # this event should have extra data
+        self.vault_balances[cdp_id] += event.amount
+        return 1
+
+    def _process_vault_dai_payback(
+            self,
+            pot: 'AccountingPot',  # pylint: disable=unused-argument
+            event: 'EvmEvent',
+            other_events: Iterator['EvmEvent'],  # pylint: disable=unused-argument
+    ) -> int:
+        cdp_id = event.extra_data['cdp_id']  # type: ignore  # this event should have extra_data
+        self.vault_balances[cdp_id] -= event.amount
+        if self.vault_balances[cdp_id] < ZERO:
+            loss = -1 * self.vault_balances[cdp_id]
+            pot.add_out_event(
+                originating_event_id=event.identifier,
+                event_type=AccountingEventType.TRANSACTION_EVENT,
+                notes=f'Lost {loss} DAI as debt during payback to CDP {cdp_id}',
+                location=event.location,
+                timestamp=event.get_timestamp_in_sec(),
+                asset=A_DAI,
+                amount=loss,
+                taxable=True,
+                extra_data={'tx_ref': str(event.tx_ref)},
+            )
+            self.vault_balances[cdp_id] = ZERO
+        return 1
+
+    def _process_dsr_deposit(
+            self,
+            pot: 'AccountingPot',  # pylint: disable=unused-argument
+            event: 'EvmEvent',
+            other_events: Iterator['EvmEvent'],  # pylint: disable=unused-argument
+    ) -> int:
+        address = cast('ChecksumEvmAddress', event.location_label)  # should always exist
+        self.dsr_balances[address] += event.amount
+        return 1
+
+    def _process_dsr_withdraw(
+            self,
+            pot: 'AccountingPot',  # pylint: disable=unused-argument
+            event: 'EvmEvent',
+            other_events: Iterator['EvmEvent'],  # pylint: disable=unused-argument
+    ) -> int:
+        address = cast('ChecksumEvmAddress', event.location_label)  # should always exist
+        self.dsr_balances[address] -= event.amount
+        if self.dsr_balances[address] < ZERO:
+            profit = -1 * self.dsr_balances[address]
+            pot.add_in_event(
+                event_type=AccountingEventType.TRANSACTION_EVENT,
+                notes=f'Gained {profit} DAI from Makerdao DSR',
+                location=event.location,
+                timestamp=event.get_timestamp_in_sec(),
+                asset=A_DAI,
+                amount=profit,
+                taxable=True,
+                extra_data={'tx_ref': str(event.tx_ref)},
+            )
+            self.dsr_balances[address] = ZERO
+        return 1
+
+    def event_callbacks(self) -> dict[int, tuple[int, EventsAccountantCallback]]:
+        """Being defined at function call time is fine since this function is called only once"""
+        # TODO: How can we count here loss from debt and gain from DSR? We need to keep state
+        return {  # vault collateral deposit
+            get_event_type_identifier(HistoryEventType.SPEND, HistoryEventSubType.PAYBACK_DEBT, CPT_VAULT): (1, self._process_vault_dai_payback),  # generate DAI from vault  # noqa: E501
+            get_event_type_identifier(HistoryEventType.WITHDRAWAL, HistoryEventSubType.GENERATE_DEBT, CPT_VAULT): (1, self._process_vault_dai_generation),  # Deposit DAI in the DSR  # noqa: E501
+            get_event_type_identifier(HistoryEventType.DEPOSIT, HistoryEventSubType.DEPOSIT_TO_PROTOCOL, CPT_DSR): (1, self._process_dsr_deposit),  # Withdraw DAI from the DSR  # noqa: E501
+            get_event_type_identifier(HistoryEventType.WITHDRAWAL, HistoryEventSubType.WITHDRAW_FROM_PROTOCOL, CPT_DSR): (1, self._process_dsr_withdraw),  # Migrate SAI to DAI  # noqa: E501
+        }

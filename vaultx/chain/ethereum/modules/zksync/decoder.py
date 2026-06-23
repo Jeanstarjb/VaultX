@@ -1,0 +1,219 @@
+from typing import Any, Final
+
+from vaultx.assets.utils import asset_normalized_value, asset_raw_value
+from vaultx.chain.decoding.types import CounterpartyDetails
+from vaultx.chain.evm.constants import CLAIM_REWARD_TOPIC, ZERO_ADDRESS
+from vaultx.chain.evm.decoding.interfaces import EvmDecoderInterface
+from vaultx.chain.evm.decoding.structures import (
+    DEFAULT_EVM_DECODING_OUTPUT,
+    ActionItem,
+    DecoderContext,
+    EvmDecodingOutput,
+)
+from vaultx.constants.assets import A_ETH
+from vaultx.history.events.structures.types import HistoryEventSubType, HistoryEventType
+from vaultx.types import ChecksumEvmAddress
+from vaultx.utils.misc import bytes_to_address
+
+from .constants import CPT_ZKSYNC, ZKSYNC_BRIDGE, ZKSYNC_LITE_SUNSET_CLAIM
+
+ONCHAIN_DEPOSIT: Final = b'\xb6\x86k\x02\x9f:\xa2\x9c\xd9\xe2\xbf\xf8\x15\x9a\x8c\xca\xa48\x9fz\x08|q\th\xe0\xb2\x00\xc0\xc7;\x08'  # noqa: E501
+DEPOSIT: Final = b'\x8f_QD\x83\x94i\x9a\xd6\xa3\xb8\x0c\xda\xdfN\xc6\x8c]rL\x8c?\xea\t\xbe\xa5[<-\x0e-\xd0'  # noqa: E501
+NEW_PRIORITY_REQUEST: Final = b'\xd0\x943r\xc0\x8bC\x8a\x88\xd4\xb3\x9dw!i\x01\x07\x9e\xda\x9c\xa5\x9dE4\x98A\xc0\x99\x08;h0'  # noqa: E501
+PENDING_WITHDRAWALS_COMPLETE: Final = b'\x9bTx\xc9\x9b\\\xa4\x1b\xee\xc4\xf6\xf6\x08A&\xd6\xf9\xe2c\x82\xd0\x17\xb4\xbbg\xc3|\x9e\x84S\xa3\x13'  # noqa: E501
+WITHDRAWAL: Final = b'\xef\xefa\x9a\xe4\xa5B\xa2\xb8\x81\x0bN\xfe\xcc\xd8G\x8b\xd6\x83\xe9\x855N\xe3\x1d\xd2\xd6D\xaf\xf6\xd0\xca'  # noqa: E501
+
+
+class ZksyncDecoder(EvmDecoderInterface):
+
+    def _decode_event(self, context: DecoderContext) -> EvmDecodingOutput:
+        if context.tx_log.topics[0] == ONCHAIN_DEPOSIT:
+            user_address = bytes_to_address(context.tx_log.topics[1])
+            return self._decode_deposit(context, user_address)
+        elif context.tx_log.topics[0] == DEPOSIT:
+            for tx_log in context.all_logs:  # iterate
+                if tx_log.topics[0] == NEW_PRIORITY_REQUEST:
+                    op_type = int.from_bytes(tx_log.data[64:96])
+                    if op_type != 1:
+                        continue  # 1 is deposit and this is what we are searching for
+                    user_address = bytes_to_address(tx_log.data[0:32])
+                    return self._decode_deposit(context, user_address)
+        elif context.tx_log.topics[0] == PENDING_WITHDRAWALS_COMPLETE:
+            return self._decode_withdrawal(context)
+        elif context.tx_log.topics[0] == WITHDRAWAL:
+            return self._decode_single_withdrawal(context)
+        elif context.tx_log.topics[0] == CLAIM_REWARD_TOPIC:
+            return self._decode_sunset_claim(context)
+
+        return DEFAULT_EVM_DECODING_OUTPUT
+
+    def _decode_deposit(self, context: DecoderContext, user_address: ChecksumEvmAddress) -> EvmDecodingOutput:  # noqa: E501
+        """Match a zksync lite deposit with the transfer to decode it
+
+        TODO: This is now quite bad. We don't use the token id of zksync as we should.
+        Example: https://etherscan.io/tx/0xdd6d1f92980faf622c09acd84dbff4fe0bd7ae466a23c2479df709f8996d250e#eventlog
+        We should include the zksync api querying module which is in this PR:
+        https://github.com/vaultx/vaultx/pull/3985/files
+        to get the ids of tokens and then match them to what is deposited.
+        """
+        amount_raw = int.from_bytes(context.tx_log.data)
+
+        for event in context.decoded_events:
+            if event.event_type == HistoryEventType.SPEND and event.location_label == user_address:
+                resolved_event_asset = event.asset.resolve_to_crypto_asset()
+                event_raw_amount = asset_raw_value(
+                    amount=event.amount,
+                    asset=resolved_event_asset,
+                )
+                if event_raw_amount != amount_raw:
+                    continue
+
+                # found the deposit transfer
+                event.event_type = HistoryEventType.DEPOSIT
+                event.event_subtype = HistoryEventSubType.BRIDGE
+                event.counterparty = CPT_ZKSYNC
+                crypto_asset = resolved_event_asset
+                event.notes = f'Deposit {event.amount} {crypto_asset.symbol} to zksync'
+                break
+
+        return DEFAULT_EVM_DECODING_OUTPUT
+
+    def _decode_withdrawal(self, context: DecoderContext) -> EvmDecodingOutput:
+        """Decode zksync lite withdrawal event.
+        The log event doesn't contain information about the withdrawn
+        amount or token since there are multiple withdrawals bundled together
+        """
+        for event in context.decoded_events:
+            if event.event_type == HistoryEventType.RECEIVE and event.event_subtype == HistoryEventSubType.NONE:  # noqa: E501
+                event.event_type = HistoryEventType.WITHDRAWAL
+                event.event_subtype = HistoryEventSubType.BRIDGE
+                event.counterparty = CPT_ZKSYNC
+                event.notes = f'Withdraw {event.amount} {event.asset.symbol_or_name()} from zksync'
+
+        return DEFAULT_EVM_DECODING_OUTPUT
+
+    def _decode_sunset_claim(self, context: DecoderContext) -> EvmDecodingOutput:
+        """Decode a ZKsync Lite sunset claim."""
+        if not self.base.is_tracked(user_address := bytes_to_address(context.tx_log.data[32:64])):
+            return DEFAULT_EVM_DECODING_OUTPUT
+
+        token_address = bytes_to_address(context.tx_log.data[64:96])
+        amount = asset_normalized_value(
+            amount=int.from_bytes(context.tx_log.data[96:128]),
+            asset=(asset := self.base.get_token_or_native(token_address)),
+        )
+        for event in context.decoded_events:
+            if (
+                    event.event_type == HistoryEventType.RECEIVE and
+                    event.event_subtype == HistoryEventSubType.NONE and
+                    event.location_label == user_address and
+                    event.address == ZKSYNC_LITE_SUNSET_CLAIM and
+                    event.asset == asset and
+                    (
+                        event.amount == amount or
+                        token_address == ZERO_ADDRESS
+                    )
+            ):
+                event.event_type = HistoryEventType.WITHDRAWAL
+                event.event_subtype = HistoryEventSubType.BRIDGE
+                event.counterparty = CPT_ZKSYNC
+                event.notes = (
+                    f'Claim {event.amount} {event.asset.symbol_or_name()} '
+                    f'from the ZKsync Lite sunset'
+                )
+                event.address = ZKSYNC_LITE_SUNSET_CLAIM
+                return DEFAULT_EVM_DECODING_OUTPUT
+
+        if token_address != ZERO_ADDRESS:
+            return EvmDecodingOutput(action_items=[ActionItem(
+                action='transform',
+                from_event_type=HistoryEventType.RECEIVE,
+                from_event_subtype=HistoryEventSubType.NONE,
+                asset=asset,
+                amount=amount,
+                location_label=user_address,
+                to_event_type=HistoryEventType.WITHDRAWAL,
+                to_event_subtype=HistoryEventSubType.BRIDGE,
+                to_notes='Claim {amount} {symbol} from the ZKsync Lite sunset',
+                to_counterparty=CPT_ZKSYNC,
+                to_address=ZKSYNC_LITE_SUNSET_CLAIM,
+            )])
+
+        return EvmDecodingOutput(events=[self.base.make_event_from_transaction(
+            transaction=context.transaction,
+            tx_log=context.tx_log,
+            event_type=HistoryEventType.WITHDRAWAL,
+            event_subtype=HistoryEventSubType.BRIDGE,
+            asset=asset,
+            amount=amount,
+            location_label=user_address,
+            notes=f'Claim {amount} {asset.symbol} from the ZKsync Lite sunset',
+            counterparty=CPT_ZKSYNC,
+            address=ZKSYNC_LITE_SUNSET_CLAIM,
+        )])
+
+    def _decode_single_withdrawal(self, context: DecoderContext) -> EvmDecodingOutput:
+        """Decode a single zksync lite withdrawal event from batched withdrawals."""
+        if not self.base.is_tracked(user_address := bytes_to_address(context.tx_log.topics[1])):
+            return DEFAULT_EVM_DECODING_OUTPUT
+
+        amount_raw = int.from_bytes(context.tx_log.data)
+        for event in context.decoded_events:
+            if (
+                    event.event_type == HistoryEventType.RECEIVE and
+                    event.event_subtype == HistoryEventSubType.NONE and
+                    event.location_label == user_address and
+                    asset_raw_value(
+                        amount=event.amount,
+                        asset=event.asset.resolve_to_crypto_asset(),
+                    ) == amount_raw
+            ):
+                event.event_type = HistoryEventType.WITHDRAWAL
+                event.event_subtype = HistoryEventSubType.BRIDGE
+                event.counterparty = CPT_ZKSYNC
+                event.notes = f'Withdraw {event.amount} {event.asset.symbol_or_name()} from zksync'
+                break
+        else:  # no matching transfer found
+            if int.from_bytes(context.tx_log.topics[2]) != 0:  # non-ETH token
+                return EvmDecodingOutput(action_items=[ActionItem(
+                    action='transform',
+                    from_event_type=HistoryEventType.RECEIVE,
+                    from_event_subtype=HistoryEventSubType.NONE,
+                    location_label=user_address,
+                    to_event_type=HistoryEventType.WITHDRAWAL,
+                    to_event_subtype=HistoryEventSubType.BRIDGE,
+                    to_notes='Withdraw {amount} {symbol} from zksync',
+                    to_counterparty=CPT_ZKSYNC,
+                    to_address=ZKSYNC_BRIDGE,
+                )])
+
+            amount = asset_normalized_value(
+                amount=amount_raw,
+                asset=(asset := A_ETH.resolve_to_crypto_asset()),
+            )
+            return EvmDecodingOutput(events=[self.base.make_event_from_transaction(
+                transaction=context.transaction,
+                tx_log=context.tx_log,
+                event_type=HistoryEventType.WITHDRAWAL,
+                event_subtype=HistoryEventSubType.BRIDGE,
+                asset=asset,
+                amount=amount,
+                location_label=user_address,
+                notes=f'Withdraw {amount} {asset.symbol} from zksync',
+                counterparty=CPT_ZKSYNC,
+                address=ZKSYNC_BRIDGE,
+            )])
+
+        return DEFAULT_EVM_DECODING_OUTPUT
+
+    # -- DecoderInterface methods
+
+    def addresses_to_decoders(self) -> dict[ChecksumEvmAddress, tuple[Any, ...]]:
+        return {
+            ZKSYNC_BRIDGE: (self._decode_event,),
+            ZKSYNC_LITE_SUNSET_CLAIM: (self._decode_event,),
+        }
+
+    @staticmethod
+    def counterparties() -> tuple[CounterpartyDetails, ...]:
+        return (CounterpartyDetails(identifier=CPT_ZKSYNC, label='zkSync', image='zksync.jpg'),)

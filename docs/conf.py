@@ -18,9 +18,9 @@
 
 # -- Project information -----------------------------------------------------
 
-project = 'rotki'
-project_copyright = '2018-2020, Eleftherios Karapetsas. 2020-2025, Rotki Solutions GmbH'
-author = 'The rotki team'
+project = 'vaultx'
+project_copyright = '2018-2020, Eleftherios Karapetsas. 2020-2025, VaultX Solutions GmbH'
+author = 'The vaultx team'
 
 # The short X.Y version
 version = '1.43.2'
@@ -49,12 +49,12 @@ extensions = [
 
 
 # 'releases' (changelog) settings
-releases_issue_uri = 'https://github.com/rotki/rotki/issues/%s'
-releases_release_uri = 'https://github.com/rotki/rotki/releases/tag/v%s'
+releases_issue_uri = 'https://github.com/vaultx/vaultx/issues/%s'
+releases_release_uri = 'https://github.com/vaultx/vaultx/releases/tag/v%s'
 
 # 'extlinks' settings for custom link roles
 extlinks = {
-    'releasetag': ('https://github.com/rotki/rotki/releases/tag/v%s', '%s'),
+    'releasetag': ('https://github.com/vaultx/vaultx/releases/tag/v%s', '%s'),
 }
 # Enables 0.x.y releases to not be grouped into feature and bugfix releases
 # see: http://releases.readthedocs.io/en/latest/concepts.html#unstable-prehistory-mode
@@ -120,14 +120,14 @@ html_static_path = ['_static']
 # The name of an image file (relative to this directory) to place at the top
 # of the sidebar.
 #
-html_logo = '../frontend/app/public/assets/images/rotkehlchen_no_text.png'
+html_logo = '../frontend/app/public/assets/images/vaultx_no_text.png'
 
 html_show_copyright = False
 
 # -- Options for HTMLHelp output ---------------------------------------------
 
 # Output file base name for HTML help builder.
-htmlhelp_basename = 'rotkidoc'
+htmlhelp_basename = 'vaultxdoc'
 
 
 # -- Options for LaTeX output ------------------------------------------------
@@ -154,7 +154,7 @@ latex_elements: dict[str, str] = {
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
-    (master_doc, 'rotki.tex', 'rotki Documentation',
+    (master_doc, 'vaultx.tex', 'vaultx Documentation',
      'Lefteris Karapetsas', 'manual'),
 ]
 
@@ -164,7 +164,7 @@ latex_documents = [
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
 man_pages = [
-    (master_doc, 'rotki', 'rotki Documentation',
+    (master_doc, 'vaultx', 'vaultx Documentation',
      [author], 1),
 ]
 
@@ -175,8 +175,8 @@ man_pages = [
 # (source start file, target name, title, author,
 #  dir menu entry, description, category)
 texinfo_documents = [
-    (master_doc, 'rotki', 'rotki Documentation',
-     author, 'rotki', 'One line description of project.',
+    (master_doc, 'vaultx', 'vaultx Documentation',
+     author, 'vaultx', 'One line description of project.',
      'Miscellaneous'),
 ]
 

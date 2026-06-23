@@ -21,7 +21,7 @@ from typing import Any
 
 from tools.bench.runner import BenchError
 
-BENCH_DIR = Path('rotkehlchen') / 'tests' / 'benchmarks'
+BENCH_DIR = Path('vaultx') / 'tests' / 'benchmarks'
 
 
 def _run_micro_suite(side_root: Path, json_out: Path) -> dict[str, dict[str, float]]:

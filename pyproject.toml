@@ -3,9 +3,9 @@ requires = ["setuptools==78.1.1", "setuptools-scm==7.1.0", "wheel==0.45.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "rotkehlchen"
+name = "vaultx"
 authors = [
-    {name = "Rotki Solutions GmbH", email = "info@rotki.com"},
+    {name = "VaultX Solutions GmbH", email = "info@vaultx.com"},
 ]
 description = "Accounting, asset management and tax report helper for cryptocurrencies"
 readme = "README.md"
@@ -28,7 +28,7 @@ dependencies = [
     "eth-typing==5.2.1",
     "content-hash==2.0.0",
     "sqlcipher3==0.6.2",
-    "rotki-sqlite==2025.8.1",
+    "vaultx-sqlite==2025.8.1",
     "requests==2.33.1",
     "coincurve==21.0.0",
     "bech32==1.2.0",
@@ -78,10 +78,10 @@ dependencies = [
 ]
 
 [project.urls]
-homepage = "https://rotki.com"
-documentation = "https://docs.rotki.com"
-repository = "https://github.com/rotki/rotki"
-changelog = "https://github.com/rotki/rotki/blob/develop/docs/changelog.rst"
+homepage = "https://vaultx.com"
+documentation = "https://docs.vaultx.com"
+repository = "https://github.com/vaultx/vaultx"
+changelog = "https://github.com/vaultx/vaultx/blob/develop/docs/changelog.rst"
 
 [project.optional-dependencies]
 mcp = ["mcp==1.27.1"]
@@ -96,7 +96,7 @@ dev = [
     "coverage==7.13.0",
     "psutil==7.1.3",
     "pytest-freezer==0.4.9",
-    "pytest-deadfixtures @ git+https://github.com/rotki/pytest-deadfixtures@87d2be8#egg=pytest-deadfixtures", # temporarily due to false positive
+    "pytest-deadfixtures @ git+https://github.com/vaultx/pytest-deadfixtures@87d2be8#egg=pytest-deadfixtures", # temporarily due to false positive
     "pytest-socket==0.7.0",
     "pytest-vcr==1.0.2",
     "vcrpy==8.1.1",
@@ -114,7 +114,7 @@ lint = [
     "pylint==4.0.5",
     "astroid==4.0.2",  # engine of pylint, upgrade them together
     "ruff==0.15.10",
-    "double-indent-rotki==0.1.7",  # our fork of double indent
+    "double-indent-vaultx==0.1.7",  # our fork of double indent
     "pyright==1.1.408",
     # type packages used by mypy
     # pinned here so that we can have reproducible mypy runs
@@ -136,8 +136,8 @@ docs = [
     "sphinx_rtd_theme==2.0.0",
     "sphinxcontrib-httpdomain==1.8.1",
     "sphinxcontrib-httpexample==1.1",
-    # This is our fork of releases in order to handle https://github.com/rotki/rotki/issues/704
-    "rotki-releases",
+    # This is our fork of releases in order to handle https://github.com/vaultx/vaultx/issues/704
+    "vaultx-releases",
 ]
 
 packaging = [
@@ -161,11 +161,11 @@ ci = [
 
 [tool.setuptools.packages.find]
 where = ["."]  # list of folders that contain the packages (["."] by default)
-include = ["rotkehlchen*"]
+include = ["vaultx*"]
 
 [project.scripts]
-rotkehlchen = "rotkehlchen.__main__:main"
-rotkehlchen_mock = "rotkehlchen_mock.__main__:main"
+vaultx = "vaultx.__main__:main"
+vaultx_mock = "vaultx_mock.__main__:main"
 
 # Dependencies are now managed by uv
 # [tool.setuptools.dynamic]
@@ -175,8 +175,8 @@ rotkehlchen_mock = "rotkehlchen_mock.__main__:main"
 fallback_version = "1.43.2"
 
 [tool.setuptools.package-data]
-"rotkehlchen.data" = ["*"]
-"rotkehlchen.chain" = ["ethereum/modules/dxdaomesa/data/contracts.json"]
+"vaultx.data" = ["*"]
+"vaultx.chain" = ["ethereum/modules/dxdaomesa/data/contracts.json"]
 
 # -- Mypy config section --
 
@@ -194,12 +194,12 @@ disallow_untyped_calls = true
 mypy_path="./stubs/"
 
 [[tool.mypy.overrides]]
-module = "rotkehlchen.*"
+module = "vaultx.*"
 ignore_missing_imports = false
 
 # -- These modules still need to have proper type definitions given --
 [[tool.mypy.overrides]]
-module = "rotkehlchen.tests.*"
+module = "vaultx.tests.*"
 check_untyped_defs = false
 disallow_untyped_defs = false
 # Pytest's fixture decorators are not typed
@@ -208,69 +208,69 @@ disallow_untyped_decorators = false
 # -- Typing has been fixed in these tests --
 [[tool.mypy.overrides]]
 module = [
-    "rotkehlchen.tests.api.blockchain.*",
-    "rotkehlchen.tests.api.test_aave",
-    "rotkehlchen.tests.api.test_accounting_rules",
-    "rotkehlchen.tests.api.test_addressbook",
-    "rotkehlchen.tests.api.test_assets",
-    "rotkehlchen.tests.api.test_assets_updates",
-    "rotkehlchen.tests.api.test_async",
-    "rotkehlchen.tests.api.test_balancer",
-    "rotkehlchen.tests.api.test_balances",
-    "rotkehlchen.tests.api.test_bitcoin",
-    "rotkehlchen.tests.api.test_caching",
-    "rotkehlchen.tests.api.test_calendar",
-    "rotkehlchen.tests.api.test_compound",
-    "rotkehlchen.tests.api.test_current_assets_price",
-    "rotkehlchen.tests.api.test_custom_assets",
-    "rotkehlchen.tests.api.test_data_import",
-    "rotkehlchen.tests.api.test_data_purging",
-    "rotkehlchen.tests.api.test_database",
-    "rotkehlchen.tests.api.test_defi",
-    "rotkehlchen.tests.api.test_ens",
-    "rotkehlchen.tests.api.test_erc20_info",
-    "rotkehlchen.tests.api.test_errors",
-    "rotkehlchen.tests.api.test_eth2",
-    "rotkehlchen.tests.api.test_ethereum_transactions",
-    "rotkehlchen.tests.api.test_evm_transactions",
-    "rotkehlchen.tests.api.test_evmlike",
-    "rotkehlchen.tests.api.test_exchange_rates_query",
-    "rotkehlchen.tests.api.test_exchanges",
-    "rotkehlchen.tests.api.test_external_services",
-    "rotkehlchen.tests.api.test_historical_assets_price",
-    "rotkehlchen.tests.api.test_history_base_entry",
-    "rotkehlchen.tests.api.test_history_events_export",
-    "rotkehlchen.tests.api.test_history",
-    "rotkehlchen.tests.api.test_icons",
-    "rotkehlchen.tests.api.test_ignored_actions",
-    "rotkehlchen.tests.api.test_liquity",
-    "rotkehlchen.tests.api.test_location_asset_mappings",
-    "rotkehlchen.tests.api.test_locations",
-    "rotkehlchen.tests.api.test_periodic",
-    "rotkehlchen.tests.api.test_pickle",
-    "rotkehlchen.tests.api.test_pnl_csv",
-    "rotkehlchen.tests.api.test_premium",
-    "rotkehlchen.tests.api.test_settings",
-    "rotkehlchen.tests.api.test_skipped_events",
-    "rotkehlchen.tests.api.test_snapshots",
-    "rotkehlchen.tests.api.test_statistics",
-    "rotkehlchen.tests.api.test_substrate_manager",
-    "rotkehlchen.tests.api.test_sushiswap",
-    "rotkehlchen.tests.data_migrations.test_migrations",
-    "rotkehlchen.tests.api.test_tags",
-    "rotkehlchen.tests.api.test_trades",
-    "rotkehlchen.tests.api.test_uniswap",
-    "rotkehlchen.tests.api.test_user_assets",
-    "rotkehlchen.tests.api.test_user_evm_tokens",
-    "rotkehlchen.tests.api.test_user_notes",
-    "rotkehlchen.tests.api.test_users",
-    "rotkehlchen.tests.api.test_yearn_vaults",
+    "vaultx.tests.api.blockchain.*",
+    "vaultx.tests.api.test_aave",
+    "vaultx.tests.api.test_accounting_rules",
+    "vaultx.tests.api.test_addressbook",
+    "vaultx.tests.api.test_assets",
+    "vaultx.tests.api.test_assets_updates",
+    "vaultx.tests.api.test_async",
+    "vaultx.tests.api.test_balancer",
+    "vaultx.tests.api.test_balances",
+    "vaultx.tests.api.test_bitcoin",
+    "vaultx.tests.api.test_caching",
+    "vaultx.tests.api.test_calendar",
+    "vaultx.tests.api.test_compound",
+    "vaultx.tests.api.test_current_assets_price",
+    "vaultx.tests.api.test_custom_assets",
+    "vaultx.tests.api.test_data_import",
+    "vaultx.tests.api.test_data_purging",
+    "vaultx.tests.api.test_database",
+    "vaultx.tests.api.test_defi",
+    "vaultx.tests.api.test_ens",
+    "vaultx.tests.api.test_erc20_info",
+    "vaultx.tests.api.test_errors",
+    "vaultx.tests.api.test_eth2",
+    "vaultx.tests.api.test_ethereum_transactions",
+    "vaultx.tests.api.test_evm_transactions",
+    "vaultx.tests.api.test_evmlike",
+    "vaultx.tests.api.test_exchange_rates_query",
+    "vaultx.tests.api.test_exchanges",
+    "vaultx.tests.api.test_external_services",
+    "vaultx.tests.api.test_historical_assets_price",
+    "vaultx.tests.api.test_history_base_entry",
+    "vaultx.tests.api.test_history_events_export",
+    "vaultx.tests.api.test_history",
+    "vaultx.tests.api.test_icons",
+    "vaultx.tests.api.test_ignored_actions",
+    "vaultx.tests.api.test_liquity",
+    "vaultx.tests.api.test_location_asset_mappings",
+    "vaultx.tests.api.test_locations",
+    "vaultx.tests.api.test_periodic",
+    "vaultx.tests.api.test_pickle",
+    "vaultx.tests.api.test_pnl_csv",
+    "vaultx.tests.api.test_premium",
+    "vaultx.tests.api.test_settings",
+    "vaultx.tests.api.test_skipped_events",
+    "vaultx.tests.api.test_snapshots",
+    "vaultx.tests.api.test_statistics",
+    "vaultx.tests.api.test_substrate_manager",
+    "vaultx.tests.api.test_sushiswap",
+    "vaultx.tests.data_migrations.test_migrations",
+    "vaultx.tests.api.test_tags",
+    "vaultx.tests.api.test_trades",
+    "vaultx.tests.api.test_uniswap",
+    "vaultx.tests.api.test_user_assets",
+    "vaultx.tests.api.test_user_evm_tokens",
+    "vaultx.tests.api.test_user_notes",
+    "vaultx.tests.api.test_users",
+    "vaultx.tests.api.test_yearn_vaults",
 ]
 check_untyped_defs = true
 disallow_untyped_defs = true
 
 [[tool.mypy.overrides]]
-module = "rotkehlchen.tests.fixtures.google"
+module = "vaultx.tests.fixtures.google"
 ignore_errors = true  # since this is seen differently locally with requirements dev and differently in the CI with only requirements lint
 
 # custom pylint checkers still need to be typed
@@ -447,27 +447,27 @@ known-third-party = ["packaging"]  # packaging is otherwise detected as first-pa
     "T201",  # got prints in tools
     "INP001",  # no need for __init__ in tools
 ]
-"rotkehlchen/__main__.py" = ["T201"]  # got prints in main
-"rotkehlchen/api/server.py" = ["T201"]  # got prints in server.py
-"rotkehlchen/args.py" = ["T201"]  # got prints in args.py
-"rotkehlchen/db/minimized_schema.py" = [
+"vaultx/__main__.py" = ["T201"]  # got prints in main
+"vaultx/api/server.py" = ["T201"]  # got prints in server.py
+"vaultx/args.py" = ["T201"]  # got prints in args.py
+"vaultx/db/minimized_schema.py" = [
     "E501",  # huge lines there
     "Q000",  # double quoted strings needed here
 ]
-"rotkehlchen/globaldb/minimized_schema.py" = [
+"vaultx/globaldb/minimized_schema.py" = [
     "E501",  # huge lines there
     "Q000",  # double quoted strings needed here
 ]
-"rotkehlchen/tests/*" = [
+"vaultx/tests/*" = [
     "S113",    # tests have no timeout in requests
     "RUF018",  # We have assignments in assert in tests and that's fine there
 ]
-"rotkehlchen/tests/conftest.py" = [
+"vaultx/tests/conftest.py" = [
     "S602",  # test setup. No problem with shell=True
     "S605",  # test setup, can't inject in process
     "S607",  # test setup, partial path does not matter
 ]
-"rotkehlchen/tests/integration/test_backend.py" = [
+"vaultx/tests/integration/test_backend.py" = [
     "S603",  # test called by us. No variable input
     "S607",  # test called by us. Partial executable path is fine.
 ]
@@ -533,8 +533,8 @@ pythonVersion = "3.11"
 
 
 [tool.pytest.ini_options]
-# benchmarks (rotkehlchen/tests/benchmarks) are excluded from normal runs; run
-# them with: pytestgeventwrapper.py -m benchmark --benchmark-only rotkehlchen/tests/benchmarks
+# benchmarks (vaultx/tests/benchmarks) are excluded from normal runs; run
+# them with: pytestgeventwrapper.py -m benchmark --benchmark-only vaultx/tests/benchmarks
 addopts = '-m "not benchmark"'
 markers = [
     "accounting_update: tests for the experimental accounting update",

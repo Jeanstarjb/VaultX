@@ -12,13 +12,13 @@ import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from rotkehlchen.constants import DEFAULT_SQL_VM_INSTRUCTIONS_CB
-from rotkehlchen.db.dbhandler import DBHandler
-from rotkehlchen.db.settings import ROTKEHLCHEN_DB_VERSION
-from rotkehlchen.globaldb.handler import GlobalDBHandler
-from rotkehlchen.logging import TRACE, add_logging_level, configure_logging
-from rotkehlchen.tests.utils.args import default_args
-from rotkehlchen.user_messages import MessagesAggregator
+from vaultx.constants import DEFAULT_SQL_VM_INSTRUCTIONS_CB
+from vaultx.db.dbhandler import DBHandler
+from vaultx.db.settings import ROTKEHLCHEN_DB_VERSION
+from vaultx.globaldb.handler import GlobalDBHandler
+from vaultx.logging import TRACE, add_logging_level, configure_logging
+from vaultx.tests.utils.args import default_args
+from vaultx.user_messages import MessagesAggregator
 
 add_logging_level('TRACE', TRACE)
 configure_logging(default_args())
@@ -41,7 +41,7 @@ with TemporaryDirectory() as temp_data_dir:
     )
     db.conn.close()
     shutil.move(
-        src=f'{temp_data_dir}/rotkehlchen.db',
-        dst=(dst := f'{Path.cwd()}/v{ROTKEHLCHEN_DB_VERSION}_rotkehlchen.db'),
+        src=f'{temp_data_dir}/vaultx.db',
+        dst=(dst := f'{Path.cwd()}/v{ROTKEHLCHEN_DB_VERSION}_vaultx.db'),
     )
     print(f'Saved DB to {dst}')

@@ -5,7 +5,7 @@
       "latest_version": null,
       "download_url": null
     },
-    "data_directory": "/Users/home/rotki/develop_data",
+    "data_directory": "/Users/home/vaultx/develop_data",
     "log_level": "DEBUG",
     "accept_docker_risk": false,
     "backend_default_arguments": {

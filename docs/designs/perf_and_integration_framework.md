@@ -4,7 +4,7 @@ Status: DRAFT v2 — incorporates first design-review round (2026-06-11)
 
 ## 1. Problem
 
-rotki has no per-change ground-truth signal for two things:
+vaultx has no per-change ground-truth signal for two things:
 
 1. **Integration correctness.** Backend unit tests are extensive and frontend has
    some unit tests, but nothing verifies that the *assembled app* (backend +
@@ -43,7 +43,7 @@ on top. It deliberately reuses what already exists:
 - A DB seeding bridge already exists (`frontend/app/tests/e2e/scripts/seed-db.py`).
 - The frontend already parses every API response through Zod schemas — runtime
   contracts that nobody currently exercises outside the browser.
-- Test-data factories exist (`rotkehlchen/tests/utils/factories.py`).
+- Test-data factories exist (`vaultx/tests/utils/factories.py`).
 - CI already caches derived data keyed by content hash (`.e2e/data` keyed by
   `global.db` hash) — the same pattern the profile cache will use.
 
@@ -90,7 +90,7 @@ Key decisions:
   evolves). The 400k events of `whale` are inserted with batched
   `executemany` directly against the schema — generation must stay in the
   seconds range, not minutes. Event rows are produced by deterministic
-  factories layered on `rotkehlchen/tests/utils/factories.py`.
+  factories layered on `vaultx/tests/utils/factories.py`.
 - **`whale` realism: hand-modeled distributions by default.** Synthetic data
   is a valid perf proxy when its *shape* matches reality: query plans and
   timings depend on row counts, value distributions and cardinalities — not on
@@ -116,7 +116,7 @@ Key decisions:
   clock. Two builds of the same profile at the same schema version are
   byte-stable in content (row data; SQLite page layout may differ, which is
   fine — the cache key is not the file hash).
-- **Output layout = a real rotki data dir**: `<output>/users/<profile>/rotkehlchen.db`
+- **Output layout = a real vaultx data dir**: `<output>/users/<profile>/vaultx.db`
   (SQLCipher, fixed password `e2e-password` reusing the e2e convention) plus
   whatever the backend expects next to it. The backend is then booted with
   `--data-dir <output>` unmodified — no special backend mode for data.
@@ -148,7 +148,7 @@ unmeasured). Consequences:
     request to a local mock (`tools/bench/mockserver.py`), preserving the
     original host in a header. Same harness-side pattern as the premium
     patch (§5.3): zero shipped-code changes. The mock speaks minimal
-    JSON-RPC (including the rotki balance scanner and multicall contracts;
+    JSON-RPC (including the vaultx balance scanner and multicall contracts;
     unknown calls inside tryAggregate report as reverted so module code
     handles them through its normal failure paths), answers etherscan-style
     and beacon APIs with valid empty responses, and counts every unmocked
@@ -168,7 +168,7 @@ unmeasured). Consequences:
 
 Cache key: `profile-{name}-v{ROTKEHLCHEN_DB_VERSION}-{sha256(tools/scenarios/**)[:12]}`.
 
-- **Local**: built profiles stored under `~/.cache/rotki-scenarios/<key>/`;
+- **Local**: built profiles stored under `~/.cache/vaultx-scenarios/<key>/`;
   `build` is a no-op cache hit unless `--force`.
 - **CI**: `actions/cache` with the same key (mirrors the existing `.e2e/data`
   caching). A schema migration or generator change naturally busts the cache.
@@ -282,42 +282,42 @@ cite.
 
 **Over time: nightly trend.**
 Nightly job runs `bench run` on `develop` for `small` + `whale`, appends
-results to a **separate repository** (`rotki/benchmark-data`, mirroring the
-existing `rotki/test-caching` pattern so perf-bot commits stay out of the main
+results to a **separate repository** (`vaultx/benchmark-data`, mirroring the
+existing `vaultx/test-caching` pattern so perf-bot commits stay out of the main
 repo's history) and renders charts/alerts via
 `benchmark-action/github-action-benchmark` (supports an external data repo via
 a token; no external service). Alert threshold initially 20 % (tuned later),
-wired to the existing Discord-notify pattern from `rotki_nightly.yml`.
+wired to the existing Discord-notify pattern from `vaultx_nightly.yml`.
 The trend line catches slow drift that per-PR A/B misses, and gives absolute
 history for "did the last month of changes help?".
 
 ### 4.3 CI wiring
 
-- Workflow `rotki_benchmarks.yml`:
+- Workflow `vaultx_benchmarks.yml`:
   - **PR job** (opt-in via the `run-benchmarks` label or a `[bench]` tag in
     the PR title): cached profile build → `bench compare --base origin/$BASE`
     → delta table published to the run's step summary and uploaded as an
-    artifact. The job runs unprivileged because fork PRs (rotki's normal
+    artifact. The job runs unprivileged because fork PRs (vaultx's normal
     contribution flow) get a read-only token regardless of declared
     permissions. Concurrency-cancelled on new pushes.
-  - **Comment workflow** (`rotki_benchmarks_comment.yml`): triggered by
+  - **Comment workflow** (`vaultx_benchmarks_comment.yml`): triggered by
     `workflow_run` on Benchmarks completion, runs in repo context with
     `pull-requests: write`, downloads the artifact and posts/updates a single
     PR comment (`gh pr comment --edit-last --create-if-none`). Like the
     nightly cron, `workflow_run` only fires once the file reaches the default
     branch; until then the table is visible in the run summary and artifact.
-  - **Nightly job**: matrix over the measured rotki branches (`develop`,
+  - **Nightly job**: matrix over the measured vaultx branches (`develop`,
     `bugfixes`), each checked out explicitly (the cron only fires from the
     default branch) → `bench run --gha-output` → push datapoint to the
-    `rotki/benchmark-data` repo via `github-action-benchmark`
+    `vaultx/benchmark-data` repo via `github-action-benchmark`
     (customSmallerIsBetter, alert threshold 120 %, fail-on-alert) → Discord
     notification through the existing nightly notifier on failure. The data
-    repo keeps a **single `main` branch**: rotki source branches are separated
+    repo keeps a **single `main` branch**: vaultx source branches are separated
     as data *series* by directory (`macro/develop`, `macro/bugfixes`) so each
     gets its own trend chart and alert baseline, and GitHub Pages can serve
     all of them. Matrix runs are serialized (both push to the same branch),
     and branches that don't contain the harness yet are skipped gracefully.
-- Profile cache: `~/.cache/rotki-scenarios` via `actions/cache`, keyed on
+- Profile cache: `~/.cache/vaultx-scenarios` via `actions/cache`, keyed on
   `tools/scenarios/**`, the packaged global.db and `db/settings.py` (proxy
   for schema-version bumps; over-busting is harmless).
 - Runner: `ubuntu-22.04`, same as backend tests. Job budget target: ≤ 15 min
@@ -326,12 +326,12 @@ history for "did the last month of changes help?".
 
 ### 4.4 Micro benchmarks
 
-`pytest-benchmark` suite under `rotkehlchen/tests/benchmarks/` for known hot
+`pytest-benchmark` suite under `vaultx/tests/benchmarks/` for known hot
 pure-Python paths (event DB/API serialization, FVal aggregation math, filter
 query construction). Excluded from all normal test runs via a global
 `-m "not benchmark"` in addopts; run explicitly with:
 
-    uv run python pytestgeventwrapper.py -m benchmark --benchmark-only rotkehlchen/tests/benchmarks
+    uv run python pytestgeventwrapper.py -m benchmark --benchmark-only vaultx/tests/benchmarks
 
 Initially informational; joins nightly once thresholds are calibrated.
 CodSpeed integration was considered and deferred — only the plain `benchmark`
@@ -389,12 +389,12 @@ only, to keep runtime bounded.
 Premium paths (graphs, watchers, higher limits) must be tested and measured —
 they are a major mode users run in. **No mock premium server.** A standing
 mock server in the public repo would read as a copy-paste recipe for fooling
-rotki into premium; instead, the harness applies a *single surgical
+vaultx into premium; instead, the harness applies a *single surgical
 monkeypatch at launch*: when the bench/e2e/contract harness boots the backend
 in premium mode, it starts it through a thin Python launcher
 (`tools/scenarios/launch_backend.py`) that patches the premium object to be
 active with very high limits before starting the API server — directly reusing
-the existing backend test machinery in `rotkehlchen/tests/utils/premium.py`
+the existing backend test machinery in `vaultx/tests/utils/premium.py`
 (`create_patched_premium`, `VALID_PREMIUM_KEY/SECRET`), which already does
 exactly this for backend tests. Nothing new or copyable is published: the
 patch lives in the test harness, not in shipped app code, and is no more than
@@ -442,7 +442,7 @@ Constraints this imposes:
 |-------|-------------|-----------|
 | 1 ✓ | `tools/scenarios` + `small` & `whale` profiles + cache | `uv run python -m tools.scenarios build --profile whale` produces a bootable data dir in ≤ 60 s cold, ≤ 1 s cached; backend boots it (task manager on, no network egress) and unlocks the user; `EXPLAIN QUERY PLAN` of the main history-events queries on the generated DB uses the expected indices |
 | 2 ✓ | `tools/bench` run + compare | `bench compare` prints a stable delta table locally; re-running on an unchanged tree shows all ops within noise (no false deltas > threshold) |
-| 3 | CI wiring for bench | nightly trend datapoints accumulate in `rotki/benchmark-data`; `run-benchmarks` label produces a PR comment |
+| 3 | CI wiring for bench | nightly trend datapoints accumulate in `vaultx/benchmark-data`; `run-benchmarks` label produces a PR comment |
 | 4 ✓ | Min-of-3 sampling fix, seeded prices/snapshots + `manual_balances`/`netvalue_stats` ops, micro-benchmark suite | benchmarks runnable and fenced off normal runs; new ops deterministic without network; remaining mock-layer ops parked per §4.1 |
 | 5 | Contract suite (first frontend-touching phase) | runs locally against a profile-booted backend and in PR CI (non-required); intentionally breaking a serializer field fails it |
 | 6 | Golden e2e + premium mode + `defi`/`empty` profiles + snapshots | specs green in e2e CI group; premium mode runs in contract + e2e |
@@ -456,14 +456,14 @@ golden e2e follow as the last phases.
 
 The CI wiring needs three things only an org admin can create:
 
-1. **`rotki/benchmark-data` repository** with a `main` branch (can be empty);
+1. **`vaultx/benchmark-data` repository** with a `main` branch (can be empty);
    nightly datapoints and trend charts are pushed there by
    `github-action-benchmark` (same external-repo pattern as
-   `rotki/test-caching`). `main` stays the only branch — per-rotki-branch
+   `vaultx/test-caching`). `main` stays the only branch — per-vaultx-branch
    series live in directories (see §4.3), not branches.
-2. **`BENCHMARK_DATA_TOKEN` secret** in the rotki repo: a token with write
-   access to `rotki/benchmark-data`.
-3. **`run-benchmarks` label** in the rotki repo, which opts a PR into the
+2. **`BENCHMARK_DATA_TOKEN` secret** in the vaultx repo: a token with write
+   access to `vaultx/benchmark-data`.
+3. **`run-benchmarks` label** in the vaultx repo, which opts a PR into the
    comparison job (alternatively, contributors can put `[bench]` in the PR
    title — no label needed).
 

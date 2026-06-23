@@ -3,7 +3,7 @@
     uv run python -m tools.scenarios build --profile whale --output /tmp/whale-data
     uv run python -m tools.scenarios list
 
-Builds are cached under ~/.cache/rotki-scenarios keyed by (profile, DB schema
+Builds are cached under ~/.cache/vaultx-scenarios keyed by (profile, DB schema
 version, generator+globaldb hash). The cached copy must stay pristine: always
 materialize to an --output directory before booting a backend on it.
 """
@@ -13,9 +13,9 @@ import sys
 import time
 from pathlib import Path
 
-from rotkehlchen.globaldb.handler import GlobalDBHandler
-from rotkehlchen.logging import TRACE, add_logging_level, configure_logging
-from rotkehlchen.tests.utils.args import default_args
+from vaultx.globaldb.handler import GlobalDBHandler
+from vaultx.logging import TRACE, add_logging_level, configure_logging
+from vaultx.tests.utils.args import default_args
 from tools.scenarios.base import USER_PASSWORD, ProfileBuilder
 from tools.scenarios.cache import (
     cached_profile_path,

@@ -20,7 +20,7 @@
       "title": "Konto entfernen"
     },
     "data_table": {
-      "loading": "Bitte warten während rotki die Blockchain abfragt..."
+      "loading": "Bitte warten während vaultx die Blockchain abfragt..."
     },
     "detect_tokens": {
       "tooltip": {

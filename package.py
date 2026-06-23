@@ -17,10 +17,10 @@ from typing import Any
 from packaging import version
 from setuptools_scm import get_version
 
-rotki_version = get_version()
+vaultx_version = get_version()
 
 pyinstaller_version = os.environ.get('PYINSTALLER_VERSION', '6.15.0')
-BACKEND_PREFIX = 'rotki-core'
+BACKEND_PREFIX = 'vaultx-core'
 BACKEND_DEBUG_SYMBOLS_ENV = 'ROTKI_BACKEND_DEBUG_SYMBOLS'
 SUPPORTED_ARCHS = [
     'AMD64',  # Windows
@@ -84,9 +84,9 @@ class Environment:
         self.os = platform.system()
         self.target_arch = os.environ.get('MACOS_BUILD_ARCH', self.arch)
 
-        self.rotki_version = rotki_version
+        self.vaultx_version = vaultx_version
         if os.environ.get('ROTKI_VERSION') is None:
-            os.environ.setdefault('ROTKI_VERSION', self.rotki_version)
+            os.environ.setdefault('ROTKI_VERSION', self.vaultx_version)
 
         self.__certificate_mac = os.environ.get(MAC_CERTIFICATE)
         self.__certificate_win = os.environ.get(WIN_CERTIFICATE)
@@ -350,7 +350,7 @@ class WindowsPackaging:
 
         dll_file = build_dir / dll_filename
 
-        url = f'https://github.com/rotki/rotki-build/raw/main/miniupnpc/dll/2.2.6/{dll_filename}'
+        url = f'https://github.com/vaultx/vaultx-build/raw/main/miniupnpc/dll/2.2.6/{dll_filename}'
         urllib.request.urlretrieve(url, dll_file)
 
         logger.info(f'moving {dll_file} to {python_dir}')
@@ -407,7 +407,7 @@ class MacPackaging:
         self.__storage = storage
         self.__environment = environment
         self.__default_keychain: str | None = None
-        self.__keychain = 'rotki-build.keychain'
+        self.__keychain = 'vaultx-build.keychain'
         self.__p12 = Path('/tmp/certificate.p12')  # noqa: S108
 
     @log_group('certificates')
@@ -609,7 +609,7 @@ class BackendBuilder:
     def __sanity_check(self) -> None:
         os.chdir(self.__storage.working_directory)
         ret_code = subprocess.call(
-            'python -c "import sys;from rotkehlchen.db.misc import detect_sqlcipher_version; version = detect_sqlcipher_version();sys.exit(0) if version == 4 else sys.exit(1)"',  # noqa: E501
+            'python -c "import sys;from vaultx.db.misc import detect_sqlcipher_version; version = detect_sqlcipher_version();sys.exit(0) if version == 4 else sys.exit(1)"',  # noqa: E501
             shell=True,
         )
 
@@ -629,7 +629,7 @@ class BackendBuilder:
             sys.exit(1)
 
         suffix = self.__env.backend_suffix().removesuffix('.exe')
-        archive_basename = backend_directory / f'{BACKEND_PREFIX}-{self.__env.rotki_version}-{suffix}'  # noqa: E501
+        archive_basename = backend_directory / f'{BACKEND_PREFIX}-{self.__env.vaultx_version}-{suffix}'  # noqa: E501
         archive_path = Path(shutil.make_archive(str(archive_basename), 'zip', backend_directory, BACKEND_PREFIX))  # noqa: E501
         checksum_file = Checksum.generate(self.__env, archive_path)
         self.__storage.move_to_dist(archive_path)
@@ -759,7 +759,7 @@ class BackendBuilder:
     @log_group('package')
     def __package(self) -> None:
         """
-        Packages the rotki backend using PyInstaller with Python optimizations.
+        Packages the vaultx backend using PyInstaller with Python optimizations.
 
         The backend is built in one-folder mode on all platforms.
         On macOS, bundled files are signed before creating the archive artifact.
@@ -775,7 +775,7 @@ class BackendBuilder:
         else:
             package_env.setdefault('PYTHONOPTIMIZE', '2')
         package_ret_code = subprocess.call(
-            f'pyinstaller --noconfirm --clean --distpath "{backend_directory}" rotkehlchen.spec',
+            f'pyinstaller --noconfirm --clean --distpath "{backend_directory}" vaultx.spec',
             shell=True,
             env=package_env,
         )
@@ -929,7 +929,7 @@ def main() -> None:
 
     storage = Storage()
 
-    parser = argparse.ArgumentParser(description='Build rotki')
+    parser = argparse.ArgumentParser(description='Build vaultx')
     parser.add_argument('--build', choices=['backend', 'frontend', 'full'], default='full')
     parser.add_argument(
         '--clean',

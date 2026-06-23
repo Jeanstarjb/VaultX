@@ -1,4 +1,4 @@
-"""Boots and talks to a real rotki backend process for benchmarking"""
+"""Boots and talks to a real vaultx backend process for benchmarking"""
 import os
 import socket
 import subprocess  # noqa: S404
@@ -64,7 +64,7 @@ class BackendRunner:
                     '--rest-api-port', str(self.port),
                     '--api-cors', 'http://localhost:*',
                     '--data-dir', str(self.data_dir),
-                    '--logfile', str(self.log_dir / 'rotki.log'),
+                    '--logfile', str(self.log_dir / 'vaultx.log'),
                 ],
                 cwd=self.repo_root,
                 env=os.environ | {'ROTKI_BENCH_MOCK_URL': self.mock.url},

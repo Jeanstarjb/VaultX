@@ -26,7 +26,7 @@
       "title": "账号删除"
     },
     "data_table": {
-      "loading": "rotki 正在查询区块链，请稍候..."
+      "loading": "vaultx 正在查询区块链，请稍候..."
     },
     "detect_tokens": {
       "tooltip": {
@@ -205,7 +205,7 @@
           "failed_list_description": "无法添加 {addresses} 个新的 {blockchain} 账户。请再次检查这些账户是否有效：\n {list}"
         },
         "no_new": {
-          "description": "所选地址已被 rotki 跟踪"
+          "description": "所选地址已被 vaultx 跟踪"
         },
         "task": {
           "description": "添加 {address}",
@@ -703,12 +703,12 @@
     "manual_tooltip": "手动定义价格"
   },
   "app": {
-    "copyright": "© Rotki Solutions GmbH 2018-{year}",
+    "copyright": "© VaultX Solutions GmbH 2018-{year}",
     "moto": "保护您隐私的开源投资组合管理器",
-    "name": "rotki"
+    "name": "vaultx"
   },
   "asset_balances": {
-    "loading": "rotki 正在查询余额，请稍候..."
+    "loading": "vaultx 正在查询余额，请稍候..."
   },
   "asset_form": {
     "fetch_latest_icon": {
@@ -727,9 +727,9 @@
       "asset_type": "资产类型",
       "chain": "链",
       "coingecko": "CoinGecko",
-      "coingecko_hint": "CoinGecko 上资产的标识符。如果未设置,rotki 将无法从 CoinGecko 检索资产价格。",
+      "coingecko_hint": "CoinGecko 上资产的标识符。如果未设置,vaultx 将无法从 CoinGecko 检索资产价格。",
       "cryptocompare": "加密比较",
-      "cryptocompare_hint": "CryptoCompare 上资产的标识符。如果没有给出，符号将被假定为默认符号。如果这不起作用并且没有设置 rotki 将无法从 CryptoCompare 检索资产的价格",
+      "cryptocompare_hint": "CryptoCompare 上资产的标识符。如果没有给出，符号将被假定为默认符号。如果这不起作用并且没有设置 vaultx 将无法从 CryptoCompare 检索资产的价格",
       "decimals": "小数",
       "forked": "分叉",
       "started": "开始",
@@ -785,7 +785,7 @@
       "location_symbol": "交易所中的资产符号",
       "recognized_as": "确认为",
       "save_for_all": "为所有交易所保存此映射",
-      "subtitle": "您可以将中央交易所的资产符号与 rotki 识别的资产联系起来。这是 rotki 处理交易所资产所必需的。"
+      "subtitle": "您可以将中央交易所的资产符号与 vaultx 识别的资产联系起来。这是 vaultx 处理交易所资产所必需的。"
     },
     "confirm_delete": {
       "message": "您确定要从资产数据库中删除{asset}吗？",
@@ -840,7 +840,7 @@
     "restore": {
       "delete_confirmation": {
         "hard_reset_message": "你真的想重置你的本地资产副本吗？你将丢失你可能手动添加的任何自定义资产。",
-        "soft_reset_message": "你真的想恢复你的本地资产数据库吗？这将保留你手动添加的资产，并且之前 rotki 不知道并将所有其他资产重置为原始状态。",
+        "soft_reset_message": "你真的想恢复你的本地资产数据库吗？这将保留你手动添加的资产，并且之前 vaultx 不知道并将所有其他资产重置为原始状态。",
         "title": "重置资产数据库"
       },
       "hard_reset": "硬重置",
@@ -999,20 +999,20 @@
       "reset": "重置为默认值"
     },
     "advanced": "高级",
-    "config_file_disabled": "此参数已在 rotki_config.json 中设置",
+    "config_file_disabled": "此参数已在 vaultx_config.json 中设置",
     "confirm": {
       "message": "您确定要将后端设置恢复为默认设置吗？",
       "title": "休息后端设置"
     },
     "data_directory": {
-      "select": "选择 rotki 存储数据的位置"
+      "select": "选择 vaultx 存储数据的位置"
     },
     "errors": {
       "min": "此设置的最小值为 {min}",
       "non_empty": "这个设置不能为空"
     },
     "log_directory": {
-      "select": "选择 rotki 存储日志的位置"
+      "select": "选择 vaultx 存储日志的位置"
     },
     "log_from_other_modules": {
       "hint": "启用来自第三方库的日志记录（对调试有用）",
@@ -1023,7 +1023,7 @@
       "label": "最大日志文件数"
     },
     "max_log_size": {
-      "hint": "这是将用于所有 rotki 日志的最大大小（以兆字节为单位）",
+      "hint": "这是将用于所有 vaultx 日志的最大大小（以兆字节为单位）",
       "label": "最大日志大小"
     },
     "settings": {
@@ -1046,7 +1046,7 @@
     "title": "后台设置"
   },
   "backend_settings_button": {
-    "tooltip": "更改后端设置。更改设置将重启 rotki 后端"
+    "tooltip": "更改后端设置。更改设置将重启 vaultx 后端"
   },
   "binance_market_selector": {
     "default_label": "过滤市场对",
@@ -1206,12 +1206,12 @@
   },
   "connection_failure": {
     "default": "连接到默认",
-    "message": "无法连接到 rotki 后端，你想再试一次吗？",
+    "message": "无法连接到 vaultx 后端，你想再试一次吗？",
     "retry": "重试",
     "title": "连接失败"
   },
   "connection_loading": {
-    "message": "正在连接到 rotki 后端"
+    "message": "正在连接到 vaultx 后端"
   },
   "cost_basis_table": {
     "complete": "完成",
@@ -1230,7 +1230,7 @@
       "description": "请记住，您在此处创建的用户是 {highlight}，与在网页上创建的帐户无关。",
       "highlight": "仅在应用程序中启用",
       "label_password": "密码",
-      "label_password_backup_reminder": "rotki 会将所有用户数据保存在本地。我明白如果我丢失密码，我将无法访问我的数据。我已经创建了密码的备份。",
+      "label_password_backup_reminder": "vaultx 会将所有用户数据保存在本地。我明白如果我丢失密码，我将无法访问我的数据。我已经创建了密码的备份。",
       "label_password_repeat": "重复密码",
       "label_username": "个人资料名称",
       "password_sync_requirement": "请确保该帐户使用与最初备份的数据库相同的密码。如果输入不同的密码，您将无法访问数据库。",
@@ -1248,12 +1248,12 @@
       "log_in": "解锁您的帐户"
     },
     "introduction": {
-      "description": "rotki 是一个尊重您隐私的本地应用程序。\n\nrotki 账户使用您的密码和 {highlight} 进行加密。\n\n您在此处创建的帐户仅适用于应用程序，在网页上我们使用不同的数据库。",
+      "description": "vaultx 是一个尊重您隐私的本地应用程序。\n\nvaultx 账户使用您的密码和 {highlight} 进行加密。\n\n您在此处创建的帐户仅适用于应用程序，在网页上我们使用不同的数据库。",
       "highlight": "保存在您的本地文件系统中"
     },
     "premium": {
       "button_premium_approve": "是的，启用高级版",
-      "premium_question": "您已经是 rotki 高级用户并想要启用高级功能吗？\n如果您想在创建帐户时从另一台设备同步您的 rotki 数据库，则需要进行此操作。您可以在 {premiumLink} 购买高级版"
+      "premium_question": "您已经是 vaultx 高级用户并想要启用高级功能吗？\n如果您想在创建帐户时从另一台设备同步您的 vaultx 数据库，则需要进行此操作。您可以在 {premiumLink} 购买高级版"
     },
     "steps": {
       "step_1": {
@@ -1274,7 +1274,7 @@
     },
     "title": "创建帐户",
     "usage_analytics": {
-      "description": "rotki 是一个本地应用程序，匿名使用分析是我们了解有多少人使用我们的软件，他们来自哪里等信息的唯一方式。这些数据对我们非常重要，它们完全匿名，并帮助我们为您创建更好的产品。",
+      "description": "vaultx 是一个本地应用程序，匿名使用分析是我们了解有多少人使用我们的软件，他们来自哪里等信息的唯一方式。这些数据对我们非常重要，它们完全匿名，并帮助我们为您创建更好的产品。",
       "label_confirm": "提交匿名使用分析"
     }
   },
@@ -1431,7 +1431,7 @@
         "title": "确认缓存数据清除"
       },
       "error": "清除 {source} 的缓存数据失败：{message}",
-      "subtitle": "允许您清除 rotki 缓存的数据",
+      "subtitle": "允许您清除 vaultx 缓存的数据",
       "success": "数据删除成功",
       "title": "清除數据",
       "transaction_purge_confirm": {
@@ -1452,7 +1452,7 @@
         "ens_to_clear": "ENS头像清零"
       },
       "select_image_source": "选择要清除的图像缓存源",
-      "subtitle": "允许您清除 rotki 缓存的图像",
+      "subtitle": "允许您清除 vaultx 缓存的图像",
       "success": "缓存已成功清除",
       "title": "清除图像缓存"
     },
@@ -1463,7 +1463,7 @@
       },
       "error": "清除 {source} 的协议数据失败：{message}",
       "select_cache": "选择要刷新的协议数据",
-      "subtitle": "允许您在 rotki 中刷新协议数据",
+      "subtitle": "允许您在 vaultx 中刷新协议数据",
       "success": "协议数据已成功清除",
       "title": "刷新协议数据",
       "tooltip": "刷新所选来源的协议数据"
@@ -1544,7 +1544,7 @@
   "docker_warning": {
     "action": "是的，我明白了",
     "documentation": "文档",
-    "title": "您正在 docker 中运行 rotki。确保您已阅读我们的 {0} 并了解以这种方式运行 rotki 的潜在风险。"
+    "title": "您正在 docker 中运行 vaultx。确保您已阅读我们的 {0} 并了解以这种方式运行 vaultx 的潜在风险。"
   },
   "ens_names": {
     "task": {
@@ -1556,13 +1556,13 @@
       "message": "我们在处理您的请求时遇到内部错误。如果此问题仍然存在，请联系我们的支持团队并提供以下详细信息：\\n错误代码：{code}\\n错误消息：{message}\\n路径：{path}",
       "title": "出了些问题"
     },
-    "process_running": "一个 rotki 后端进程已经在运行。已知这会导致应用程序的运行出现问题。请终止这些进程 pids: [{pids}] 并重新启动应用程序。"
+    "process_running": "一个 vaultx 后端进程已经在运行。已知这会导致应用程序的运行出现问题。请终止这些进程 pids: [{pids}] 并重新启动应用程序。"
   },
   "error_screen": {
     "backend_error": "后端有问题。",
     "copy_tooltip": "将错误文本复制到剪贴板",
-    "message": "在 Github 中打开一个问题，包括 rotki_electron.log 和 rotkehlchen.log。后端的输出如下:",
-    "start_failure": "rotki 启动失败"
+    "message": "在 Github 中打开一个问题，包括 vaultx_electron.log 和 vaultx.log。后端的输出如下:",
+    "start_failure": "vaultx 启动失败"
   },
   "eth2_input": {
     "ownership": {
@@ -1616,7 +1616,7 @@
       "title": "编辑 {chain} RPC 节点"
     },
     "edit_tooltip": "编辑选定的 RPC 节点",
-    "etherscan": "rotki 使用的 Etherscan API",
+    "etherscan": "vaultx 使用的 Etherscan API",
     "loading_error": {
       "title": "加载 {chain} RPC 节点"
     },
@@ -1641,7 +1641,7 @@
   },
   "exchange_settings": {
     "confirmation": {
-      "message": "您确定要从 rotki 中删除名为 {name} 的 {location} 条目的 API 密钥和机密吗？此操作无法撤消，您需要从交易所再次获取密钥和机密",
+      "message": "您确定要从 vaultx 中删除名为 {name} 的 {location} 条目的 API 密钥和机密吗？此操作无法撤消，您需要从交易所再次获取密钥和机密",
       "title": "需要确认"
     },
     "delete": {
@@ -1668,7 +1668,7 @@
       "passphrase": "Passphrase"
     },
     "keys": "Keys",
-    "subtitle": "rotki 可以连接到支持的交易所并自动从中提取您的交易和余额。有关详细信息，请参阅 {0}。",
+    "subtitle": "vaultx 可以连接到支持的交易所并自动从中提取您的交易和余额。有关详细信息，请参阅 {0}。",
     "sync": {
       "messages": {
         "description": "无法 {action} 同步交换 {location} 与名称 {name}: {message}",
@@ -1693,13 +1693,13 @@
   "external_services": {
     "api_key": "API key",
     "beaconchain": {
-      "description": "rotki 使用 Beaconcha.in 獲取區塊生產歷史記錄和更詳細的質押分析。如果您需要這些數據，則需要 API 密鑰。",
+      "description": "vaultx 使用 Beaconcha.in 獲取區塊生產歷史記錄和更詳細的質押分析。如果您需要這些數據，則需要 API 密鑰。",
       "hint": "输入您的 Beaconcha.in API 密钥",
       "title": "Beaconcha.in"
     },
     "blockscout": {
       "delete_tooltip": "删除 Blockscout API 密钥",
-      "description": "rotki 使用 Blockscout 获取有关 ETH 提现查询等信息。仅当您受到速率限制时才需要 API 密钥。",
+      "description": "vaultx 使用 Blockscout 获取有关 ETH 提现查询等信息。仅当您受到速率限制时才需要 API 密钥。",
       "hint": "输入您的 Blockscout API 密钥",
       "title": "Blockscout"
     },
@@ -1708,7 +1708,7 @@
       "title": "删除 API Key"
     },
     "cryptocompare": {
-      "description": "rotki 使用 cryptocompare 来获取您投资组合中资产的价格信息。只有当您拥有大量资产并且受到速率限制时才需要 API 密钥。",
+      "description": "vaultx 使用 cryptocompare 来获取您投资组合中资产的价格信息。只有当您拥有大量资产并且受到速率限制时才需要 API 密钥。",
       "hint": "输入您的 CryptoCompare API 密钥",
       "title": "加密比较"
     },
@@ -1741,7 +1741,7 @@
         "message": "已成功更新 {serviceName} 的密钥"
       }
     },
-    "subtitle": "rotki 连接到各种服务提供商,以获取历史价格或区块链数据等信息。在某些情况下,rotki 依赖这些 API 获取基本信息，在这种情况下，您需要提供 API 密钥。"
+    "subtitle": "vaultx 连接到各种服务提供商,以获取历史价格或区块链数据等信息。在某些情况下,vaultx 依赖这些 API 获取基本信息，在这种情况下，您需要提供 API 密钥。"
   },
   "file_upload": {
     "date_input_format": {
@@ -2007,8 +2007,8 @@
       "import": "从 bitcoin.tax 导入 {0}",
       "import_types": "交易、收入和支出",
       "line_one": "我们支持导入交易、收入和支出 csv 文件类型。",
-      "line_three": "代表硬币重命名或分叉的交易文件类型的“交换”操作由 rotki 在别处处理，因此不需要为其创建历史事件。",
-      "line_two": "所有导入的事件都映射到 rotki 的历史事件。",
+      "line_three": "代表硬币重命名或分叉的交易文件类型的“交换”操作由 vaultx 在别处处理，因此不需要为其创建历史事件。",
+      "line_two": "所有导入的事件都映射到 vaultx 的历史事件。",
       "name": "bitcoin.tax"
     },
     "bitmex": {
@@ -2038,13 +2038,13 @@
     },
     "cointracking": {
       "line_one": "CoinTracking 的交易/存款/取款不包括费用。",
-      "line_three": "ETH/BTC 交易被视为存款/取款，因此它们不会导入到 rotki 中。要导入 ETH 交易，只需在 {0} 中输入您的账户，它们就会自动为您导入。",
+      "line_three": "ETH/BTC 交易被视为存款/取款，因此它们不会导入到 vaultx 中。要导入 ETH 交易，只需在 {0} 中输入您的账户，它们就会自动为您导入。",
       "line_two": "由于数据的表示方式，从 CoinTracking 导入的所有交易将始终被视为买入。",
       "name": "CoinTracking",
       "preferred": "出于上述原因，最好直接连接你的交易所以便从那里导入数据。如果你不这样做，就会失去很多准确性。"
     },
     "cryptocom": {
-      "line_four": "此处仅导入交易（用于税务报告），如果您希望资产显示在您的 rotki 余额中，您必须手动添加它们作为手动余额：{0}",
+      "line_four": "此处仅导入交易（用于税务报告），如果您希望资产显示在您的 vaultx 余额中，您必须手动添加它们作为手动余额：{0}",
       "line_one": "[Early stage] 这个导入脚本可能会遗漏一些交易类型，比如取款。由于我们无法拥有所有类型的详尽列表，我们会使用我们当时所知道的来开发它。如果你认为导入 可以改进脚本，您可以帮助提供更多数据类型，{0}。",
       "line_one_link": "请告诉我们",
       "line_three": "来自 crypto.com 的交易/存款/取款不包括费用明细。它们目前(2020 年 8 月)被免除或按交易金额处理。",
@@ -2073,7 +2073,7 @@
     },
     "note": "从 {0} 的 CSV 导出中导入数据的重要注意事项。",
     "notice": "这些平台可能会经常以向后不兼容的方式更改其格式。 因此，此导入可能会停止工作。 如果发生这种情况{link}，我们将看看我们能做些什么。",
-    "notice_link": "用 rotki 打开一个问题",
+    "notice_link": "用 vaultx 打开一个问题",
     "select_source": {
       "title": "选择来源"
     },
@@ -2166,7 +2166,7 @@
       "label": "后台网址",
       "placeholder": "http://localhost:4242",
       "session_only": "仅为本次会话保存",
-      "tooltip": "连接到不同的 rotki 后端",
+      "tooltip": "连接到不同的 vaultx 后端",
       "validation": {
         "non_empty": "自定义后台url不能为空",
         "url": "插入的条目不是有效的 url 格式"
@@ -2206,11 +2206,11 @@
       "valid_username": "設定檔名稱必須僅包含字母數字字元且不能包含空格"
     },
     "welcome_description": "欢迎使用保护您隐私的开源投资组合管理器。",
-    "welcome_title": "欢迎来到 rotki"
+    "welcome_title": "欢迎来到 vaultx"
   },
   "macos_unsupported": {
     "header": "不支持的 macOS 版本",
-    "message": "rotki 支持的最低 macOs 版本是 High Sierra(10.13)"
+    "message": "vaultx 支持的最低 macOs 版本是 High Sierra(10.13)"
   },
   "manage_user_assets": {
     "export": {
@@ -2222,7 +2222,7 @@
     "import": {
       "subtitle": "从 zip 存档中恢复用户资产"
     },
-    "warning": "此功能旨在让您轻松地将资产从一个 rotki 实例移动到另一个实例。它要求两个实例具有相同的版本。在不同版本之间使用此功能可能会导致错误。"
+    "warning": "此功能旨在让您轻松地将资产从一个 vaultx 实例移动到另一个实例。它要求两个实例具有相同的版本。在不同版本之间使用此功能可能会导致错误。"
   },
   "managed_asset_content": {
     "add_asset": "增加资产"
@@ -2297,7 +2297,7 @@
     }
   },
   "missing_exchange_rate": {
-    "message": "如果您使用此货币，本次 rotki 会话可能会出错。",
+    "message": "如果您使用此货币，本次 vaultx 会话可能会出错。",
     "title": "缺少汇率"
   },
   "module_activator": {
@@ -2347,7 +2347,7 @@
     "api_keys_sub": {
       "exchanges": "交换",
       "external_services": "外部服务",
-      "premium": "rotki 高级"
+      "premium": "vaultx 高级"
     },
     "balances": "余额",
     "balances_sub": {
@@ -2463,7 +2463,7 @@
       "action": "回车键",
       "change_indexer_order": "更改索引器顺序",
       "etherscan": {
-        "message": "rotki 正在使用 {service}，但未配置 API 密钥，这可能会减慢查询速度。您可以添加 API 密钥以获得更好的性能，或调整索引器顺序以优先使用其他服务。",
+        "message": "vaultx 正在使用 {service}，但未配置 API 密钥，这可能会减慢查询速度。您可以添加 API 密钥以获得更好的性能，或调整索引器顺序以优先使用其他服务。",
         "title": "{service} API 密钥"
       },
       "get_key": "获取 API 密钥"
@@ -2479,7 +2479,7 @@
         "title": "高级功能已激活"
       },
       "inactive": {
-        "expired_message": "您的高级订阅已过期。前往 rotki 网站续订您的订阅。",
+        "expired_message": "您的高级订阅已过期。前往 vaultx 网站续订您的订阅。",
         "network_problem_message": "由于网络问题，我们无法验证您的高级订阅。",
         "title": "高级功能已停用"
       }
@@ -2534,7 +2534,7 @@
   },
   "overall_balances": {
     "loading": "加载中",
-    "premium_hint": "通过升级到 rotki premium 获得完整体验"
+    "premium_hint": "通过升级到 vaultx premium 获得完整体验"
   },
   "percentage_display": {
     "symbol": "%"
@@ -2665,7 +2665,7 @@
     },
     "unsupported_app_version": {
       "minimum_supported": "最低支持版本为 v{v}",
-      "subtitle": "高级组件不再支持此版本的 rotki。",
+      "subtitle": "高级组件不再支持此版本的 vaultx。",
       "title": "不支持的应用版本",
       "update_to_latest": "为了更好的支持，请更新到最新版本。"
     },
@@ -2674,8 +2674,8 @@
     }
   },
   "premium_credentials": {
-    "label_api_key": "rotki API Key",
-    "label_api_secret": "rotki API Secret",
+    "label_api_key": "vaultx API Key",
+    "label_api_secret": "vaultx API Secret",
     "restore_synced_database": "恢复同步数据库",
     "validation": {
       "non_empty_key": "API key 不能为空",
@@ -2696,11 +2696,11 @@
       "delete": "删除 Key",
       "replace": "替换 Key",
       "setup": "设置",
-      "sync": "允许与 rotki 服务器同步数据"
+      "sync": "允许与 vaultx 服务器同步数据"
     },
     "delete_confirmation": {
-      "message": "您确定要删除您帐户的 rotki 高级密钥吗？如果您想重新启用高级密钥，您将不得不再次输入您的密钥。",
-      "title": "删除 rotki 高级密钥？"
+      "message": "您确定要删除您帐户的 vaultx 高级密钥吗？如果您想重新启用高级密钥，您将不得不再次输入您的密钥。",
+      "title": "删除 vaultx 高级密钥？"
     },
     "error": {
       "removing_failed": "删除密钥不成功",
@@ -2713,7 +2713,7 @@
     "get": "获得溢价",
     "premium_active": "@:premium_settings.title 已激活",
     "subtitle": "@:premium_settings.title 是一项可选的订阅服务，可以访问分析、图表并解锁许多其他功能。有关可用内容的更多信息，请访问 {0} 网站。",
-    "title": "rotki Premium"
+    "title": "vaultx Premium"
   },
   "price_accuracy_hint": {
     "tooltip": "这些价格是基于美元历史价值的当前汇率"
@@ -2860,7 +2860,7 @@
           "from_asset": "From Asset",
           "to_asset": "To Asset"
         },
-        "hint": "一些事件被跳过，因为我们找不到相关资产的价格。您可以通过手动输入价格来帮助 rotki。您不填写的条目将继续被跳过。",
+        "hint": "一些事件被跳过，因为我们找不到相关资产的价格。您可以通过手动输入价格来帮助 vaultx。您不填写的条目将继续被跳过。",
         "if_sure": "如果你确定，",
         "input_price": "输入价格",
         "no_filled_prices": "没有填写价格",
@@ -3060,9 +3060,9 @@
     "upload_confirmation": {
       "action": "推|拉",
       "confirm_check": "我明白了",
-      "message_download": "通过强制拉取，您的本地数据库将被替换为从 rotki 服务器拉取的数据。没有办法恢复任何被覆盖的数据，或恢复此操作。执行此操作时请小心，因为它可能会导致意外 数据丢失。通过继续，您承认您了解使用此操作的危险。",
+      "message_download": "通过强制拉取，您的本地数据库将被替换为从 vaultx 服务器拉取的数据。没有办法恢复任何被覆盖的数据，或恢复此操作。执行此操作时请小心，因为它可能会导致意外 数据丢失。通过继续，您承认您了解使用此操作的危险。",
       "message_download_relogin": "执行拉取后，需要手动重新登录。",
-      "message_upload": "通过强制推送，任何先前驻留在 rotki 服务器中的同步数据都将被覆盖。没有办法恢复任何被覆盖的数据，或恢复此操作。执行此操作时请小心，因为它可能会导致意外数据 损失。通过继续，您承认您了解使用此操作的危险。",
+      "message_upload": "通过强制推送，任何先前驻留在 vaultx 服务器中的同步数据都将被覆盖。没有办法恢复任何被覆盖的数据，或恢复此操作。执行此操作时请小心，因为它可能会导致意外数据 损失。通过继续，您承认您了解使用此操作的危险。",
       "title": "强制推 | 强制拉"
     }
   },
@@ -3310,11 +3310,11 @@
     }
   },
   "update_indicator": {
-    "version": "rotki 的更新版本 ({appVersion}) 可用"
+    "version": "vaultx 的更新版本 ({appVersion}) 可用"
   },
   "update_popup": {
     "download_failed": {
-      "message": "下载应用程序更新时出错。有关更多信息，请查看应用程序日志文件 (rotki_electron.log)。"
+      "message": "下载应用程序更新时出错。有关更多信息，请查看应用程序日志文件 (vaultx_electron.log)。"
     },
     "download_nudge": "你要下载吗？",
     "download_progress": "正在下载应用程序更新，请稍候",
@@ -3322,15 +3322,15 @@
     "install_failed": {
       "message": "安装应用程序更新时出错：{message}"
     },
-    "messages": "新版本的 rotki 可用。请参阅 {releaseNotes}。",
+    "messages": "新版本的 vaultx 可用。请参阅 {releaseNotes}。",
     "release_notes": "发行说明",
-    "restart": "rotki 将立即重启以应用更新。"
+    "restart": "vaultx 将立即重启以应用更新。"
   },
   "upgrade_row": {
     "events": "@:upgrade_row.first_line 要查看更多请升级到 {link}",
     "events_premium": "@:upgrade_row.first_line 要查看更多请 {link}",
     "first_line": "从 {from} 到 {to} 处理了 {limit} out of {total} {label}。",
-    "rotki_premium": "rotki 高级版",
+    "vaultx_premium": "vaultx 高级版",
     "upgrade": "显示 {limit} out of {total} {label}。要查看更多，请升级到 {link}",
     "upgrade_premium": "显示 {limit} out of {total} {label}。要查看更多请 {link}",
     "upgrade_your_plan": "升级您的计划"
@@ -3352,7 +3352,7 @@
       }
     },
     "confirmation": {
-      "message": "您确定要退出当前的 rotki 会话吗？",
+      "message": "您确定要退出当前的 vaultx 会话吗？",
       "title": "需要确认"
     },
     "logout": "注销",
@@ -3364,6 +3364,6 @@
   },
   "win_unsupported": {
     "header": "不支持的 Windows 版本",
-    "message": "rotki 支持的最低 Windows 版本是 Windows 8(6.2)"
+    "message": "vaultx 支持的最低 Windows 版本是 Windows 8(6.2)"
   }
 }

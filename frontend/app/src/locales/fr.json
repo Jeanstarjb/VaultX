@@ -26,7 +26,7 @@
       "title": "Suppression de compte"
     },
     "data_table": {
-      "loading": "Veuillez patienter pendant que rotki interroge la blockchain..."
+      "loading": "Veuillez patienter pendant que vaultx interroge la blockchain..."
     },
     "detect_tokens": {
       "tooltip": {
@@ -275,7 +275,7 @@
           "non_eth": "Toutes les chaînes non ETH"
         },
         "no_new": {
-          "description": "Les adresses sélectionnées sont déjà suivies par rotki"
+          "description": "Les adresses sélectionnées sont déjà suivies par vaultx"
         },
         "success": {
           "description": "L'adresse {address} a été ajoutée avec succès pour toutes les chaînes EVM | L'adresse {address} a été ajoutée avec succès pour ces chaînes :\n {list}"
@@ -824,12 +824,12 @@
     "manual_tooltip": "Prix défini manuellement"
   },
   "app": {
-    "copyright": "© Rotki Solutions GmbH 2018-{year}",
+    "copyright": "© VaultX Solutions GmbH 2018-{year}",
     "moto": "Le gestionnaire de portefeuille open source qui protège votre vie privée",
-    "name": "rotki"
+    "name": "vaultx"
   },
   "asset_balances": {
-    "loading": "Veuillez attendre que rotki interroge les soldes..."
+    "loading": "Veuillez attendre que vaultx interroge les soldes..."
   },
   "asset_form": {
     "add_error": "Échec de la sauvegarde de l'actif",
@@ -850,9 +850,9 @@
       "asset_type": "Type d'actif",
       "chain": "Chaîne",
       "coingecko": "CoinGecko",
-      "coingecko_hint": "L'identifiant de l'actif sur CoinGecko. Si non défini, rotki ne sera pas en mesure de récupérer les prix pour l'actif à partir de CoinGecko.",
+      "coingecko_hint": "L'identifiant de l'actif sur CoinGecko. Si non défini, vaultx ne sera pas en mesure de récupérer les prix pour l'actif à partir de CoinGecko.",
       "cryptocompare": "CryptoCompare",
-      "cryptocompare_hint": "L'identifiant de l'actif sur CryptoCompare. Si non spécifié, le symbole est supposé par défaut. Si cela ne fonctionne pas et si non autrement défini, rotki ne sera pas en mesure de récupérer les prix pour l'actif à partir de CryptoCompare.",
+      "cryptocompare_hint": "L'identifiant de l'actif sur CryptoCompare. Si non spécifié, le symbole est supposé par défaut. Si cela ne fonctionne pas et si non autrement défini, vaultx ne sera pas en mesure de récupérer les prix pour l'actif à partir de CryptoCompare.",
       "decimals": "Décimales",
       "forked": "Forké",
       "started": "Démarré",
@@ -908,7 +908,7 @@
       "location_symbol": "Symbole de l'actif dans la bourse",
       "recognized_as": "Reconnu comme",
       "save_for_all": "Sauvegarder cette correspondance pour tous les échanges",
-      "subtitle": "Vous pouvez lier des symboles d'actifs sur une bourse centralisée avec des actifs reconnus par rotki. Ceci est nécessaire pour que rotki puisse traiter les actifs sur les bourses."
+      "subtitle": "Vous pouvez lier des symboles d'actifs sur une bourse centralisée avec des actifs reconnus par vaultx. Ceci est nécessaire pour que vaultx puisse traiter les actifs sur les bourses."
     },
     "confirm_delete": {
       "message": "Voulez-vous vraiment supprimer {asset} de la base de données d'actifs ?",
@@ -963,7 +963,7 @@
     "restore": {
       "delete_confirmation": {
         "hard_reset_message": "Voulez-vous vraiment réinitialiser votre copie locale des actifs ? Vous perdrez tous les actifs personnalisés que vous avez ajoutés manuellement.",
-        "soft_reset_message": "Voulez-vous vraiment restaurer votre base de données d'actifs locaux ? Cela conservera les actifs que vous avez ajoutés manuellement et qui n'étaient pas connus de rotki auparavant et réinitialisera tous les autres à leur état d'origine.",
+        "soft_reset_message": "Voulez-vous vraiment restaurer votre base de données d'actifs locaux ? Cela conservera les actifs que vous avez ajoutés manuellement et qui n'étaient pas connus de vaultx auparavant et réinitialisera tous les autres à leur état d'origine.",
         "title": "Réinitialiser la base de données d'actifs"
       },
       "hard_reset": "Réinitialisation complète",
@@ -1144,20 +1144,20 @@
       "reset": "Réinitialiser aux valeurs par défaut"
     },
     "advanced": "Avancé",
-    "config_file_disabled": "Ce paramètre est déjà défini dans le rotki_config.json",
+    "config_file_disabled": "Ce paramètre est déjà défini dans le vaultx_config.json",
     "confirm": {
       "message": "Voulez-vous vraiment réinitialiser les paramètres du backend aux valeurs par défaut ?",
       "title": "Réinitialiser les paramètres du backend"
     },
     "data_directory": {
-      "select": "Sélectionner où rotki enregistrera les données"
+      "select": "Sélectionner où vaultx enregistrera les données"
     },
     "errors": {
       "min": "La valeur minimale pour ce paramètre est {min}",
       "non_empty": "Ce paramètre ne peut pas être vide"
     },
     "log_directory": {
-      "select": "Sélectionner où rotki enregistrera les journaux"
+      "select": "Sélectionner où vaultx enregistrera les journaux"
     },
     "log_from_other_modules": {
       "hint": "Active le journalisation à partir de bibliothèques tierces (utile pour le débogage)",
@@ -1168,7 +1168,7 @@
       "label": "Nombre max. de fichiers journaux"
     },
     "max_log_size": {
-      "hint": "C'est la taille maximale en mégaoctets qui sera utilisée pour tous les journaux rotki",
+      "hint": "C'est la taille maximale en mégaoctets qui sera utilisée pour tous les journaux vaultx",
       "label": "Taille max. des journaux"
     },
     "settings": {
@@ -1191,7 +1191,7 @@
     "title": "Paramètres du backend"
   },
   "backend_settings_button": {
-    "tooltip": "Modifier les paramètres du backend. Le changement des paramètres entraînera le redémarrage du backend rotki."
+    "tooltip": "Modifier les paramètres du backend. Le changement des paramètres entraînera le redémarrage du backend vaultx."
   },
   "binance_market_selector": {
     "default_label": "Filtrer la paire de marché",
@@ -1356,12 +1356,12 @@
   },
   "connection_failure": {
     "default": "Connecter à défaut",
-    "message": "Une connexion au backend rotki n'a pas été possible, souhaitez-vous réessayer ?",
+    "message": "Une connexion au backend vaultx n'a pas été possible, souhaitez-vous réessayer ?",
     "retry": "Réessayer",
     "title": "Échec de la connexion"
   },
   "connection_loading": {
-    "message": "Connexion au backend rotki"
+    "message": "Connexion au backend vaultx"
   },
   "cost_basis_table": {
     "complete": "Complet",
@@ -1380,7 +1380,7 @@
       "description": "Souviens-toi que l'utilisateur que tu créés ici est {highlight}, indépendamment du compte créé sur le web.",
       "highlight": "seulement activé dans l'application",
       "label_password": "Mot de passe",
-      "label_password_backup_reminder": "rotki enregistre toutes les données utilisateur localement. Je comprends que si je perds mon mot de passe, je perds l'accès à mes données. J'ai créé une sauvegarde du mot de passe.",
+      "label_password_backup_reminder": "vaultx enregistre toutes les données utilisateur localement. Je comprends que si je perds mon mot de passe, je perds l'accès à mes données. J'ai créé une sauvegarde du mot de passe.",
       "label_password_repeat": "Répéter le mot de passe",
       "label_username": "Nom du profil",
       "password_sync_requirement": "Assurez-vous que le compte utilise le même mot de passe que la base de données initialement sauvegardée. Vous ne pouvez pas accéder à la base de données si vous saisissez un mot de passe différent.",
@@ -1398,12 +1398,12 @@
       "log_in": "Déverrouiller votre compte"
     },
     "introduction": {
-      "description": "rotki est une application locale qui respecte votre vie privée.\n\nLes comptes rotki sont cryptés à l'aide de votre mot de passe et {highlight}.\n\nLe compte que vous créez ici n'est utile que pour l'app, sur le web nous utilisons une base de données différente.",
+      "description": "vaultx est une application locale qui respecte votre vie privée.\n\nLes comptes vaultx sont cryptés à l'aide de votre mot de passe et {highlight}.\n\nLe compte que vous créez ici n'est utile que pour l'app, sur le web nous utilisons une base de données différente.",
       "highlight": "enregistré dans votre dossier de fichiers"
     },
     "premium": {
       "button_premium_approve": "Oui, activer premium",
-      "premium_question": "Êtes-vous déjà un utilisateur premium rotki et souhaitez-vous activer les fonctionnalités premium?\nCeci est nécessaire si vous souhaitez synchroniser votre base de données rotki à partir d'un autre appareil à la création de compte. Vous pouvez acheter premium {premiumLink}"
+      "premium_question": "Êtes-vous déjà un utilisateur premium vaultx et souhaitez-vous activer les fonctionnalités premium?\nCeci est nécessaire si vous souhaitez synchroniser votre base de données vaultx à partir d'un autre appareil à la création de compte. Vous pouvez acheter premium {premiumLink}"
     },
     "steps": {
       "step_1": {
@@ -1424,7 +1424,7 @@
     },
     "title": "Créer un compte",
     "usage_analytics": {
-      "description": "rotki est une application locale et l'analyse d'utilisation anonyme est le seul moyen pour nous de savoir combien de personnes utilisent notre logiciel, d'où ils viennent, etc. Ces données sont vraiment importantes pour nous, sont entièrement anonymes et nous aident à créer un meilleur produit pour vous.",
+      "description": "vaultx est une application locale et l'analyse d'utilisation anonyme est le seul moyen pour nous de savoir combien de personnes utilisent notre logiciel, d'où ils viennent, etc. Ces données sont vraiment importantes pour nous, sont entièrement anonymes et nous aident à créer un meilleur produit pour vous.",
       "label_confirm": "Envoyer des données d'analyse d'utilisation anonymes"
     }
   },
@@ -1591,7 +1591,7 @@
         "title": "Confirmer la purge des données en cache"
       },
       "error": "Échec de la purge des données en cache pour {source} : {message}",
-      "subtitle": "Vous permet de purger les données en cache par rotki",
+      "subtitle": "Vous permet de purger les données en cache par vaultx",
       "success": "Les données ont été supprimées avec succès",
       "title": "Purger les données",
       "transaction_purge_confirm": {
@@ -1612,7 +1612,7 @@
         "ens_to_clear": "Avatars ENS à effacer"
       },
       "select_image_source": "Sélectionner la source de mise en cache d'images à effacer",
-      "subtitle": "Vous permet de purger la mise en cache d'images par rotki",
+      "subtitle": "Vous permet de purger la mise en cache d'images par vaultx",
       "success": "Le cache a été effacé avec succès",
       "title": "Effacer la mise en cache d'images"
     },
@@ -1623,7 +1623,7 @@
       },
       "error": "Échec de l'effacement des données du protocole pour {source}: {message}",
       "select_cache": "Sélectionner les données du protocole à actualiser",
-      "subtitle": "Permet d'actualiser les données du protocole dans rotki",
+      "subtitle": "Permet d'actualiser les données du protocole dans vaultx",
       "success": "Les données du protocole ont été effacées avec succès",
       "title": "Actualiser les données du protocole",
       "tooltip": "Actualiser les données du protocole pour la source sélectionnée"
@@ -1704,7 +1704,7 @@
   "docker_warning": {
     "action": "Oui, je comprends",
     "documentation": "documentation",
-    "title": "Vous exécutez rotki dans docker. Assurez-vous d'avoir lu notre {0} et de comprendre le risque potentiel qu'il y a à exécuter rotki de cette façon."
+    "title": "Vous exécutez vaultx dans docker. Assurez-vous d'avoir lu notre {0} et de comprendre le risque potentiel qu'il y a à exécuter vaultx de cette façon."
   },
   "ens_names": {
     "error": {
@@ -1719,13 +1719,13 @@
       "message": "Nous avons rencontré une erreur interne lors du traitement de votre demande. Si ce problème persiste, veuillez contacter notre équipe d'assistance avec les détails suivants : \nCode d'erreur : {code} \nMessage d'erreur : {message} \nChemin : {path}",
       "title": "Quelque chose s'est mal passé"
     },
-    "process_running": "Un processus rotki backend est déjà en cours d'exécution. Cela est connu pour entraîner des problèmes de fonctionnement de l'application. Veuillez fermer ces processus avec les ID : [{pids}] et redémarrer l'application."
+    "process_running": "Un processus vaultx backend est déjà en cours d'exécution. Cela est connu pour entraîner des problèmes de fonctionnement de l'application. Veuillez fermer ces processus avec les ID : [{pids}] et redémarrer l'application."
   },
   "error_screen": {
     "backend_error": "Il y a un problème avec le backend.",
     "copy_tooltip": "Copier le texte d'erreur dans le presse-papiers",
-    "message": "Ouvrez un problème sur Github et incluez rotki_electron.log et rotkehlchen.log. La sortie du backend suit ci-dessous :",
-    "start_failure": "rotki a échoué au démarrage"
+    "message": "Ouvrez un problème sur Github et incluez vaultx_electron.log et vaultx.log. La sortie du backend suit ci-dessous :",
+    "start_failure": "vaultx a échoué au démarrage"
   },
   "eth2_input": {
     "ownership": {
@@ -1779,7 +1779,7 @@
       "title": "Modification du nœud RPC {chain}"
     },
     "edit_tooltip": "Modifier le nœud RPC sélectionné",
-    "etherscan": "API Etherscan utilisée par rotki",
+    "etherscan": "API Etherscan utilisée par vaultx",
     "loading_error": {
       "title": "Chargement des nœuds RPC {chain}"
     },
@@ -1811,7 +1811,7 @@
   },
   "exchange_settings": {
     "confirmation": {
-      "message": "Voulez-vous vraiment supprimer la clé API et le secret pour l'entrée {location} nommée {name} de rotki ? Cette action est irréversible et vous devrez obtenir la clé et le secret à nouveau auprès de la plateforme d'échange.",
+      "message": "Voulez-vous vraiment supprimer la clé API et le secret pour l'entrée {location} nommée {name} de vaultx ? Cette action est irréversible et vous devrez obtenir la clé et le secret à nouveau auprès de la plateforme d'échange.",
       "title": "Confirmation Requise"
     },
     "delete": {
@@ -1838,7 +1838,7 @@
       "passphrase": "Phrase d'Authentification"
     },
     "keys": "Clés",
-    "subtitle": "rotki peut se connecter aux plateformes d'échange prises en charge et extraire automatiquement vos transactions et soldes à partir d'elles. Consultez le {0} pour plus d'informations.",
+    "subtitle": "vaultx peut se connecter aux plateformes d'échange prises en charge et extraire automatiquement vos transactions et soldes à partir d'elles. Consultez le {0} pour plus d'informations.",
     "sync": {
       "messages": {
         "description": "Échec de la {action} synchronisation de la plateforme d'échange {location} avec le nom {name} : {message}",
@@ -1863,13 +1863,13 @@
   "external_services": {
     "api_key": "Clé API",
     "beaconchain": {
-      "description": "rotki utilise Beaconcha.in pour récupérer l'historique des productions de blocs et des analyses de staking améliorées. Une clé API est nécessaire si vous souhaitez ces données.",
+      "description": "vaultx utilise Beaconcha.in pour récupérer l'historique des productions de blocs et des analyses de staking améliorées. Une clé API est nécessaire si vous souhaitez ces données.",
       "hint": "Entrer votre clé API Beaconcha.in",
       "title": "Beaconcha.in"
     },
     "blockscout": {
       "delete_tooltip": "Supprime la clé API Blockscout",
-      "description": "rotki utilise Blockscout pour obtenir des informations sur les retraits ETH et plus encore. Une clé API est uniquement nécessaire si vous êtes soumis à une limitation de taux.",
+      "description": "vaultx utilise Blockscout pour obtenir des informations sur les retraits ETH et plus encore. Une clé API est uniquement nécessaire si vous êtes soumis à une limitation de taux.",
       "hint": "Entrer votre clé API Blockscout",
       "title": "Blockscout"
     },
@@ -1878,7 +1878,7 @@
       "title": "Supprimer la Clé API"
     },
     "cryptocompare": {
-      "description": "rotki utilise cryptocompare pour obtenir des informations de prix sur les actifs de votre portefeuille. Une clé API est uniquement nécessaire si vous disposez de nombreux actifs et êtes soumis à une limitation de taux.",
+      "description": "vaultx utilise cryptocompare pour obtenir des informations de prix sur les actifs de votre portefeuille. Une clé API est uniquement nécessaire si vous disposez de nombreux actifs et êtes soumis à une limitation de taux.",
       "hint": "Entrer votre clé API CryptoCompare",
       "title": "CryptoCompare"
     },
@@ -1904,11 +1904,11 @@
       "authorizing": "Autorisation auprès de Monerium",
       "connect": "Connecter",
       "connected_as": "Connecté en tant que {email}",
-      "description": "Utilisé pour enrichir les transactions Monerium sur rotki avec les informations bancaires correspondantes.",
+      "description": "Utilisé pour enrichir les transactions Monerium sur vaultx avec les informations bancaires correspondantes.",
       "disconnect": "Déconnecter",
       "disconnected": "Déconnexion de Monerium effectuée.",
       "error": "OAuth Monerium",
-      "instructions": "Connectez Monerium pour garder vos données rotki synchronisées avec votre compte.",
+      "instructions": "Connectez Monerium pour garder vos données vaultx synchronisées avec votre compte.",
       "opening_browser": "Ouverture du navigateur pour terminer l'autorisation Monerium...",
       "refresh_token": "Jeton d'actualisation",
       "submit_token": "Envoyer les jetons",
@@ -1916,7 +1916,7 @@
       "title": "Monerium",
       "token_required": "Les jetons d'accès et d'actualisation sont requis.",
       "unknown_email": "email inconnu",
-      "warning": "Autorisez Monerium afin que rotki puisse enrichir vos transactions. Les jetons d'accès sont stockés localement et utilisés en lecture seule.",
+      "warning": "Autorisez Monerium afin que vaultx puisse enrichir vos transactions. Les jetons d'accès sont stockés localement et utilisés en lecture seule.",
       "website_url_missing": "L'URL du site web pour OAuth Monerium n'est pas configurée."
     },
     "opensea": {
@@ -1932,7 +1932,7 @@
         "message": "Mise à jour réussie de la clé pour {serviceName}"
       }
     },
-    "subtitle": "rotki se connecte à divers fournisseurs de services pour obtenir des informations tels que des prix historiques ou des données de blockchain. Dans certains cas, rotki dépend de ces API pour des informations de base, auquel cas vous devrez fournir une clé API."
+    "subtitle": "vaultx se connecte à divers fournisseurs de services pour obtenir des informations tels que des prix historiques ou des données de blockchain. Dans certains cas, vaultx dépend de ces API pour des informations de base, auquel cas vous devrez fournir une clé API."
   },
   "file_upload": {
     "date_input_format": {
@@ -2233,8 +2233,8 @@
       "import": "Importer {0} à partir de bitcoin.tax",
       "import_types": "opérations de change, revenu et dépenses",
       "line_one": "Nous prenons en charge l'importation des types de fichiers opérations de change, revenu et dépenses.",
-      "line_three": "L'action 'swap' du type d'opération de change qui représente une redenomination ou une fourche de pièce est traitée ailleurs par rotki, de sorte qu'aucun événement historique ne doit être créé pour cela.",
-      "line_two": "Tous les événements importés sont mappés aux événements historiques rotki.",
+      "line_three": "L'action 'swap' du type d'opération de change qui représente une redenomination ou une fourche de pièce est traitée ailleurs par vaultx, de sorte qu'aucun événement historique ne doit être créé pour cela.",
+      "line_two": "Tous les événements importés sont mappés aux événements historiques vaultx.",
       "name": "bitcoin.tax"
     },
     "bitmex": {
@@ -2265,13 +2265,13 @@
     },
     "cointracking": {
       "line_one": "Les opérations/dépôts/retraits de CoinTracking ne comprennent pas les frais.",
-      "line_three": "Les transactions ETH/BTC sont traitées comme des dépôts/retraits, elles ne sont donc pas importées dans rotki. Pour importer des transactions ETH, il vous suffit d'ajouter vos comptes dans {0} et ils seront importés automatiquement pour vous.",
+      "line_three": "Les transactions ETH/BTC sont traitées comme des dépôts/retraits, elles ne sont donc pas importées dans vaultx. Pour importer des transactions ETH, il vous suffit d'ajouter vos comptes dans {0} et ils seront importés automatiquement pour vous.",
       "line_two": "Toutes les opérations importées de CoinTracking seront toujours considérées comme des achats en raison de la façon dont les données sont représentées.",
       "name": "CoinTracking",
       "preferred": "Pour cette raison, il est préférable de se connecter directement à vos échanges pour importer les données depuis là. Si vous ne le faites pas, une grande partie de la précision est perdue."
     },
     "cryptocom": {
-      "line_four": "Seules les transactions sont importées ici (pour le rapport fiscal), si vous souhaitez que les actifs s'affichent dans vos soldes rotki, vous devez les ajouter manuellement en tant que soldes manuels : {0}",
+      "line_four": "Seules les transactions sont importées ici (pour le rapport fiscal), si vous souhaitez que les actifs s'affichent dans vos soldes vaultx, vous devez les ajouter manuellement en tant que soldes manuels : {0}",
       "line_one": "[Stade précoce] Ce script d'importation peut manquer certains types de transactions, comme les retraits. Comme nous ne pouvons pas avoir une liste exhaustive de tous les types, nous le développons en utilisant ce que nous savons au moment donné. Si vous pensez que l'importation de script peut être améliorée et que vous pouvez aider en fournissant plus de types de données, {0}.",
       "line_one_link": "faites-le nous savoir",
       "line_three": "Les opérations de change/dépôts/retraits de crypto.com ne comprennent pas les détails des frais. Ils sont soit abandonnés au moment de l'écriture (août 2020) ou gérés dans le montant échangé.",
@@ -2300,7 +2300,7 @@
     },
     "note": "Notes importantes pour l'importation de données à partir des exports CSV de {0}.",
     "notice": "Ces plates-formes peuvent modifier leur format de manière incompatible de manière rétroactive assez souvent. Par conséquent, cet import peut cesser de fonctionner. Si cela se produit, {link} et nous verrons ce que nous pouvons faire.",
-    "notice_link": "ouvrez un problème avec rotki",
+    "notice_link": "ouvrez un problème avec vaultx",
     "select_source": {
       "title": "Sélectionner la source"
     },
@@ -2416,7 +2416,7 @@
       "label": "URL du backend",
       "placeholder": "http://localhost:4242",
       "session_only": "Enregistrer uniquement pour cette session",
-      "tooltip": "Connectez-vous à un backend rotki différent",
+      "tooltip": "Connectez-vous à un backend vaultx différent",
       "validation": {
         "non_empty": "L'URL du backend personnalisé ne peut pas être vide",
         "url": "L'entrée insérée n'est pas dans un format URL valide"
@@ -2464,11 +2464,11 @@
       "valid_username": "Un nom de profil doit contenir uniquement des caractères alphanumériques et ne doit pas contenir d'espaces"
     },
     "welcome_description": "Bienvenue dans le gestionnaire de portefeuille open source qui protège votre vie privée.",
-    "welcome_title": "Bienvenue sur rotki"
+    "welcome_title": "Bienvenue sur vaultx"
   },
   "macos_unsupported": {
     "header": "Version macOS non prise en charge",
-    "message": "La version macOS minimale prise en charge par rotki est High Sierra(10.13)"
+    "message": "La version macOS minimale prise en charge par vaultx est High Sierra(10.13)"
   },
   "manage_user_assets": {
     "export": {
@@ -2480,7 +2480,7 @@
     "import": {
       "subtitle": "Restaurer les actifs de l'utilisateur à partir d'une archive zip"
     },
-    "warning": "Cette fonctionnalité est conçue pour vous permettre de déplacer facilement vos actifs d'une instance de rotki à une autre. Elle nécessite que les deux instances soient de la même version. L'utilisation de cette fonctionnalité entre différentes versions peut entraîner des erreurs."
+    "warning": "Cette fonctionnalité est conçue pour vous permettre de déplacer facilement vos actifs d'une instance de vaultx à une autre. Elle nécessite que les deux instances soient de la même version. L'utilisation de cette fonctionnalité entre différentes versions peut entraîner des erreurs."
   },
   "managed_asset_content": {
     "add_asset": "Ajouter un actif"
@@ -2555,7 +2555,7 @@
     }
   },
   "missing_exchange_rate": {
-    "message": "Cette session de rotki peut présenter des erreurs si vous utilisez cette devise.",
+    "message": "Cette session de vaultx peut présenter des erreurs si vous utilisez cette devise.",
     "title": "Taux de change manquant"
   },
   "module_activator": {
@@ -2605,7 +2605,7 @@
     "api_keys_sub": {
       "exchanges": "Échanges",
       "external_services": "Services externes",
-      "premium": "rotki Premium"
+      "premium": "vaultx Premium"
     },
     "balances": "Soldes",
     "balances_sub": {
@@ -2731,7 +2731,7 @@
       "action": "Entrer la clé",
       "change_indexer_order": "Modifier l'ordre de l'indexeur",
       "etherscan": {
-        "message": "rotki utilise {service} sans clé API configurée, ce qui peut ralentir les requêtes. Vous pouvez ajouter une clé API pour de meilleures performances, ou ajuster l'ordre de l'indexeur pour prioriser un autre service.",
+        "message": "vaultx utilise {service} sans clé API configurée, ce qui peut ralentir les requêtes. Vous pouvez ajouter une clé API pour de meilleures performances, ou ajuster l'ordre de l'indexeur pour prioriser un autre service.",
         "title": "Clé API {service}"
       },
       "get_key": "Obtenir la clé API"
@@ -2747,7 +2747,7 @@
         "title": "Fonctionnalités premium activées"
       },
       "inactive": {
-        "expired_message": "Votre abonnement premium est expiré. Rendez-vous sur le site web de rotki pour renouveler votre abonnement.",
+        "expired_message": "Votre abonnement premium est expiré. Rendez-vous sur le site web de vaultx pour renouveler votre abonnement.",
         "network_problem_message": "Nous n'avons pas pu vérifier votre abonnement premium en raison de problèmes de réseau.",
         "title": "Fonctionnalités premium désactivées"
       }
@@ -2802,7 +2802,7 @@
   },
   "overall_balances": {
     "loading": "CHARGMENT",
-    "premium_hint": "Obtenez l'expérience complète en passant à rotki premium"
+    "premium_hint": "Obtenez l'expérience complète en passant à vaultx premium"
   },
   "percentage_display": {
     "symbol": "%"
@@ -2937,7 +2937,7 @@
     },
     "unsupported_app_version": {
       "minimum_supported": "La version minimale prise en charge est v{v}",
-      "subtitle": "Cette version de rotki n'est plus prise en charge par les composants premium.",
+      "subtitle": "Cette version de vaultx n'est plus prise en charge par les composants premium.",
       "title": "Version d'application non prise en charge",
       "update_to_latest": "Pour une meilleure prise en charge, veuillez mettre à jour vers la dernière version."
     },
@@ -2946,8 +2946,8 @@
     }
   },
   "premium_credentials": {
-    "label_api_key": "Clé API rotki",
-    "label_api_secret": "Secret API rotki",
+    "label_api_key": "Clé API vaultx",
+    "label_api_secret": "Secret API vaultx",
     "restore_synced_database": "Restaurer la base de données synchronisée",
     "validation": {
       "non_empty_key": "La clé API ne peut pas être vide",
@@ -2968,11 +2968,11 @@
       "delete": "Supprimer la Clé",
       "replace": "Remplacer la Clé",
       "setup": "Configurer",
-      "sync": "Autoriser la synchronisation des données avec le serveur rotki"
+      "sync": "Autoriser la synchronisation des données avec le serveur vaultx"
     },
     "delete_confirmation": {
-      "message": "Voulez-vous vraiment supprimer les clés rotki premium de votre comppte ? Si vous souhaitez réactiver votre compte premium, vous devrez saisir à nouveau vos clés.",
-      "title": "Supprimer les clés rotki premium?"
+      "message": "Voulez-vous vraiment supprimer les clés vaultx premium de votre comppte ? Si vous souhaitez réactiver votre compte premium, vous devrez saisir à nouveau vos clés.",
+      "title": "Supprimer les clés vaultx premium?"
     },
     "error": {
       "removing_failed": "La suppression des clés a échoué",
@@ -2985,7 +2985,7 @@
     "get": "Obtenir un premium",
     "premium_active": "@:premium_settings.title est activé",
     "subtitle": "@:premium_settings.title est un service d'abonnement optionnel qui donne accès aux analyses, graphiques et débloque de nombreuses fonctionnalités supplémentaires. Pour plus d'informations sur ce qui est disponible, visitez le site web {0}.",
-    "title": "rotki Premium"
+    "title": "vaultx Premium"
   },
   "price_accuracy_hint": {
     "tooltip": "Ces prix sont basés sur le taux de change actuel des valeurs USD historiques"
@@ -3135,13 +3135,13 @@
           "from_asset": "De la devise",
           "to_asset": "À la devise"
         },
-        "hint": "Certains événements sont ignorés car nous ne trouvons pas de prix pour les actifs associés. Vous pouvez aider rotki en saisissant manuellement les prix. Les entrées non remplies seront toujours ignorées.",
+        "hint": "Certains événements sont ignorés car nous ne trouvons pas de prix pour les actifs associés. Vous pouvez aider vaultx en saisissant manuellement les prix. Les entrées non remplies seront toujours ignorées.",
         "if_sure": "Si vous êtes sûr, ",
         "input_price": "Saisir le prix",
         "no_filled_prices": "Aucun prix n'est rempli",
         "price_is_saved": "Le prix est enregistré",
         "price_not_found": "Prix non trouvé",
-        "refresh_price_hint": "Détection d'un taux de limitation lorsque rotki a tenté de récupérer le prix historique. Vous pouvez soit récupérer manuellement le prix historique, soit saisir manuellement le prix.",
+        "refresh_price_hint": "Détection d'un taux de limitation lorsque vaultx a tenté de récupérer le prix historique. Vous pouvez soit récupérer manuellement le prix historique, soit saisir manuellement le prix.",
         "regenerate_report_nudge": "cliquez sur le bouton ci-dessous pour régénérer le rapport.",
         "skipped_all_events_confirmation": "Êtes-vous sûr de vouloir ignorer tous les événements dont le prix de l'actif est manquant ?",
         "title": "Prix manquants ({total})",
@@ -3334,9 +3334,9 @@
     "upload_confirmation": {
       "action": "Pousser | Tirer",
       "confirm_check": "Je comprends",
-      "message_download": "En forçant le tirage, votre base de données locale sera remplacée par les données tirées du serveur Rotki. Il n'est pas possible de récupérer des données effacées ou d'annuler cette action. Veuillez faire preuve de prudence lors de l'exécution de cette action car elle peut entraîner une perte de données involontaire. En procédant, vous reconnaissez que vous comprenez les risques associés à cette action.",
+      "message_download": "En forçant le tirage, votre base de données locale sera remplacée par les données tirées du serveur VaultX. Il n'est pas possible de récupérer des données effacées ou d'annuler cette action. Veuillez faire preuve de prudence lors de l'exécution de cette action car elle peut entraîner une perte de données involontaire. En procédant, vous reconnaissez que vous comprenez les risques associés à cette action.",
       "message_download_relogin": "Après la procédure de tirage, une reconnexion manuelle sera requise.",
-      "message_upload": "En forçant la poussée, toutes les données synchronisées précédemment dans le serveur Rotki seront écrasées. Il n'est pas possible de récupérer des données effacées ou d'annuler cette action. Veuillez faire preuve de prudence lors de l'exécution de cette action car elle peut entraîner une perte de données involontaire. En procédant, vous reconnaissez que vous comprenez les risques associés à cette action.",
+      "message_upload": "En forçant la poussée, toutes les données synchronisées précédemment dans le serveur VaultX seront écrasées. Il n'est pas possible de récupérer des données effacées ou d'annuler cette action. Veuillez faire preuve de prudence lors de l'exécution de cette action car elle peut entraîner une perte de données involontaire. En procédant, vous reconnaissez que vous comprenez les risques associés à cette action.",
       "title": "Forcer la poussée | Forcer le tirage"
     }
   },
@@ -3498,7 +3498,7 @@
           }
         },
         "asset_price": {
-          "hint": "Si vous changez le prix de l'actif, rotki enregistrera le prix historique qui sera pris en compte dans le calcul du rapport PnL",
+          "hint": "Si vous changez le prix de l'actif, vaultx enregistrera le prix historique qui sera pris en compte dans le calcul du rapport PnL",
           "label": "Prix de l'actif en {symbol} à ce moment"
         },
         "block_number": {
@@ -3702,11 +3702,11 @@
     }
   },
   "update_indicator": {
-    "version": "Une version mise à jour ({appVersion}) de rotki est disponible"
+    "version": "Une version mise à jour ({appVersion}) de vaultx est disponible"
   },
   "update_popup": {
     "download_failed": {
-      "message": "Une erreur s'est produite lors du téléchargement de la mise à jour de l'application. Pour plus d'informations, consultez le fichier journal de l'application (rotki_electron.log)."
+      "message": "Une erreur s'est produite lors du téléchargement de la mise à jour de l'application. Pour plus d'informations, consultez le fichier journal de l'application (vaultx_electron.log)."
     },
     "download_nudge": "Souhaitez-vous le télécharger?",
     "download_progress": "Attendez s'il vous plaît pendant le téléchargement de la mise à jour de l'application",
@@ -3714,15 +3714,15 @@
     "install_failed": {
       "message": "Une erreur s'est produite lors de l'installation de la mise à jour de l'application : {message}"
     },
-    "messages": "Une nouvelle version de rotki est disponible. Consultez {releaseNotes}.",
+    "messages": "Une nouvelle version de vaultx est disponible. Consultez {releaseNotes}.",
     "release_notes": "notes de version",
-    "restart": "rotki va redémarrer dans un instant pour appliquer la mise à jour."
+    "restart": "vaultx va redémarrer dans un instant pour appliquer la mise à jour."
   },
   "upgrade_row": {
     "events": "@:upgrade_row.first_line Pour en afficher plus, merci de passer à {link}",
     "events_premium": "@:upgrade_row.first_line Pour en afficher plus, merci de {link}",
     "first_line": "Traitement de {limit} sur {total} {label} à partir de {from} jusqu'à {to}.",
-    "rotki_premium": "rotki Premium",
+    "vaultx_premium": "vaultx Premium",
     "upgrade": "Affichage de {limit} sur {total} {label}. Pour en afficher plus, merci de passer à {link}",
     "upgrade_premium": "Affichage de {limit} sur {total} {label}. Pour en afficher plus, merci de {link}",
     "upgrade_your_plan": "améliorer votre plan"
@@ -3744,7 +3744,7 @@
       }
     },
     "confirmation": {
-      "message": "Voulez-vous vraiment vous déconnecter de votre session rotki actuelle ?",
+      "message": "Voulez-vous vraiment vous déconnecter de votre session vaultx actuelle ?",
       "title": "Confirmation requise"
     },
     "logout": "Déconnexion",
@@ -3757,12 +3757,12 @@
   "welcome": {
     "update": {
       "learn_more": "En savoir plus",
-      "text": "Vous venez de mettre à jour rotki vers la version {version}. Pour en savoir plus sur les fonctionnalités et les améliorations incluses dans cette version, appuyez sur le bouton ci-dessous.",
-      "title": "rotki a été mis à jour"
+      "text": "Vous venez de mettre à jour vaultx vers la version {version}. Pour en savoir plus sur les fonctionnalités et les améliorations incluses dans cette version, appuyez sur le bouton ci-dessous.",
+      "title": "vaultx a été mis à jour"
     }
   },
   "win_unsupported": {
     "header": "Version Windows non prise en charge",
-    "message": "La version minimale prise en charge de rotki est Windows 8(6.2)"
+    "message": "La version minimale prise en charge de vaultx est Windows 8(6.2)"
   }
 }

@@ -30,13 +30,13 @@ catalogs:
     '@reown/appkit-adapter-ethers':
       specifier: 1.8.20
       version: 1.8.20
-    '@rotki/eslint-config':
+    '@vaultx/eslint-config':
       specifier: 6.2.0
       version: 6.2.0
-    '@rotki/eslint-plugin':
+    '@vaultx/eslint-plugin':
       specifier: 1.4.0
       version: 1.4.0
-    '@rotki/ui-library':
+    '@vaultx/ui-library':
       specifier: 2.21.0
       version: 2.21.0
     '@tsconfig/node24':
@@ -312,10 +312,10 @@ importers:
       '@intlify/eslint-plugin-vue-i18n':
         specifier: 'catalog:'
         version: 4.5.1(eslint@10.4.1(jiti@2.7.0))(jsonc-eslint-parser@3.1.0)(vue-eslint-parser@10.4.1(eslint@10.4.1(jiti@2.7.0)))(yaml-eslint-parser@2.0.0)
-      '@rotki/eslint-config':
+      '@vaultx/eslint-config':
         specifier: 'catalog:'
-        version: 6.2.0(@intlify/eslint-plugin-vue-i18n@4.5.1(eslint@10.4.1(jiti@2.7.0))(jsonc-eslint-parser@3.1.0)(vue-eslint-parser@10.4.1(eslint@10.4.1(jiti@2.7.0)))(yaml-eslint-parser@2.0.0))(@rotki/eslint-plugin@1.4.0(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.38)(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3)(vitest@4.1.8)
-      '@rotki/eslint-plugin':
+        version: 6.2.0(@intlify/eslint-plugin-vue-i18n@4.5.1(eslint@10.4.1(jiti@2.7.0))(jsonc-eslint-parser@3.1.0)(vue-eslint-parser@10.4.1(eslint@10.4.1(jiti@2.7.0)))(yaml-eslint-parser@2.0.0))(@vaultx/eslint-plugin@1.4.0(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.38)(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3)(vitest@4.1.8)
+      '@vaultx/eslint-plugin':
         specifier: 'catalog:'
         version: 1.4.0(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3)
       cac:
@@ -363,10 +363,10 @@ importers:
       '@reown/appkit-adapter-ethers':
         specifier: 'catalog:'
         version: 1.8.20(@ethersproject/sha2@5.8.0)(@types/react@19.2.17)(bufferutil@4.1.0)(ethers@6.16.0(bufferutil@4.1.0)(utf-8-validate@6.0.6))(typescript@6.0.3)(utf-8-validate@6.0.6)(zod@3.25.76)
-      '@rotki/common':
+      '@vaultx/common':
         specifier: workspace:*
         version: link:../common
-      '@rotki/ui-library':
+      '@vaultx/ui-library':
         specifier: 'catalog:'
         version: 2.21.0(dayjs@1.11.21)(tailwindcss@3.4.19(tsx@4.22.4)(yaml@2.9.0))(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.38(typescript@6.0.3)))(vite@8.0.16(@types/node@24.12.2)(esbuild@0.28.0)(jiti@1.21.7)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3)))(vue@3.5.38(typescript@6.0.3))
       '@types/ws':
@@ -2018,13 +2018,13 @@ packages:
       rollup:
         optional: true
 
-  '@rotki/eslint-config@6.2.0':
+  '@vaultx/eslint-config@6.2.0':
     resolution: {integrity: sha512-xseNU3CETzlkFIgM4Z6txqEZnczpfob3LAYgEOauPSHfDOvkkmZlsrcz+M6VBaELNnXGlEsCFdXXnVajHX0ewA==}
     engines: {node: '>=24 <25', pnpm: '>=10 <11'}
     peerDependencies:
       '@intlify/eslint-plugin-vue-i18n': ^4.2.0
       '@prettier/plugin-xml': ^3.4.1
-      '@rotki/eslint-plugin': '>=1.4.0'
+      '@vaultx/eslint-plugin': '>=1.4.0'
       eslint: ^9.20.0 || ^10.0.0
       eslint-plugin-storybook: '>=10.2.14'
     peerDependenciesMeta:
@@ -2032,18 +2032,18 @@ packages:
         optional: true
       '@prettier/plugin-xml':
         optional: true
-      '@rotki/eslint-plugin':
+      '@vaultx/eslint-plugin':
         optional: true
       eslint-plugin-storybook:
         optional: true
 
-  '@rotki/eslint-plugin@1.4.0':
+  '@vaultx/eslint-plugin@1.4.0':
     resolution: {integrity: sha512-uLnRXypGa8KanDNmW9EU7wAtXQ7VBuF2JxOOj1+HMOnULjgFdddCxPtJR8uPz5zw24aK33kHqvPWDo/Tn7VYBQ==}
     engines: {node: '>=24 <25', pnpm: '>=10 <12'}
     peerDependencies:
       eslint: ^9.20.0 || ^10.0.0
 
-  '@rotki/ui-library@2.21.0':
+  '@vaultx/ui-library@2.21.0':
     resolution: {integrity: sha512-wd5UcCh0yuu/gtAPSFaTyS4CP4NOtvTwOLFg9EKz2rez+bHBiSq7S/5Alm7ao3LqOWLZ2T/a9ACnPfOqnfZYwQ==}
     engines: {node: '>=24 <25', pnpm: '>=10 <11'}
     peerDependencies:
@@ -8779,7 +8779,7 @@ snapshots:
       estree-walker: 2.0.2
       picomatch: 4.0.4
 
-  '@rotki/eslint-config@6.2.0(@intlify/eslint-plugin-vue-i18n@4.5.1(eslint@10.4.1(jiti@2.7.0))(jsonc-eslint-parser@3.1.0)(vue-eslint-parser@10.4.1(eslint@10.4.1(jiti@2.7.0)))(yaml-eslint-parser@2.0.0))(@rotki/eslint-plugin@1.4.0(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.38)(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3)(vitest@4.1.8)':
+  '@vaultx/eslint-config@6.2.0(@intlify/eslint-plugin-vue-i18n@4.5.1(eslint@10.4.1(jiti@2.7.0))(jsonc-eslint-parser@3.1.0)(vue-eslint-parser@10.4.1(eslint@10.4.1(jiti@2.7.0)))(yaml-eslint-parser@2.0.0))(@vaultx/eslint-plugin@1.4.0(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.38)(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3)(vitest@4.1.8)':
     dependencies:
       '@antfu/install-pkg': 1.1.0
       '@clack/prompts': 1.5.1
@@ -8819,7 +8819,7 @@ snapshots:
       yaml-eslint-parser: 2.0.0
     optionalDependencies:
       '@intlify/eslint-plugin-vue-i18n': 4.5.1(eslint@10.4.1(jiti@2.7.0))(jsonc-eslint-parser@3.1.0)(vue-eslint-parser@10.4.1(eslint@10.4.1(jiti@2.7.0)))(yaml-eslint-parser@2.0.0)
-      '@rotki/eslint-plugin': 1.4.0(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3)
+      '@vaultx/eslint-plugin': 1.4.0(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3)
     transitivePeerDependencies:
       - '@eslint/json'
       - '@types/eslint'
@@ -8830,7 +8830,7 @@ snapshots:
       - typescript
       - vitest
 
-  '@rotki/eslint-plugin@1.4.0(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3)':
+  '@vaultx/eslint-plugin@1.4.0(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/utils': 8.60.1(eslint@10.4.1(jiti@2.7.0))(typescript@6.0.3)
       debug: 4.4.3
@@ -8844,7 +8844,7 @@ snapshots:
       - supports-color
       - typescript
 
-  '@rotki/ui-library@2.21.0(dayjs@1.11.21)(tailwindcss@3.4.19(tsx@4.22.4)(yaml@2.9.0))(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.38(typescript@6.0.3)))(vite@8.0.16(@types/node@24.12.2)(esbuild@0.28.0)(jiti@1.21.7)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3)))(vue@3.5.38(typescript@6.0.3))':
+  '@vaultx/ui-library@2.21.0(dayjs@1.11.21)(tailwindcss@3.4.19(tsx@4.22.4)(yaml@2.9.0))(vue-router@5.1.0(@vue/compiler-sfc@3.5.38)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.38(typescript@6.0.3)))(vite@8.0.16(@types/node@24.12.2)(esbuild@0.28.0)(jiti@1.21.7)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3)))(vue@3.5.38(typescript@6.0.3))':
     dependencies:
       '@floating-ui/dom': 1.7.6
       '@vueuse/core': 14.2.1(vue@3.5.38(typescript@6.0.3))

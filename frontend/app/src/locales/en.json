@@ -39,7 +39,7 @@
     },
     "data_table": {
       "group": "{type} accounts",
-      "loading": "Please wait while rotki queries the blockchain..."
+      "loading": "Please wait while vaultx queries the blockchain..."
     },
     "detect_tokens": {
       "confirmation": {
@@ -111,7 +111,7 @@
     }
   },
   "account_import_progress": {
-    "importing": "rotki is importing your accounts. Currently importing account {current} of {total}. Please wait!"
+    "importing": "vaultx is importing your accounts. Currently importing account {current} of {total}. Please wait!"
   },
   "account_management": {
     "about_tooltip": "Show the application's about modal",
@@ -229,7 +229,7 @@
       "add": "Add accounting rule",
       "add_error": "Could not add accounting rule: {message}",
       "confirm_delete": "Are you sure you want to delete this custom accounting rule?",
-      "confirm_reset": "Are you sure you want to reset all accounting rules to rotki's defaults? This removes every custom and edited rule and cannot be undone.",
+      "confirm_reset": "Are you sure you want to reset all accounting rules to vaultx's defaults? This removes every custom and edited rule and cannot be undone.",
       "conflicts": {
         "error": {
           "description": "Error while resolving accounting rules conflicts: {error}",
@@ -439,7 +439,7 @@
           "non_eth": "All non ETH chains"
         },
         "no_new": {
-          "description": "The selected addresses are already tracked by rotki"
+          "description": "The selected addresses are already tracked by vaultx"
         },
         "success": {
           "description": "Address {address} is successfully added for all EVM chains | Address {address} is successfully added for these chains: \n {list}"
@@ -1181,12 +1181,12 @@
     "manual_tooltip": "Manually defined price"
   },
   "app": {
-    "copyright": "© Rotki Solutions GmbH 2018-{year}",
+    "copyright": "© VaultX Solutions GmbH 2018-{year}",
     "moto": "the opensource portfolio manager that protects your privacy",
-    "name": "rotki"
+    "name": "vaultx"
   },
   "asset_balances": {
-    "loading": "Please wait while rotki queries the balances..."
+    "loading": "Please wait while vaultx queries the balances..."
   },
   "asset_details_layout": {
     "tab": {
@@ -1213,10 +1213,10 @@
       "asset_type": "Asset Type",
       "chain": "Chain",
       "coingecko": "CoinGecko",
-      "coingecko_hint": "The identifier of the asset on CoinGecko. If not set rotki will not be able to retrieve prices for the asset from CoinGecko.",
+      "coingecko_hint": "The identifier of the asset on CoinGecko. If not set vaultx will not be able to retrieve prices for the asset from CoinGecko.",
       "collectible_id": "Collectible ID",
       "cryptocompare": "CryptoCompare",
-      "cryptocompare_hint": "The identifier of the asset on CryptoCompare. If not given, the symbol is assumed as default. If that does not work and if not otherwise set rotki will not be able to retrieve prices for the asset from CryptoCompare",
+      "cryptocompare_hint": "The identifier of the asset on CryptoCompare. If not given, the symbol is assumed as default. If that does not work and if not otherwise set vaultx will not be able to retrieve prices for the asset from CryptoCompare",
       "decimals": "Decimals",
       "forked": "Forked",
       "started": "Started",
@@ -1274,7 +1274,7 @@
       "mapping_info_prefix": "This mapping for",
       "recognized_as": "Recognized as",
       "save_for_all": "Save this mapping for all exchanges",
-      "subtitle": "You can link asset symbols on a centralized exchange with assets recognized by rotki. This is necessary for rotki to process assets on the exchanges."
+      "subtitle": "You can link asset symbols on a centralized exchange with assets recognized by vaultx. This is necessary for vaultx to process assets on the exchanges."
     },
     "confirm_delete": {
       "message": "Are you sure you want to delete {asset} from the asset database?",
@@ -1289,7 +1289,7 @@
       "form": {
         "counterparty_non_empty": "The counterparty field cannot be empty"
       },
-      "subtitle": "You can link asset symbols on a counterparty with assets recognized by rotki. This is necessary for rotki to process assets on certain counterparty."
+      "subtitle": "You can link asset symbols on a counterparty with assets recognized by vaultx. This is necessary for vaultx to process assets on certain counterparty."
     },
     "delete_error": "Could not delete {address}: {message}",
     "edit_error": "Could not edit asset: {message}",
@@ -1467,7 +1467,7 @@
     "restore": {
       "delete_confirmation": {
         "hard_reset_message": "Do you really want to reset your local copy of assets? You will lose any custom assets that you may have added manually.",
-        "soft_reset_message": "Do you really want to restore your local assets database? This will keep the assets that you manually added and were not known to rotki before and reset all others to their original state.",
+        "soft_reset_message": "Do you really want to restore your local assets database? This will keep the assets that you manually added and were not known to vaultx before and reset all others to their original state.",
         "title": "Reset assets database"
       },
       "hard_reset": "Hard Reset",
@@ -1489,7 +1489,7 @@
     "show_advanced": "Show advanced options",
     "skip_notification": "Don't notify me until the next update",
     "success": {
-      "description": "The asset database has been successfully updated to version {remoteVersion}. rotki will restart the backend and then you can continue.",
+      "description": "The asset database has been successfully updated to version {remoteVersion}. vaultx will restart the backend and then you can continue.",
       "title": "Asset database update"
     },
     "title": "A supported asset update is available",
@@ -1702,20 +1702,20 @@
       "reset": "Reset to default"
     },
     "advanced": "Advanced",
-    "config_file_disabled": "This parameter is already set in the rotki_config.json",
+    "config_file_disabled": "This parameter is already set in the vaultx_config.json",
     "confirm": {
       "message": "Are you sure you want to reset the backend settings to default?",
       "title": "Reset backend settings"
     },
     "data_directory": {
-      "select": "Select where rotki will store the data"
+      "select": "Select where vaultx will store the data"
     },
     "errors": {
       "min": "Minimum value for this setting is {min}",
       "non_empty": "This setting cannot be empty"
     },
     "log_directory": {
-      "select": "Select where rotki will store the logs"
+      "select": "Select where vaultx will store the logs"
     },
     "log_from_other_modules": {
       "hint": "Enables logging from third party libraries (useful for debugging)",
@@ -1726,7 +1726,7 @@
       "label": "Max num of log files"
     },
     "max_log_size": {
-      "hint": "This is the maximum size in megabytes that will be used for all rotki logs",
+      "hint": "This is the maximum size in megabytes that will be used for all vaultx logs",
       "label": "Max log size"
     },
     "settings": {
@@ -1750,7 +1750,7 @@
     "title": "Backend Settings"
   },
   "backend_settings_button": {
-    "tooltip": "Change the backend settings. Changing the settings will restart the rotki backend"
+    "tooltip": "Change the backend settings. Changing the settings will restart the vaultx backend"
   },
   "big_dialog": {
     "prompt_close": {
@@ -1785,7 +1785,7 @@
   },
   "blockchain_balances": {
     "add_account": "Add Account",
-    "add_validator_premium": "Adding ETH staking validators is a premium feature. Upgrade to rotki Premium to add validators.",
+    "add_validator_premium": "Adding ETH staking validators is a premium feature. Upgrade to vaultx Premium to add validators.",
     "binance_warning": "Binance Smart Chain accounts can only be detected with a paid Etherscan key.",
     "eth_staking_limit_error": "Adding this validator would exceed your {currentTier} plan's ETH staking limit of {limit} ETH. Upgrade your plan via {link} or contact us for a custom plan to increase your limit.",
     "evm_detection": {
@@ -2061,13 +2061,13 @@
   },
   "connection_failure": {
     "default": "Connect to default",
-    "message": "A connection to the rotki backend was not possible, would you like to retry again?",
+    "message": "A connection to the vaultx backend was not possible, would you like to retry again?",
     "retry": "Retry",
     "retry_with_debug": "Retry with debug",
     "title": "Connection failure"
   },
   "connection_loading": {
-    "message": "Connecting to rotki backend"
+    "message": "Connecting to vaultx backend"
   },
   "cost_basis_table": {
     "complete": "Complete",
@@ -2090,7 +2090,7 @@
       "description": "Remember that the user you create here is {highlight}, independent of the account created on the web.",
       "highlight": "only enabled in the application",
       "label_password": "Password",
-      "label_password_backup_reminder": "rotki saves all user data locally. I understand that if I lose my password, I lose access to my data. I have created a backup of the password.",
+      "label_password_backup_reminder": "vaultx saves all user data locally. I understand that if I lose my password, I lose access to my data. I have created a backup of the password.",
       "label_password_repeat": "Repeat Password",
       "label_username": "Profile Name",
       "password_sync_requirement": "Use the same password as the database you originally backed up. You can't access the database if you input a different password.",
@@ -2114,20 +2114,20 @@
     },
     "introduction": {
       "create": {
-        "description": "Start fresh with a new local rotki profile.",
+        "description": "Start fresh with a new local vaultx profile.",
         "title": "Create new account"
       },
-      "description": "rotki is a local application that respects your privacy.\n\nrotki accounts are encrypted using your password and {highlight}.\n\nThe account you create here is only useful for the app, on the web we use a different database.",
+      "description": "vaultx is a local application that respects your privacy.\n\nvaultx accounts are encrypted using your password and {highlight}.\n\nThe account you create here is only useful for the app, on the web we use a different database.",
       "highlight": "saved in your local filesystem",
       "restore": {
-        "description": "Already a rotki premium user? Restore the database you previously synced to the cloud.",
+        "description": "Already a vaultx premium user? Restore the database you previously synced to the cloud.",
         "title": "Restore from cloud sync"
       }
     },
     "premium": {
       "button_premium_approve": "Yes, enable premium",
-      "premium_question": "Are you already a rotki premium user and want to enable premium features?\nYou can buy premium {premiumLink}",
-      "restore_question": "Enter your rotki premium API credentials to download the database you synced from another device. You can find your credentials in your account on {premiumLink}"
+      "premium_question": "Are you already a vaultx premium user and want to enable premium features?\nYou can buy premium {premiumLink}",
+      "restore_question": "Enter your vaultx premium API credentials to download the database you synced from another device. You can find your credentials in your account on {premiumLink}"
     },
     "steps": {
       "step_1": {
@@ -2152,7 +2152,7 @@
     "title": "Create Account",
     "title_restore": "Restore Account",
     "usage_analytics": {
-      "description": "rotki is a local application and anonymous usage analytics is the only way for us to have an idea of how many people use our software, where they are from etc. These data are really important to us, are completely anonymous and help us create a better product for you.",
+      "description": "vaultx is a local application and anonymous usage analytics is the only way for us to have an idea of how many people use our software, where they are from etc. These data are really important to us, are completely anonymous and help us create a better product for you.",
       "label_confirm": "Submit anonymous usage analytics"
     }
   },
@@ -2421,7 +2421,7 @@
         "title": "Confirm cached data purge"
       },
       "error": "Purging the cached data for {source} failed: {message}",
-      "subtitle": "Allows you to purge data cached by rotki",
+      "subtitle": "Allows you to purge data cached by vaultx",
       "success": "Data was successfully deleted",
       "title": "Purge Data",
       "transaction_purge_confirm": {
@@ -2442,7 +2442,7 @@
         "ens_to_clear": "ENS avatars to clear"
       },
       "select_image_source": "Select image cache source to clear",
-      "subtitle": "Allows you to purge image cached by rotki",
+      "subtitle": "Allows you to purge image cached by vaultx",
       "success": "Cache was successfully cleared",
       "title": "Purge Images Cache"
     },
@@ -2453,7 +2453,7 @@
       },
       "error": "Clear the protocol data for {source} failed: {message}",
       "select_cache": "Select protocol data to refresh",
-      "subtitle": "Allows you to refresh protocol data in rotki",
+      "subtitle": "Allows you to refresh protocol data in vaultx",
       "success": "Protocol data was successfully cleared",
       "title": "Refresh protocol data",
       "tooltip": "Refresh protocol data for selected source"
@@ -2584,7 +2584,7 @@
   "docker_warning": {
     "action": "Yes, I understand",
     "documentation": "documentation",
-    "title": "You are running rotki in docker. Make sure you have read our {0} and understand the potential risk that running rotki in this way entails."
+    "title": "You are running vaultx in docker. Make sure you have read our {0} and understand the potential risk that running vaultx in this way entails."
   },
   "ens_names": {
     "error": {
@@ -2599,13 +2599,13 @@
       "message": "We encountered an internal error while processing your request. If this issue persists, please contact our support team with the details below: \nError Code: {code} \nError Message: {message} \nPath: {path}",
       "title": "Something went wrong"
     },
-    "process_running": "A rotki backend process is already running. This is known to cause problems with the operation of the application. Please kill these processes pids: [{pids}] and restart the application."
+    "process_running": "A vaultx backend process is already running. This is known to cause problems with the operation of the application. Please kill these processes pids: [{pids}] and restart the application."
   },
   "error_screen": {
     "backend_error": "There is a problem with the backend.",
     "copy_tooltip": "Copy the error text to the clipboard",
-    "message": "Open an issue in Github and include rotki_electron.log and rotkehlchen.log. The backend's output follows below:",
-    "start_failure": "rotki failed to start"
+    "message": "Open an issue in Github and include vaultx_electron.log and vaultx.log. The backend's output follows below:",
+    "start_failure": "vaultx failed to start"
   },
   "eth_validator_combined_filter": {
     "status": "Filter by the status of the validator"
@@ -2634,7 +2634,7 @@
     "label": "Select Withdrawal address"
   },
   "eth2_validator_limit_row": {
-    "complete": "Only showing balances for {limit} out of {total} validators. Click {button} to purchase rotki Premium and view the complete validator balances.",
+    "complete": "Only showing balances for {limit} out of {total} validators. Click {button} to purchase vaultx Premium and view the complete validator balances.",
     "label": "Validators"
   },
   "event_asset_price_update": {
@@ -2698,7 +2698,7 @@
       "title": "Editing {chain} RPC Node"
     },
     "edit_tooltip": "Edit the selected RPC Node",
-    "etherscan": "Etherscan API used by rotki",
+    "etherscan": "Etherscan API used by vaultx",
     "loading_error": {
       "title": "Loading {chain} RPC Nodes"
     },
@@ -2786,11 +2786,11 @@
       "futures_both_required": "Both Futures API Key and Secret must be provided together.",
       "non_empty": "This field cannot be empty."
     },
-    "waiting_time_warning": "If you have just created an API key from this exchange for use in rotki keep in mind that it may take up to few hours for the key to be active."
+    "waiting_time_warning": "If you have just created an API key from this exchange for use in vaultx keep in mind that it may take up to few hours for the key to be active."
   },
   "exchange_settings": {
     "confirmation": {
-      "message": "Are you sure you want to delete the API key and secret for the {location} entry named {name} from rotki? This action can not be undone and you will need to obtain the key and secret again from the exchange.",
+      "message": "Are you sure you want to delete the API key and secret for the {location} entry named {name} from vaultx? This action can not be undone and you will need to obtain the key and secret again from the exchange.",
       "title": "Confirmation Required"
     },
     "delete": {
@@ -2827,7 +2827,7 @@
       "signing_key": "Signing Key"
     },
     "keys": "Keys",
-    "subtitle": "rotki can connect to supported exchanges and automatically pull your trades and balances from them. See the {0} for more information.",
+    "subtitle": "vaultx can connect to supported exchanges and automatically pull your trades and balances from them. See the {0} for more information.",
     "sync": {
       "messages": {
         "description": "Cannot {action} syncing exchange {location} with name {name}: {message}",
@@ -2867,14 +2867,14 @@
       "save_key": "Save key"
     },
     "alchemy": {
-      "description": "rotki uses alchemy to obtain price information about assets in your portfolio. An API key is needed if you want it included in your list of oracles.",
+      "description": "vaultx uses alchemy to obtain price information about assets in your portfolio. An API key is needed if you want it included in your list of oracles.",
       "hint": "Enter your Alchemy API key",
       "title": "Alchemy"
     },
     "api_key": "API key",
     "beaconchain": {
       "api_key_message": "If you have a Beaconcha.in API key, you can add it here to retrieve block production history and improved staking analytics. It is not required to add a validator.",
-      "description": "rotki uses Beaconcha.in to retrieve block production history and improved staking analytics. An API key is needed if you want this data.",
+      "description": "vaultx uses Beaconcha.in to retrieve block production history and improved staking analytics. An API key is needed if you want this data.",
       "hint": "Enter your Beaconcha.in API key",
       "title": "Beaconcha.in"
     },
@@ -2895,7 +2895,7 @@
       "title": "Delete API Key"
     },
     "cryptocompare": {
-      "description": "rotki uses cryptocompare to obtain price information about assets in your portfolio. An API key is only needed if you have a lot of assets and are being rate-limited.",
+      "description": "vaultx uses cryptocompare to obtain price information about assets in your portfolio. An API key is only needed if you have a lot of assets and are being rate-limited.",
       "hint": "Enter your CryptoCompare API key",
       "title": "CryptoCompare"
     },
@@ -2927,7 +2927,7 @@
         "allowed_admin_addresses": "Allowed admin addresses:",
         "connection_failed": "Failed to connect wallet",
         "invalid_address": "This address is not registered as an on-chain admin for any Gnosis Pay account. You can still proceed with sign-in as there may be other authorized addresses not visible on-chain. The registered admin addresses are listed below for reference.",
-        "no_registered_accounts": "No Gnosis Pay safe accounts are registered in rotki. Please add a Gnosis Pay safe account first before attempting to authenticate.",
+        "no_registered_accounts": "No Gnosis Pay safe accounts are registered in vaultx. Please add a Gnosis Pay safe account first before attempting to authenticate.",
         "no_wallet_connected": "No wallet connected",
         "safe_wallet": "Safe Wallet:",
         "signature_rejected": "Signature request was rejected by user",
@@ -2960,11 +2960,11 @@
       "authorizing": "Authorizing",
       "connect_to_google": "Connect to Google Calendar",
       "connected_status": "Successfully connected to Google Calendar",
-      "description": "Sync rotki calendar events (ENS expirations, CRV locks, airdrops, etc.) to your Google Calendar for notifications and reminders.",
+      "description": "Sync vaultx calendar events (ENS expirations, CRV locks, airdrops, etc.) to your Google Calendar for notifications and reminders.",
       "disconnect": "Disconnect",
       "disconnect_failed": "Failed to disconnect from Google Calendar",
       "error": "Google Calendar Error",
-      "no_events_to_sync": "No calendar events found in rotki to sync to Google Calendar.",
+      "no_events_to_sync": "No calendar events found in vaultx to sync to Google Calendar.",
       "opening_browser": "Opening your browser to complete authorization...",
       "paste_token_instruction": "Copy the access token from the Google OAuth page and paste it below:",
       "refresh_token": "Refresh Token",
@@ -2999,7 +2999,7 @@
       "disconnect": "Disconnect",
       "disconnected": "Disconnected from Monerium.",
       "error": "Monerium OAuth",
-      "instructions": "Connect with Monerium to keep your rotki data in sync with your account.",
+      "instructions": "Connect with Monerium to keep your vaultx data in sync with your account.",
       "opening_browser": "Opening browser to complete Monerium authorization...",
       "refresh_token": "Refresh token",
       "submit_token": "Submit tokens",
@@ -3007,11 +3007,11 @@
       "title": "Monerium",
       "token_required": "Both access and refresh tokens are required.",
       "unknown_email": "unknown email",
-      "warning": "Authorize Monerium to allow rotki to enrich your transactions with banking context. Tokens are stored locally and used read-only.",
+      "warning": "Authorize Monerium to allow vaultx to enrich your transactions with banking context. Tokens are stored locally and used read-only.",
       "website_url_missing": "Monerium OAuth website URL is not configured."
     },
     "moralis": {
-      "description": "rotki uses Moralis to obtain price information about EVM tokens in your portfolio. An API key is needed if you want it included in your list of oracles.",
+      "description": "vaultx uses Moralis to obtain price information about EVM tokens in your portfolio. An API key is needed if you want it included in your list of oracles.",
       "hint": "Enter your Moralis API key",
       "title": "Moralis"
     },
@@ -3032,9 +3032,9 @@
         "message": "Successfully updated the key for {serviceName}"
       }
     },
-    "subtitle": "rotki connects to various service providers in order to obtain information such as historical prices or blockchain data. In certain cases rotki depends on these APIs for basic information, in which case you will need to provide an API key.",
+    "subtitle": "vaultx connects to various service providers in order to obtain information such as historical prices or blockchain data. In certain cases vaultx depends on these APIs for basic information, in which case you will need to provide an API key.",
     "thegraph": {
-      "description": "rotki uses the Graph to obtain a variety of information such as balancer balances and ENS data",
+      "description": "vaultx uses the Graph to obtain a variety of information such as balancer balances and ENS data",
       "hint": "Enter your The Graph API key",
       "title": "The Graph"
     }
@@ -3477,7 +3477,7 @@
     },
     "title": "General Settings",
     "usage_analytics": {
-      "label": "Submit anonymous usage analytics data to help improve rotki, your privacy remains protected.",
+      "label": "Submit anonymous usage analytics data to help improve vaultx, your privacy remains protected.",
       "title": "Usage analytics",
       "validation": {
         "error": "Error setting anonymous usage analytics"
@@ -3738,7 +3738,7 @@
   },
   "ignore": {
     "confirm": {
-      "message": "Are you sure you want to ignore {asset}?\n\nIgnoring {asset} will prevent rotki from displaying any balances across all locations and will hide all events related to it.",
+      "message": "Are you sure you want to ignore {asset}?\n\nIgnoring {asset} will prevent vaultx from displaying any balances across all locations and will hide all events related to it.",
       "these_assets": "these assets",
       "title": "Ignore Asset"
     },
@@ -3812,8 +3812,8 @@
       "import": "Import {0} from bitcoin.tax",
       "import_types": "trades, income, and spending",
       "line_one": "We support the import of trades, income and spending csv file types.",
-      "line_three": "The ‘swap’ action of the trade file type that represents a coin rename or a fork, is treated elsewhere by rotki so no history event needs to be created for it.",
-      "line_two": "All imported events are mapped to rotki’s history events.",
+      "line_three": "The ‘swap’ action of the trade file type that represents a coin rename or a fork, is treated elsewhere by vaultx so no history event needs to be created for it.",
+      "line_two": "All imported events are mapped to vaultx’s history events.",
       "name": "bitcoin.tax"
     },
     "bitmex": {
@@ -3852,13 +3852,13 @@
     },
     "cointracking": {
       "line_one": "Trades/deposits/withdrawals from CoinTracking do not include fees.",
-      "line_three": "ETH/BTC Transactions are treated as deposits/withdrawals so they are not imported in rotki. To import ETH transactions simply input your accounts in {0} and they will be imported automatically for you.",
+      "line_three": "ETH/BTC Transactions are treated as deposits/withdrawals so they are not imported in vaultx. To import ETH transactions simply input your accounts in {0} and they will be imported automatically for you.",
       "line_two": "All trades imported from CoinTracking will always be considered as buys due to the way the data are represented.",
       "name": "CoinTracking",
       "preferred": "For the above reasons it's preferred to directly connect your exchanges in order to import data from there. If you do not do that a lot of accuracy is lost."
     },
     "cryptocom": {
-      "line_four": "Only transactions are imported here (for tax report), if you want the assets be displayed in your rotki balances, you have to add them manually as manual balances: {0}",
+      "line_four": "Only transactions are imported here (for tax report), if you want the assets be displayed in your vaultx balances, you have to add them manually as manual balances: {0}",
       "line_one": "[Early stage] This import script may miss some transaction types, like withdrawals. Since we can't have an exhaustive list of every type, we develop it using what we know at the time. If you think that import script can be improved and you can help providing more data types, {0}.",
       "line_one_link": "please let us know",
       "line_three": "Trades/deposits/withdrawals from crypto.com do not include fees details. They are waived at the moment (August 2020) or they are handled in the traded amount.",
@@ -3887,7 +3887,7 @@
     },
     "note": "Important notes for importing data from {0}'s CSV exports.",
     "notice": "Those platforms could change their format in a backwards incompatible way quite often. As such this import may stop working. If that happens {link} and we will see what we can do.",
-    "notice_link": "open an issue with rotki",
+    "notice_link": "open an issue with vaultx",
     "select_source": {
       "title": "Select source"
     },
@@ -4081,7 +4081,7 @@
       "label": "Backend URL",
       "placeholder": "http://localhost:4242",
       "session_only": "Save only for this session",
-      "tooltip": "Connect to a different rotki backend",
+      "tooltip": "Connect to a different vaultx backend",
       "validation": {
         "non_empty": "The custom backend url cannot be empty",
         "url": "The entry inserted is not in a valid url format"
@@ -4129,11 +4129,11 @@
       "valid_username": "A profile name must contain only alphanumeric characters and have no spaces"
     },
     "welcome_description": "Welcome to the open source portfolio manager that protects your privacy.",
-    "welcome_title": "Welcome to rotki"
+    "welcome_title": "Welcome to vaultx"
   },
   "macos_unsupported": {
     "header": "Unsupported macOS Version",
-    "message": "rotki's minimum supported macOs version is High Sierra(10.13)"
+    "message": "vaultx's minimum supported macOs version is High Sierra(10.13)"
   },
   "manage_user_assets": {
     "export": {
@@ -4146,7 +4146,7 @@
     "import": {
       "subtitle": "Restore user assets from a zip archive"
     },
-    "warning": "This functionality is designed to allow you to easily move your assets from one instance of rotki to another. It requires both instances to be of the same version. Using this functionality across different versions might result in errors."
+    "warning": "This functionality is designed to allow you to easily move your assets from one instance of vaultx to another. It requires both instances to be of the same version. Using this functionality across different versions might result in errors."
   },
   "managed_asset_content": {
     "add_asset": "Add asset"
@@ -4226,7 +4226,7 @@
     }
   },
   "missing_exchange_rate": {
-    "message": "This session of rotki may have errors if you use this currency.",
+    "message": "This session of vaultx may have errors if you use this currency.",
     "title": "Missing exchange rate"
   },
   "module_activator": {
@@ -4287,7 +4287,7 @@
     "api_keys_sub": {
       "exchanges": "Exchanges",
       "external_services": "External Services",
-      "premium": "rotki Premium"
+      "premium": "vaultx Premium"
     },
     "balances": "Balances",
     "balances_sub": {
@@ -4467,7 +4467,7 @@
       "change_indexer_order": "Change indexer order",
       "do_not_show_again": "Do not show again",
       "etherscan": {
-        "message": "rotki is using {service} without an API key configured, which may slow down queries. You can add an API key for better performance, or adjust the indexer order to prioritize a different service.",
+        "message": "vaultx is using {service} without an API key configured, which may slow down queries. You can add an API key for better performance, or adjust the indexer order to prioritize a different service.",
         "title": "{service} API key"
       },
       "get_key": "Get API key",
@@ -4480,7 +4480,7 @@
         "title": "Suppress notification?"
       },
       "thegraph": {
-        "message": "rotki cannot query {location} data because you don't have {service} API key configured, or the API key you are using isn't authorized for {location}. Press @.quote:notification_messages.missing_api_key.get_key to make one or @.quote:notification_messages.missing_api_key.action to add it in the app. Read the docs {docs} for more information.",
+        "message": "vaultx cannot query {location} data because you don't have {service} API key configured, or the API key you are using isn't authorized for {location}. Press @.quote:notification_messages.missing_api_key.get_key to make one or @.quote:notification_messages.missing_api_key.action to add it in the app. Read the docs {docs} for more information.",
         "title": "{service} API key for {location}"
       }
     },
@@ -4508,7 +4508,7 @@
         "title": "Premium features activated"
       },
       "inactive": {
-        "expired_message": "Your premium subscription is expired. Go to rotki website to renew your subscription.",
+        "expired_message": "Your premium subscription is expired. Go to vaultx website to renew your subscription.",
         "network_problem_message": "We couldn't verify your premium subscription due to network problems.",
         "title": "Premium features deactivated"
       }
@@ -4682,7 +4682,7 @@
   },
   "overall_balances": {
     "loading": "LOADING",
-    "premium_hint": "Get the full experience by upgrading to rotki premium",
+    "premium_hint": "Get the full experience by upgrading to vaultx premium",
     "total_balance": "Total Balance"
   },
   "page_not_found": {
@@ -4850,7 +4850,7 @@
           "line_1": "The history events or the balances haven't fully loaded. If this is the case, you need to wait until all sources are queried.",
           "line_2": "You have a manual balance that increases the amount, but you haven't specified the custom event to acquire the asset. Conversely, you have custom events (e.g., from a CSV import), but you haven't specified the manual balance.",
           "line_3": "The asset is accruing value in staking or defi LPing but there is no event yet for this accrual.",
-          "line_4": "Some of your events are not properly decoded by rotki, or there may be missing events or there may be mistakes in the custom events you created.",
+          "line_4": "Some of your events are not properly decoded by vaultx, or there may be missing events or there may be mistakes in the custom events you created.",
           "link": "See all history events for this asset",
           "title": "Here are the possible reasons:"
         },
@@ -4872,7 +4872,7 @@
       },
       "fallback_to_snapshot": "Use snapshot data instead",
       "fetch_prices": "Fetch prices",
-      "fetch_prices_hint": "rotki will try to get the daily prices of the assets to fill the gap between events.",
+      "fetch_prices_hint": "vaultx will try to get the daily prices of the assets to fill the gap between events.",
       "fetching_graph_daily_data": "Fetching graph daily data ({processed}/{total})",
       "fetching_graph_data": "Fetching graph data",
       "fetching_historical_prices": "Fetching historical prices ({processed}/{total})",
@@ -4914,7 +4914,7 @@
     },
     "unsupported_app_version": {
       "minimum_supported": "The minimum supported version is v{v}",
-      "subtitle": "This version of rotki is no longer supported by the premium components.",
+      "subtitle": "This version of vaultx is no longer supported by the premium components.",
       "title": "Unsupported app version",
       "update_to_latest": "For better support please update to the latest release."
     },
@@ -4923,8 +4923,8 @@
     }
   },
   "premium_credentials": {
-    "label_api_key": "rotki API Key",
-    "label_api_secret": "rotki API Secret",
+    "label_api_key": "vaultx API Key",
+    "label_api_secret": "vaultx API Secret",
     "validation": {
       "non_empty_key": "The API key cannot be empty",
       "non_empty_secret": "The API secret cannot be empty"
@@ -5000,11 +5000,11 @@
       "replace": "Replace Key",
       "setup": "Setup",
       "setup_premium_key": "Setup Premium Key",
-      "sync": "Allow data sync with rotki Server",
-      "sync_hint": "Your data is encrypted before being synced to the rotki server and cannot be read by anyone except you."
+      "sync": "Allow data sync with vaultx Server",
+      "sync_hint": "Your data is encrypted before being synced to the vaultx server and cannot be read by anyone except you."
     },
     "chart_limit": {
-      "description": "Experience the full potential of rotki with a Premium subscription.",
+      "description": "Experience the full potential of vaultx with a Premium subscription.",
       "statistic": "The statistics view is not available",
       "title": "Graphs are not available"
     },
@@ -5012,8 +5012,8 @@
     "cloud_backup_upgrade_link": "Upgrade your subscription",
     "current_plan_label": "Current plan:",
     "delete_confirmation": {
-      "message": "Are you sure you want to delete the rotki premium keys for your account? If you want to re-enable premium you will have to enter your keys again.",
-      "title": "Delete rotki premium keys?"
+      "message": "Are you sure you want to delete the vaultx premium keys for your account? If you want to re-enable premium you will have to enter your keys again.",
+      "title": "Delete vaultx premium keys?"
     },
     "error": {
       "device_limit": {
@@ -5021,7 +5021,7 @@
       },
       "removing_failed": "Deleting the keys was not successful",
       "setting_failed": "Setting the keys was not successful",
-      "setup_failed_description": "Failed to setup your rotki Premium subscription, reason: {error}"
+      "setup_failed_description": "Failed to setup your vaultx Premium subscription, reason: {error}"
     },
     "fields": {
       "api_key": "API Key",
@@ -5031,7 +5031,7 @@
     "manage_or_upgrade": "Manage or upgrade subscription",
     "premium_active": "@:premium_settings.title is active",
     "subtitle": "@:premium_settings.title is an optional subscription service to gain access to analytics, graphs, and unlock many additional features. For more information on what is available visit the {0} website.",
-    "title": "rotki Premium"
+    "title": "vaultx Premium"
   },
   "price_accuracy_hint": {
     "tooltip": "These prices are based on the current exchange rate of historical USD values"
@@ -5183,7 +5183,7 @@
           "from_asset": "From Asset",
           "to_asset": "To Asset"
         },
-        "hint": "Some events are skipped because we cannot find prices for the related assets. You can help rotki by manually inputting the prices. The entries that you don't fill will keep being skipped.",
+        "hint": "Some events are skipped because we cannot find prices for the related assets. You can help vaultx by manually inputting the prices. The entries that you don't fill will keep being skipped.",
         "if_sure": "If you are sure, ",
         "input_price": "Input price",
         "no_filled_prices": "No prices are filled",
@@ -5406,7 +5406,7 @@
     "dropdown_hint": "Select a location to see more details",
     "dropdown_label": "Select location",
     "lido_csm": {
-      "description": "Track the node operators you registered in the Lido CSM program so rotki can pull their bond balances directly from the accounting contract.",
+      "description": "Track the node operators you registered in the Lido CSM program so vaultx can pull their bond balances directly from the accounting contract.",
       "form": {
         "address_hint": "Select the ETH address that collects rewards or posts collateral for the node operator.",
         "address_label": "Tracked address",
@@ -5434,7 +5434,7 @@
         "bond_claimable": "Claimable bond",
         "bond_current": "Current bond",
         "bond_required": "Required bond",
-        "description": "rotki will use the following pairs to read the stETH staking bond from the accounting contract.",
+        "description": "vaultx will use the following pairs to read the stETH staking bond from the accounting contract.",
         "empty": "No node operators are tracked yet.",
         "keys_total": "Deposited validators",
         "node_operator": "Node operator ID",
@@ -5512,9 +5512,9 @@
     "upload_confirmation": {
       "action": "Push | Pull",
       "confirm_check": "I understand",
-      "message_download": "By force pulling, your local database will be replaced with data pulled from the rotki server. There is no way to recover any overwritten data, or revert this action. Please be careful when performing this action as it may cause unintended data loss. By proceeding you acknowledge that you understand the dangers of using this action.",
+      "message_download": "By force pulling, your local database will be replaced with data pulled from the vaultx server. There is no way to recover any overwritten data, or revert this action. Please be careful when performing this action as it may cause unintended data loss. By proceeding you acknowledge that you understand the dangers of using this action.",
       "message_download_relogin": "After performing the pull, a manual re-login will be required.",
-      "message_upload": "By force pushing, any previous synced data residing in the rotki server will be overwritten. There is no way to recover any overwritten data, or revert this action. Please be careful when performing this action as it may cause unintended data loss. By proceeding you acknowledge that you understand the dangers of using this action.",
+      "message_upload": "By force pushing, any previous synced data residing in the vaultx server will be overwritten. There is no way to recover any overwritten data, or revert this action. Please be careful when performing this action as it may cause unintended data loss. By proceeding you acknowledge that you understand the dangers of using this action.",
       "title": "Force Push | Force Pull"
     },
     "upload_progress": {
@@ -5658,18 +5658,18 @@
     },
     "bridge": {
       "connect_wallet": "Connect Wallet",
-      "connected_to_electron": "Connected to rotki",
+      "connected_to_electron": "Connected to vaultx",
       "connecting": "Connecting...",
-      "connecting_to_electron": "Connecting to rotki",
+      "connecting_to_electron": "Connecting to vaultx",
       "connecting_to_wallet": "Connecting to {provider}...",
       "connection_failed": "Connection Failed",
       "connection_logs": "Connection Logs",
       "disconnect": "Disconnect",
       "disconnect_electron": "Disconnect",
-      "disconnected_from_electron": "Disconnected from rotki",
-      "electron_connecting_message": "Connecting to rotki, please wait...",
-      "electron_connection": "rotki Bridge Connection",
-      "electron_disconnected_message": "Connection to rotki is not available",
+      "disconnected_from_electron": "Disconnected from vaultx",
+      "electron_connecting_message": "Connecting to vaultx, please wait...",
+      "electron_connection": "vaultx Bridge Connection",
+      "electron_disconnected_message": "Connection to vaultx is not available",
       "electron_ready_message": "Connection is established",
       "keep_tab_active": "Keep this tab open and active for the wallet connection to work properly.",
       "multiple_providers_detected": "Multiple Wallet Providers Detected",
@@ -5681,7 +5681,7 @@
         "description": "Another bridge is now active. You can close this window.",
         "title": "Connection Taken Over"
       },
-      "title": "rotki Browser Wallet Bridge",
+      "title": "vaultx Browser Wallet Bridge",
       "wallet_status": "Wallet Status"
     },
     "never_interacted": "You have never interacted with this address before.",
@@ -5717,7 +5717,7 @@
       "wallet_connect": "Wallet Connect"
     },
     "warning": {
-      "not_tracked": "This wallet address is not tracked in rotki, so you can't see your tokens.",
+      "not_tracked": "This wallet address is not tracked in vaultx, so you can't see your tokens.",
       "query_on_progress": "The balance query is still in progress, you may not see all of your tokens yet."
     }
   },
@@ -5860,7 +5860,7 @@
           "amount_label": "{type} Amount",
           "asset_label": "{type} Asset",
           "failed": "Failed to submit price",
-          "hint": "If you change the asset price, rotki will save the historic price that will be considered in PnL report calculation",
+          "hint": "If you change the asset price, vaultx will save the historic price that will be considered in PnL report calculation",
           "label": "Asset price in {symbol} at the time"
         },
         "block_number": {
@@ -6171,11 +6171,11 @@
     }
   },
   "update_indicator": {
-    "version": "An Updated Version ({appVersion}) of rotki is available"
+    "version": "An Updated Version ({appVersion}) of vaultx is available"
   },
   "update_popup": {
     "download_failed": {
-      "message": "An error occurred while downloading the application update. For more information check the application log file (rotki_electron.log)."
+      "message": "An error occurred while downloading the application update. For more information check the application log file (vaultx_electron.log)."
     },
     "download_nudge": "Would you like to download it?",
     "download_progress": "Please wait while the application update is downloading",
@@ -6183,15 +6183,15 @@
     "install_failed": {
       "message": "An error occurred while installing the application update: {message}"
     },
-    "messages": "A new version of rotki is available. See the {releaseNotes}.",
+    "messages": "A new version of vaultx is available. See the {releaseNotes}.",
     "release_notes": "release notes",
-    "restart": "rotki will restart in a moment to apply the update."
+    "restart": "vaultx will restart in a moment to apply the update."
   },
   "upgrade_row": {
     "events": "@:upgrade_row.first_line To view more please upgrade to {link}",
     "events_premium": "@:upgrade_row.first_line To view more please {link}",
     "first_line": "Processed {limit} out of {total} {label} from {from} until {to}.",
-    "rotki_premium": "rotki Premium",
+    "vaultx_premium": "vaultx Premium",
     "upgrade": "Displaying {limit} out of {total} {label}. To view more please upgrade to {link}",
     "upgrade_premium": "Displaying {limit} out of {total} {label}. To view more please {link}",
     "upgrade_your_plan": "upgrade your plan"
@@ -6216,7 +6216,7 @@
       }
     },
     "confirmation": {
-      "message": "Are you sure you want to log out of your current rotki session?",
+      "message": "Are you sure you want to log out of your current vaultx session?",
       "title": "Confirmation Required"
     },
     "logout": "Logout",
@@ -6227,7 +6227,7 @@
     "label": "Select validator"
   },
   "wallet_provider_selection": {
-    "description": "Choose a wallet provider to connect with rotki",
+    "description": "Choose a wallet provider to connect with vaultx",
     "no_providers": {
       "description": "Please ensure you have a wallet extension installed and enabled in your browser.",
       "title": "No Wallet Providers Found"
@@ -6237,13 +6237,13 @@
   "welcome": {
     "update": {
       "learn_more": "Learn More",
-      "text": "You have just updated rotki to v{version}. To learn more about the features and improvements included in this release press the button below.",
-      "title": "rotki has been updated"
+      "text": "You have just updated vaultx to v{version}. To learn more about the features and improvements included in this release press the button below.",
+      "title": "vaultx has been updated"
     }
   },
   "win_unsupported": {
     "header": "Unsupported Windows Version",
-    "message": "rotki's minimum supported Windows version is Windows 8(6.2)"
+    "message": "vaultx's minimum supported Windows version is Windows 8(6.2)"
   },
   "wrapped": {
     "exchange_activity": "Trades by exchange",
@@ -6252,10 +6252,10 @@
     "gas_spent": "ETH spent on gas per address",
     "gas_spent_total": "Total ETH spent on gas",
     "get_data": "Get data",
-    "get_rotki_premium": "Get rotki premium",
+    "get_vaultx_premium": "Get vaultx premium",
     "gnosis_payments": "Gnosis Pay top single payments by currency",
     "loading": "Hang on, we are refreshing your history events to make sure your wrapped data is up to date.",
-    "premium_nudge": "Unlock all the rotki potential with premium",
+    "premium_nudge": "Unlock all the vaultx potential with premium",
     "protocol_activity": "Number of transactions by protocol",
     "title": "Events Analysis",
     "top_days": "Your busiest transaction days",

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Rotki Async Task Tracker",
+  "name": "VaultX Async Task Tracker",
   "version": "1.0.0",
-  "description": "Track and correlate async task requests in Rotki development",
+  "description": "Track and correlate async task requests in VaultX development",
   "permissions": [
     "webRequest"
   ],

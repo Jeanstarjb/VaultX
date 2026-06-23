@@ -7,13 +7,13 @@ looks like — adjust them when a real-world bug reveals a shape gap.
 """
 from typing import TYPE_CHECKING, Any, Final
 
-from rotkehlchen.accounting.structures.balance import BalanceType
-from rotkehlchen.assets.asset import Asset
-from rotkehlchen.balances.manual import ManuallyTrackedBalance
-from rotkehlchen.chain.accounts import BlockchainAccountData
-from rotkehlchen.constants.assets import A_BTC, A_ETH
-from rotkehlchen.fval import FVal
-from rotkehlchen.types import ChainID, Location, SupportedBlockchain
+from vaultx.accounting.structures.balance import BalanceType
+from vaultx.assets.asset import Asset
+from vaultx.balances.manual import ManuallyTrackedBalance
+from vaultx.chain.accounts import BlockchainAccountData
+from vaultx.constants.assets import A_BTC, A_ETH
+from vaultx.fval import FVal
+from vaultx.types import ChainID, Location, SupportedBlockchain
 from tools.scenarios.deterministic import DeterministicFactory, monthly_ramp_weights
 from tools.scenarios.profiles.common import (
     MODULE_TOKEN_PRICES,
@@ -32,7 +32,7 @@ from tools.scenarios.profiles.common import (
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from rotkehlchen.history.events.structures.base import HistoryBaseEntry
+    from vaultx.history.events.structures.base import HistoryBaseEntry
     from tools.scenarios.base import ProfileBuilder
 
 SEED: Final = 2001
